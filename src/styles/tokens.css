@@ -1,0 +1,52 @@
+/* square design tokens. Mirrors src/design/tokens.ts (kept in sync by tests/tokens.test.ts). */
+:root {
+  /* Brand: cigar-wrapper classification */
+  --claro: #D9C3A5;
+  --colorado-claro: #B58A50;
+  --colorado: #8B5E3C;
+  --colorado-maduro: #794336;
+  --maduro: #432C23;
+  --oscuro: #191513;
+
+  /* Functional */
+  --paper: #F4EDE3;
+  --ink: #191513;
+  --ink-soft: #432C23;
+  --border: #D4C6B6;
+  --accent: #794336;
+  --accent-decor: #B58A50;
+  --danger: #A32117;
+  --danger-on-dark: #FF9C8F;
+  --success: #2D6640;
+  --success-on-dark: #9CD6AE;
+  --notice: #1F4F7A;
+
+  /* Live tone: changed by the scroll colour narrative */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --soft: var(--ink-soft);
+  --line: var(--border);
+  --tint: var(--accent);
+
+  /* Type */
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --step--1: clamp(0.78rem, 0.75rem + 0.1vw, 0.84rem);
+  --step-0: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.3vw, 2.4rem);
+  --step-3: clamp(2.3rem, 1.6rem + 3vw, 4.4rem);
+  --step-4: clamp(3.2rem, 1.8rem + 6.4vw, 8.6rem);
+  --step-5: clamp(4rem, 1.6rem + 11vw, 14rem);
+
+  /* Space: an 8px square grid */
+  --u: 8px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1440px;
+  --measure: 62ch;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur-short: 240ms;
+  --dur-base: 600ms;
+}
