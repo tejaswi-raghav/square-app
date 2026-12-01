@@ -1,13 +1,13 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { editions, type EditionCode } from "@/design/tokens";
+import { color, editions, type EditionCode } from "@/design/tokens";
 
 /**
  * The selected edition, shared by every edition-aware view on the site (3D showcase, packaging,
  * exploded view), remembered in this browser only.
  */
 const KEY = "vi-edition";
-let current: EditionCode = "OS";
+let current: EditionCode = "CL";
 const listeners = new Set<() => void>();
 let loaded = false;
 
@@ -39,7 +39,10 @@ export function useEdition() {
       load();
       return current;
     },
-    () => "OS" as EditionCode,
+    () => "CL" as EditionCode,
   );
   return editions.find((e) => e.code === code)!;
 }
+
+/** The scroll-tone name that matches an edition's panel, so the header reads on it. */
+export const toneFor = (e: { ui: string }) => (e.ui === color.ink ? "dust" : "shadow") as "dust" | "shadow";

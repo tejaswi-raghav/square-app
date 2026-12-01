@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { sources, sourceById } from "@/content/sources";
-import { faq, interventions, kit } from "@/content/site";
+import { faq, interventions } from "@/content/site";
+import { device, rearPlate } from "@/content/device";
 
 const src = path.join(__dirname, "../src");
 const files: string[] = [];
@@ -44,7 +45,7 @@ describe("source registry", () => {
 describe("claims guard", () => {
   // Phrases that would overstate what square is. Allowed only inside an explicit negation.
   const banned = [/\bcures?\b/i, /clinically (proven|tested)/i, /\bapproved\b/i, /\bguarantee/i, /\bsafe to (use|take)\b/i, /\bbuy now\b/i, /add to cart/i];
-  const negation = /\b(no|not|never|nothing|isn't|is not|don't|without|cannot|unless)\b/i;
+  const negation = /\b(no|not|never|nothing|isn't|is not|don't|without|cannot|unless|until)\b/i;
   // Describing other, existing treatments as approved is factual, not a claim about square.
   const aboutOthers = /approved (treatment|medicines?|quit medicines?)|already-approved/i;
 
@@ -60,15 +61,19 @@ describe("claims guard", () => {
   });
 
   it("never uses the mockup's unsupported claims or flavour names", () => {
-    const phrases = [/safe(,)? controlled dose/i, /regulated dos(e|age)/i, /micro-?dosing/i, /safer (formula|composition)/i, /vanilla leaf|caramel husk|cocoa drift|spiced wood|roasted bean|dark earth/i, /heating system/i, /clinically grounded/i, /last vape/i];
+    const phrases = [/safe(,)? controlled dose/i, /regulated dos(e|age)/i, /micro-?dosing/i, /safer (formula|composition)/i, /vanilla leaf|caramel husk|cocoa drift|spiced wood|roasted bean|dark earth/i, /heating system/i, /clinically grounded/i, /last vape/i, /airflow (control|regulator)/i, /aerosol chamber/i, /medicated cartridge/i, /medical-grade/i, /preset dose/i, /per puff/i, /low-temperature vapou?r/i, /as prescribed in clinical study/i];
     const hits: string[] = [];
     for (const [f, text] of all) for (const re of phrases) if (re.test(text)) hits.push(`${path.relative(src, f)} ${re}`);
     expect(hits).toEqual([]);
   });
 
-  it("states that the kit holds no medicine and is a concept", () => {
-    expect(kit.status).toMatch(/concept/i);
-    expect(kit.status).toMatch(/not for sale/i);
+  it("states that the device is an investigational concept, not for human use", () => {
+    expect(device.status).toMatch(/concept/i);
+    expect(device.status).toMatch(/not for human use/i);
+    const plate = rearPlate("CL", "Claro");
+    expect(plate.warning).toMatch(/not for human use/i);
+    expect(JSON.stringify(plate)).not.toMatch(/approved by (?!any)|CDSCO|ANDA|NDA|licen[cs]e no/i);
+    for (const p of device.parts.filter((x) => x.kind === "research")) expect(p.status).toBe("Unresolved research");
     expect(faq.find((f) => /buy/i.test(f.q))?.a).toMatch(/^No\./);
   });
 

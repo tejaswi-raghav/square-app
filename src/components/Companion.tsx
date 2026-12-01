@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { MicroMark } from "./brand/Wordmark";
 
 /**
  * Companion app concept, rendered as interactive phone screens. Principles (also tested):
@@ -107,7 +106,7 @@ function Body({ s }: { s: Screen }) {
       return (
         <>
           <p className="ph__k">research and safety</p>
-          <p className="ph__big">वि/V is a research concept.</p>
+          <p className="ph__big">वि is a research concept.</p>
           <p className="ph__note">No formulation or dose exists. Never put any medicine into a vape. If you feel unwell on any quit medicine, contact your doctor.</p>
         </>
       );
@@ -127,8 +126,9 @@ export function Companion() {
       </div>
       <div className="phone" role="tabpanel" aria-label={`${tabs.find((t) => t.id === s)!.label} screen, concept`}>
         <div className="phone__bar">
-          <MicroMark size={18} />
-          <span>वि/V</span>
+          <span lang="hi" className="vi">
+            <span className="vi__glyph">वि</span>
+          </span>
           <span className="phone__concept">concept</span>
         </div>
         <div className="phone__body" key={s}>

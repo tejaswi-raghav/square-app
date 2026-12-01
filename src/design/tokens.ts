@@ -3,9 +3,9 @@
  * CSS mirrors these in src/styles/tokens.css. tests/tokens.test.ts keeps the two in sync
  * and checks WCAG contrast for every text pairing we use.
  *
- * The six brand colours follow the traditional cigar-wrapper shades. They stand for the
- * substance people are moving away from, so they are used flat and matte: no gold, no
- * leather, no wood.
+ * The six brand colours follow the traditional cigar-wrapper shades. The UI stays warm
+ * cream and almost-black brown; the active edition supplies the environmental accents. Red is
+ * reserved for the favicon and functional warnings.
  */
 export const wrapper = {
   claro: "#D9C3A5", // CL
@@ -30,14 +30,11 @@ export const color = {
   success: "#2D6640",
   successOnDark: "#9CD6AE",
   notice: "#1F4F7A",
-  // वि/V identity
-  white: "#F2F2F0", // monochrome white
-  carbon: "#141414", // carbon black
-  signal: "#C60000", // signature brushstroke red: emblem, interruptions, selected brand moments only
-  whiteSoft: "#B8B6B0", // secondary text on carbon
-  carbonLine: "#2E2E2C", // hairlines on carbon
-  carbonEdge: "#3A3A38", // borders on carbon
-  carbonMid: "#4A4A48", // inactive marks on carbon
+  // Functional surfaces for the cinematic chapters.
+  dust: "#E8DCCB", // pale sand panel
+  shadow: "#2A2421", // deep shadow panel
+  shadowLine: "#3A302A", // hairlines on dark
+  shadowSoft: "#CDB596", // secondary text on dark
 } as const;
 
 /** Text/background pairs the site actually uses. Each must reach WCAG AA (4.5:1 body, 3:1 large). */
@@ -56,34 +53,146 @@ export const textPairs: Array<{ fg: string; bg: string; min: number; use: string
   { fg: color.success, bg: color.paper, min: 4.5, use: "success on paper" },
   { fg: color.dangerOnDark, bg: color.oscuro, min: 4.5, use: "errors on oscuro" },
   { fg: color.successOnDark, bg: color.oscuro, min: 4.5, use: "success on oscuro" },
-  { fg: color.white, bg: color.carbon, min: 4.5, use: "body on carbon" },
-  { fg: color.whiteSoft, bg: color.carbon, min: 4.5, use: "secondary on carbon" },
-  { fg: color.white, bg: color.signal, min: 4.5, use: "text on signature red (large labels only)" },
+  { fg: color.claro, bg: color.shadow, min: 4.5, use: "body on shadow" },
+  { fg: color.shadowSoft, bg: color.oscuro, min: 4.5, use: "secondary on oscuro" },
+  { fg: color.ink, bg: color.dust, min: 4.5, use: "body on dust" },
+  { fg: color.inkSoft, bg: color.dust, min: 4.5, use: "secondary on dust" },
 ];
 
 /**
- * Six visual editions. Colour and landscape only: they are not flavours, and nothing about
- * their contents differs. `ui` is the text colour that keeps AA contrast on that edition's sky.
+ * Three product editions. They are visual configurations only: the same base geometry in three
+ * material finishes, each with its own environment. They are not flavours and say nothing about
+ * medical effect. Our research establishes no flavours for this concept.
+ *
+ * `ui`/`uiSoft` keep AA contrast on the edition's `horizon` (the panel colour of its chapter).
  */
-export type EditionCode = "CL" | "CC" | "CO" | "CM" | "MA" | "OS";
-export const editions: Array<{
+export type EditionCode = "CL" | "CM" | "OS";
+export interface Edition {
   code: EditionCode;
   name: string;
+  /** Primary finish of the housing. */
   finish: string;
-  sky: string;
-  ground: string;
-  light: string;
+  /** The brief's supporting colours, in order. */
+  support: [string, string, string];
+  metal: { metalness: number; roughness: number; wear: number };
+  /** Exposed machined trim: frame chamfer and control. */
+  trim: string;
+  /** Engraving on the front and ink on the rear plate. */
+  ink: string;
+  /** Rear plate base. */
+  plate: string;
+  /** Smoked mouthpiece tint. */
+  smoke: string;
+  /** Packaging carton: base, ink, rule. */
+  pack: { base: string; ink: string; rule: string };
+  env: {
+    place: string;
+    horizon: string;
+    zenith: string;
+    ground: string;
+    rock: string;
+    sun: string;
+    sunIntensity: number;
+    /** Sun direction, from the scene toward the light. */
+    sunDir: [number, number, number];
+    ambient: number;
+    dust: string;
+    landform: "mesas" | "canyon" | "volcanic";
+  };
   ui: string;
   uiSoft: string;
-  place: string;
-  terrain: "dunes" | "golden" | "canyon" | "ridges" | "volcanic" | "stone";
-}> = [
-  { code: "CL", name: "Claro", finish: "#D9C3A5", sky: "#E8DCCB", ground: "#CDB391", light: "#FFF6E8", ui: "#191513", uiSoft: "#4A3A30", place: "Pale sandstone, open desert, diffused daylight", terrain: "dunes" },
-  { code: "CC", name: "Colorado Claro", finish: "#B58A50", sky: "#D6AE74", ground: "#A87B44", light: "#FFD9A0", ui: "#191513", uiSoft: "#3A2A1E", place: "Golden dunes, late-afternoon sun", terrain: "golden" },
-  { code: "CO", name: "Colorado", finish: "#8B5E3C", sky: "#B08B6D", ground: "#7A5234", light: "#F3D2B0", ui: "#191513", uiSoft: "#2E2118", place: "Earthy canyons, natural rock", terrain: "canyon" },
-  { code: "CM", name: "Colorado Maduro", finish: "#794336", sky: "#6E3A2E", ground: "#5C2F25", light: "#FFB89A", ui: "#F2F2F0", uiSoft: "#E3CFC6", place: "Red sandstone mountains, dramatic sky", terrain: "ridges" },
-  { code: "MA", name: "Maduro", finish: "#432C23", sky: "#2A1E19", ground: "#35241D", light: "#E9B48C", ui: "#F2F2F0", uiSoft: "#CDBDB2", place: "Volcanic terrain, deep shadow", terrain: "volcanic" },
-  { code: "OS", name: "Oscuro", finish: "#191513", sky: "#141414", ground: "#24201E", light: "#E6E4DE", ui: "#F2F2F0", uiSoft: "#B8B6B0", place: "Black stone, monochrome darkness", terrain: "stone" },
+}
+
+export const editions: Edition[] = [
+  {
+    code: "CL",
+    name: "Claro",
+    finish: "#D9C3A5",
+    support: ["#F4EDE3", "#B58A50", "#432C23"],
+    metal: { metalness: 0.72, roughness: 0.4, wear: 0.35 },
+    trim: "#B58A50",
+    ink: "#432C23",
+    plate: "#F4EDE3",
+    smoke: "#432C23",
+    pack: { base: "#F4EDE3", ink: "#432C23", rule: "#B58A50" },
+    env: {
+      place: "Pale desert. Sandstone formations, warm daylight, fine dust, soft shadows.",
+      horizon: "#E6D6BE",
+      zenith: "#A9AFA6",
+      ground: "#CDB391",
+      rock: "#C4A27A",
+      sun: "#FFF1DC",
+      sunIntensity: 3.0,
+      sunDir: [6, 9, 5],
+      ambient: 0.55,
+      dust: "#F4EDE3",
+      landform: "mesas",
+    },
+    ui: "#191513",
+    uiSoft: "#432C23",
+  },
+  {
+    code: "CM",
+    name: "Colorado Maduro",
+    finish: "#794336",
+    support: ["#8B5E3C", "#B58A50", "#432C23"],
+    metal: { metalness: 0.6, roughness: 0.46, wear: 0.5 },
+    trim: "#B58A50",
+    ink: "#D9C3A5",
+    plate: "#8B5E3C",
+    smoke: "#432C23",
+    pack: { base: "#794336", ink: "#F4EDE3", rule: "#B58A50" },
+    env: {
+      place: "Red sandstone canyon. Rust terrain, late-afternoon sun, weathered metal.",
+      horizon: "#6E4232",
+      zenith: "#3B2A24",
+      ground: "#8B4A36",
+      rock: "#794336",
+      sun: "#FFC79A",
+      sunIntensity: 3.4,
+      sunDir: [-9, 4, 3],
+      ambient: 0.32,
+      dust: "#B58A50",
+      landform: "canyon",
+    },
+    ui: "#F4EDE3",
+    uiSoft: "#E5D2BA",
+  },
+  {
+    code: "OS",
+    name: "Oscuro",
+    finish: "#191513",
+    support: ["#432C23", "#794336", "#D9C3A5"],
+    metal: { metalness: 0.7, roughness: 0.52, wear: 0.6 },
+    trim: "#794336",
+    ink: "#D9C3A5",
+    plate: "#432C23",
+    smoke: "#191513",
+    pack: { base: "#191513", ink: "#D9C3A5", rule: "#794336" },
+    env: {
+      place: "Dark volcanic rock. Charcoal textures, low-key light, deep shadow.",
+      horizon: "#2A2421",
+      zenith: "#121010",
+      ground: "#24201E",
+      rock: "#191513",
+      sun: "#E9D8C0",
+      sunIntensity: 2.6,
+      sunDir: [7, 3, -6],
+      ambient: 0.16,
+      dust: "#794336",
+      landform: "volcanic",
+    },
+    ui: "#F4EDE3",
+    uiSoft: "#D9C3A5",
+  },
+];
+
+export const editionByCode = (c: EditionCode) => editions.find((e) => e.code === c)!;
+
+/** Every colour an edition carries, for the hard-coded colour test. */
+export const editionColours = (e: Edition) => [
+  e.finish, ...e.support, e.trim, e.ink, e.plate, e.smoke, e.pack.base, e.pack.ink, e.pack.rule,
+  e.env.horizon, e.env.zenith, e.env.ground, e.env.rock, e.env.sun, e.env.dust, e.ui, e.uiSoft,
 ];
 
 /** Section tones for the scroll colour narrative. */
@@ -92,8 +201,8 @@ export const tones = {
   claro: { bg: color.claro, fg: color.ink, soft: color.inkSoft, line: "#BFA685", accent: color.ink },
   maduro: { bg: color.maduro, fg: color.claro, soft: "#CDB596", line: "#5E4033", accent: color.coloradoClaro },
   oscuro: { bg: color.oscuro, fg: color.claro, soft: "#B9A68D", line: "#3A302A", accent: color.coloradoClaro },
-  carbon: { bg: color.carbon, fg: color.white, soft: color.whiteSoft, line: color.carbonLine, accent: color.white },
-  open: { bg: "#E8DCCB", fg: color.ink, soft: "#4A3A30", line: "#CDB391", accent: color.ink },
+  dust: { bg: color.dust, fg: color.ink, soft: color.inkSoft, line: "#CDB391", accent: color.ink },
+  shadow: { bg: color.shadow, fg: color.claro, soft: color.shadowSoft, line: color.shadowLine, accent: color.coloradoClaro },
 } as const;
 export type Tone = keyof typeof tones;
 

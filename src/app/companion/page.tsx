@@ -5,7 +5,7 @@ import { Companion } from "@/components/Companion";
 
 export const metadata: Metadata = {
   title: "Companion app",
-  description: "The वि/V companion concept: goals, craving journal, triggers, progress and support. No doses, no rewards for use.",
+  description: "The वि companion concept: goals, craving journal, triggers, progress and support. No doses, no rewards for use.",
 };
 
 const rules = [
@@ -20,7 +20,7 @@ export default function CompanionPage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="app" kicker="companion" lines={["Built to be", "deleted."]} lede="The वि/V companion helps someone plan, notice triggers and get through setbacks. Its best possible outcome is that one day they stop opening it." />
+      <PageHero n="app" kicker="companion" lines={["Built to be", "deleted."]} lede="The वि companion helps someone plan, notice triggers and get through setbacks. Its best possible outcome is that one day they stop opening it." />
       <section className="section" data-tone="carbon" aria-label="App screens">
         <div className="wrap">
           <Companion />

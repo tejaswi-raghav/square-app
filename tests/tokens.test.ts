@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { color, editions, textPairs, wrapper } from "@/design/tokens";
+import { color, editionColours, editions, textPairs, wrapper } from "@/design/tokens";
 import { contrast } from "@/lib/contrast";
 
 describe("design tokens", () => {
@@ -9,9 +9,14 @@ describe("design tokens", () => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(min);
   });
 
-  it.each(editions)("edition $code text keeps AA on its sky", (e) => {
-    expect(contrast(e.ui, e.sky)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(e.uiSoft, e.sky)).toBeGreaterThanOrEqual(4.5);
+  it.each(editions)("edition $code text keeps AA on its horizon panel", (e) => {
+    expect(contrast(e.ui, e.env.horizon)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(e.uiSoft, e.env.horizon)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(e.pack.ink, e.pack.base)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("has exactly the three editions in the brief", () => {
+    expect(editions.map((e) => [e.code, e.finish])).toEqual([["CL", "#D9C3A5"], ["CM", "#794336"], ["OS", "#191513"]]);
   });
 
   it("CSS variables match the TypeScript tokens", () => {
@@ -23,7 +28,7 @@ describe("design tokens", () => {
   });
 
   it("no colour outside the token set is hard-coded in components", () => {
-    const allowed = new Set([...Object.values(color), ...editions.flatMap((e) => [e.finish, e.sky, e.ground, e.light, e.ui, e.uiSoft])].map((h) => h.toLowerCase()));
+    const allowed = new Set([...Object.values(color), ...editions.flatMap(editionColours)].map((h) => h.toLowerCase()));
     const dir = path.join(__dirname, "../src");
     const offenders: string[] = [];
     const walk = (d: string) => {

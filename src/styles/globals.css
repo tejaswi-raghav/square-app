@@ -1,5 +1,6 @@
 @import "./tokens.css";
 @import "./sections.css";
+@import "./western.css";
 
 *,
 *::before,
@@ -56,20 +57,20 @@ p { margin: 0 0 1em; }
 .lede { font-size: var(--step-1); line-height: 1.4; color: var(--soft); max-width: 40ch; letter-spacing: -0.01em; }
 .soft { color: var(--soft); }
 .label {
-  font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.02em;
-  text-transform: lowercase; color: var(--soft);
+  font-family: var(--font-cond); font-size: 0.95rem; letter-spacing: 0.02em; font-weight: 500;
+  color: var(--soft);
 }
 .mono { font-family: var(--font-mono); font-size: var(--step--1); }
 
 /* Section marker: a filled square plus a number. The brand's signature. */
-.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--step--1); color: var(--soft); }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-cond); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
 .mark::before { content: ""; width: 10px; height: 10px; background: currentColor; }
 .mark b { color: var(--fg); font-weight: 500; }
 
 /* Evidence strength tags: shape, not just colour, carries meaning. */
 .tag {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: var(--step--1); line-height: 1;
+  font-family: var(--font-cond); font-size: 0.86rem; letter-spacing: 0.04em; line-height: 1;
   padding: 6px 8px; border: 1px solid var(--line); max-width: 100%;
 }
 .tag::before { content: ""; width: 8px; height: 8px; border: 1.5px solid currentColor; }
@@ -104,8 +105,8 @@ p { margin: 0 0 1em; }
 .field [aria-invalid="true"] { border-color: var(--danger); }
 .err { color: var(--danger); font-size: var(--step--1); margin: 0; }
 .ok { color: var(--success); }
-[data-tone="oscuro"] .err, [data-tone="maduro"] .err { color: var(--danger-on-dark); }
-[data-tone="oscuro"] .ok, [data-tone="maduro"] .ok { color: var(--success-on-dark); }
+[data-tone="oscuro"] .err, [data-tone="maduro"] .err, [data-tone="shadow"] .err { color: var(--danger-on-dark); }
+[data-tone="oscuro"] .ok, [data-tone="maduro"] .ok, [data-tone="shadow"] .ok { color: var(--success-on-dark); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- tables ---------- */
@@ -137,6 +138,8 @@ p { margin: 0 0 1em; }
 html:not(.tones-live) [data-tone="paper"] { --bg: var(--paper); --fg: var(--ink); --soft: var(--ink-soft); --line: var(--border); --tint: var(--accent); background: var(--bg); }
 html:not(.tones-live) [data-tone="claro"] { --bg: var(--claro); --fg: var(--ink); --soft: var(--ink-soft); --tint: var(--ink); background: var(--bg); }
 html:not(.tones-live) [data-tone="maduro"] { --bg: var(--maduro); --fg: var(--claro); --soft: var(--claro); --tint: var(--colorado-claro); background: var(--bg); }
+html:not(.tones-live) [data-tone="dust"] { --bg: var(--dust); --fg: var(--ink); --soft: var(--ink-soft); --tint: var(--ink); background: var(--bg); }
+html:not(.tones-live) [data-tone="shadow"] { --bg: var(--shadow); --fg: var(--claro); --soft: var(--shadow-soft); --line: var(--shadow-line); --tint: var(--colorado-claro); background: var(--bg); }
 html:not(.tones-live) [data-tone="oscuro"] { --bg: var(--oscuro); --fg: var(--claro); --soft: var(--claro); --tint: var(--colorado-claro); background: var(--bg); }
 
 /* ---------- header ---------- */
@@ -185,7 +188,7 @@ html:not(.tones-live) [data-tone="oscuro"] { --bg: var(--oscuro); --fg: var(--cl
 .stage__poster { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 600ms var(--ease); }
 .stage[data-live="true"] .stage__poster { opacity: 0; pointer-events: none; }
 .stage__hint { position: absolute; left: 0; bottom: 0; }
-.hotspot {
+.hotspot-unused {
   width: 30px; height: 30px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
   font-family: var(--font-mono); font-size: 12px; cursor: pointer; display: grid; place-items: center; padding: 0;
   transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease);
@@ -194,12 +197,3 @@ html:not(.tones-live) [data-tone="oscuro"] { --bg: var(--oscuro); --fg: var(--cl
 .loader { width: 14px; height: 14px; background: var(--fg); animation: sq-spin 1.2s var(--ease) infinite; }
 @keyframes sq-spin { 0% { transform: rotate(0) } 50% { transform: rotate(90deg) scale(0.6) } 100% { transform: rotate(180deg) } }
 
-/* ---------- वि/V identity ---------- */
-.wm { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; color: inherit; }
-.wm__vi { display: inline-flex; align-items: baseline; gap: 0.06em; font-weight: 500; letter-spacing: -0.02em; }
-.wm__deva { font-family: var(--font-deva); font-weight: 500; font-size: 0.92em; position: relative; top: 0.02em; }
-.wm__slash { font-family: var(--font-sans); font-weight: 200; font-size: 0.86em; opacity: 0.7; margin: 0 0.04em; }
-.wm__v { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.04em; }
-.wm__by { font-family: var(--font-sans); font-size: 0.24em; letter-spacing: 0; margin-top: 0.35em; font-weight: 400; }
-.wm__by b { font-weight: 600; letter-spacing: -0.03em; }
-.eyes { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }
