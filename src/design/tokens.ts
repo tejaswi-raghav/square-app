@@ -177,7 +177,7 @@ export const editions: Edition[] = [
       rock: "#191513",
       sun: "#E9D8C0",
       sunIntensity: 2.6,
-      sunDir: [7, 3, -6],
+      sunDir: [9, 3.5, 3],
       ambient: 0.16,
       dust: "#794336",
       landform: "volcanic",

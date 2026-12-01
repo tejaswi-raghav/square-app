@@ -289,3 +289,19 @@ export function packFace(e: Edition, face: PackFace) {
   t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
   return t;
 }
+
+let figure: THREE.Texture | null = null;
+let figureLoaded: Promise<void> | null = null;
+/** Resolves once the front artwork has loaded (used by the GLB exporter). */
+export const figureReady = () => (figureArt(), figureLoaded!);
+/** The character figure for the front panel (supplied artwork, greyscale, tinted per edition). */
+export function figureArt() {
+  if (!figure) {
+    let done!: () => void;
+    figureLoaded = new Promise((r) => (done = r));
+    figure = new THREE.TextureLoader().load("/art/front-figure.webp", () => done());
+    figure.colorSpace = THREE.SRGBColorSpace;
+    figure.anisotropy = 8;
+  }
+  return figure;
+}

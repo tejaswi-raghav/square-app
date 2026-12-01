@@ -174,19 +174,19 @@ type Key = { p: number; az: number; el: number; dist: number; target: [number, n
 const TAU = Math.PI * 2;
 /** The scroll choreography of the exploded view. */
 export const KEYS: Key[] = [
-  { p: 0.0, az: 0.7, el: 0.22, dist: 20, target: [0, -6, 0], ex: 0 }, // enters from below
-  { p: 0.08, az: 0.7, el: 0.22, dist: 19, target: [0, 0, 0], ex: 0 },
-  { p: 0.24, az: 0.7 + TAU, el: 0.28, dist: 19, target: [0, 0, 0], ex: 0 }, // one full orbit
-  { p: 0.4, az: 1.02 + TAU, el: 0.3, dist: 26, target: [0, 1, 0], ex: 0.5 }, // panels separate
-  { p: 0.52, az: 0.8 + TAU, el: 0.32, dist: 29, target: [0, 1, 0], ex: 1 }, // the architecture
-  { p: 0.57, az: 0.5 + TAU, el: 0.18, dist: 14, target: [0, -1, 4.9], ex: 1 },
-  { p: 0.62, az: 0.8 + TAU, el: 0.25, dist: 12, target: [0, 5.4, 0], ex: 1 },
-  { p: 0.67, az: 1.45 + TAU, el: 0.3, dist: 13, target: [0, -0.05, 2.85], ex: 1 },
-  { p: 0.72, az: 1.25 + TAU, el: 0.55, dist: 11, target: [0, 2.35, 0.35], ex: 1 },
-  { p: 0.77, az: 0.95 + TAU, el: 0.45, dist: 13, target: [0, -2.2, 1.8], ex: 1 },
-  { p: 0.83, az: 2.64 + TAU, el: 0.2, dist: 14, target: [0, -1, -5.2], ex: 1 }, // around to the rear plate
-  { p: 0.93, az: 0.7 + 2 * TAU, el: 0.24, dist: 19, target: [0, 0, 0], ex: 0 }, // reassembles
-  { p: 1.0, az: 0.7 + 2 * TAU, el: 0.24, dist: 19, target: [0, 0, 0], ex: 0 },
+  { p: 0.0, az: 0.6, el: 0.2, dist: 20, target: [0, -6, 0], ex: 0 }, // enters from below
+  { p: 0.08, az: 0.6, el: 0.2, dist: 19, target: [0, 0, 0], ex: 0 },
+  { p: 0.24, az: 0.6 + TAU, el: 0.24, dist: 19, target: [0, 0, 0], ex: 0 }, // one full orbit
+  { p: 0.4, az: 0.7 + TAU, el: 0.16, dist: 30, target: [0, 1, 0], ex: 0.5 }, // panels separate
+  { p: 0.52, az: 0.55 + TAU, el: 0.12, dist: 44, target: [0, 2.2, 0], ex: 1 }, // the column, as in the mockup
+  { p: 0.57, az: 0.35 + TAU, el: 0.15, dist: 14, target: [-2, -3.6, 3.8], ex: 1 },
+  { p: 0.62, az: 0.7 + TAU, el: 0.2, dist: 12, target: [0, 8.2, 0], ex: 1 },
+  { p: 0.67, az: 1.0 + TAU, el: 0.25, dist: 11, target: [0, 2.95, 0.5], ex: 1 },
+  { p: 0.72, az: 0.6 + TAU, el: 0.35, dist: 9, target: [0, 4.5, 0.3], ex: 1 },
+  { p: 0.77, az: 0.9 + TAU, el: 0.3, dist: 10, target: [0, 0.3, 0.5], ex: 1 },
+  { p: 0.83, az: 2.64 + TAU, el: 0.2, dist: 15, target: [1.6, -2.8, -4.2], ex: 1 }, // around to the rear plate
+  { p: 0.93, az: 0.6 + 2 * TAU, el: 0.22, dist: 19, target: [0, 0, 0], ex: 0 }, // reassembles
+  { p: 1.0, az: 0.6 + 2 * TAU, el: 0.22, dist: 19, target: [0, 0, 0], ex: 0 },
 ];
 
 /** Which part the camera is visiting at a given progress. */
@@ -212,9 +212,9 @@ export function sample(p: number): Key {
 function ScrollCamera({ progress, explode, compact }: { progress: React.RefObject<number>; explode: React.RefObject<number>; compact: boolean }) {
   const { camera } = useThree();
   useEffect(() => {
-    // Shift the frame so the subject sits right of the captions on wide screens.
+    // Shift the subject left so the annotation column sits on the right, as in the mockup.
     const cam = camera as THREE.PerspectiveCamera;
-    cam.filmOffset = compact ? 0 : -4.5;
+    cam.filmOffset = compact ? 0 : 3;
     cam.updateProjectionMatrix();
   }, [camera, compact]);
   const cur = useRef(sample(0));
@@ -268,17 +268,21 @@ function Annotations({ build, overlay, progress, compact }: { build: React.RefOb
       const sep = partT(id, ex.current) > 0.6 || id === "frame";
       const inView = v.z < 1 && x > -40 && x < size.width + 40 && y > -40 && y < size.height + 40;
       const on = show && sep && inView && (compact ? active === id : true);
-      rows.push({ id, x, y, side: x < size.width / 2 ? -1 : 1, on });
+      rows.push({ id, x, y, side: compact ? (x < size.width / 2 ? -1 : 1) : 1, on });
     }
     // Column layout, resolving overlaps from top to bottom.
-    const colW = compact ? 0 : Math.min(260, size.width * 0.2);
+    const colW = compact ? 0 : Math.min(300, size.width * 0.22);
     for (const side of [-1, 1]) {
       const col = rows.filter((r) => r.side === side && r.on).sort((a, b) => a.y - b.y);
-      // the left column starts below the caption block
-      let last = side < 0 && !compact ? Math.min(size.height * 0.42, 360) - 64 : -Infinity;
-      for (const r of col) {
-        const ly = Math.max(r.y, last + 64);
-        last = ly;
+      // Space labels evenly enough to fit, then lift the column if it runs off the bottom.
+      const gap = Math.min(66, (size.height - 150) / Math.max(1, col.length));
+      const ys: number[] = [];
+      let last = 96 - gap;
+      for (const r of col) ys.push((last = Math.max(r.y, last + gap)));
+      const over = (ys[ys.length - 1] ?? 0) - (size.height - 70);
+      if (over > 0) for (let i = 0; i < ys.length; i++) ys[i] = Math.max(96 + i * gap, ys[i] - over);
+      for (const [i, r] of col.entries()) {
+        const ly = ys[i];
         const lx = side < 0 ? 24 + colW : size.width - 24 - colW;
         const label = o.labels[r.id], line = o.lines[r.id], dot = o.dots[r.id];
         const isActive = active === r.id;

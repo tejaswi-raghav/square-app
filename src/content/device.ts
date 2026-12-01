@@ -67,8 +67,8 @@ export const device = {
       n: 3,
       name: "Front panel",
       kind: "exterior",
-      what: "Brushed metal with one engraved mark, वि. Nothing else: no logo, no flavour name, no picture.",
-      material: "Brushed metal, edition finish",
+      what: "Brushed metal printed with the front artwork: वि and the lone rider from the concept art, in a tint of the edition finish. No flavour name and no claim.",
+      material: "Brushed metal, printed artwork",
       status: "Conceptual form",
     },
     {

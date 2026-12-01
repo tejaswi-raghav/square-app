@@ -31,7 +31,7 @@ describe("वि device geometry", () => {
   it("is not a rounded box: housing, panels, collar and mouthpiece are separate machined meshes", () => {
     const names: string[] = [];
     build().root.traverse((o) => o.name && names.push(o.name));
-    for (const n of ["frame-ring", "front-panel", "front-engraving-vi", "rear-panel", "rear-plate-label", "collar-ring", "mouthpiece-shell", "control-button"]) expect(names).toContain(n);
+    for (const n of ["frame-ring", "front-panel", "front-artwork", "rear-panel", "rear-plate-label", "collar-ring", "mouthpiece-shell", "control-button"]) expect(names).toContain(n);
   });
 
   it("assembles at 0 and separates every moving part at 1", () => {

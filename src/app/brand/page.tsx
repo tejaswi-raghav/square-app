@@ -26,7 +26,8 @@ const assets: Array<[string, string, string]> = [
   ["Three packaging concepts", "made", "3D carton + flat fronts"],
   ["Three environments", "made", "procedural terrain, sky, sun and dust"],
   ["Browser favicon from the eyes image", "made", "favicon.ico, icon.png, apple-icon.png, manifest icons"],
-  ["Photographic landscapes or film plates", "not made", "We used procedural landscapes rather than unlicensed stock or film stills"],
+  ["Reference photography (cinematography, materials, rear typography, product presentation)", "in use", "Chapter backdrops, from the supplied reference set"],
+  ["Front artwork (lone rider)", "in use", "From the supplied concept art, tinted per edition"],
   ["Functional internals", "not designed, deliberately", "Reserved research volumes until validated by qualified professionals"],
 ];
 
@@ -34,7 +35,7 @@ export default function BrandPage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="ds" kicker="design system" lines={["Rustic. Restrained.", "Typographic."]} lede="The product identity is type alone: वि on the object, V by square. beside it. The landscape supplies colour; the eyes belong only in the browser tab." />
+      <PageHero n="ds" kicker="design system" lines={["Rustic. Restrained.", "Typographic."]} lede="वि and the lone rider on the front of the object, V by square. beside it. The landscape supplies colour; the eyes belong only in the browser tab." />
       <section className="section" data-tone="paper" aria-labelledby="ds-wm">
         <div className="wrap ds">
           <h2 id="ds-wm" className="kicker">wordmark</h2>
@@ -44,7 +45,7 @@ export default function BrandPage() {
           </div>
           <p className="ds__note">
             Noto Serif Devanagari, weight 600, set with a hand-built 12° oblique because the face has no italic. The conjunct वि (va + vowel sign i) is always
-            set as live text or rendered from the font, never redrawn, so it stays correct. On the device it is the only mark on the front.
+            set as live text or rendered from the font, never redrawn, so it stays correct. On the device it sits with the lone-rider artwork on the front panel.
           </p>
 
           <h2 className="kicker ds__gap">typography</h2>

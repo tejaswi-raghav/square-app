@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { color, type Edition } from "@/design/tokens";
-import { applyExplode, buildDevice, type DeviceBuild } from "@/three/device";
+import { applyExplode, artTint, buildDevice, type DeviceBuild } from "@/three/device";
 import * as T from "@/three/textures";
 
 function useFontsReady(cb: () => void) {
@@ -39,17 +39,16 @@ export function Device({
   const b = useMemo(() => buildDevice(edition), []);
   const spinner = useRef<THREE.Group>(null);
   const cur = useRef(typeof explode === "number" ? explode : 0);
-  const target = useRef({ finish: new THREE.Color(edition.finish), trim: new THREE.Color(edition.trim), metal: { ...edition.metal } });
+  const target = useRef({ finish: new THREE.Color(edition.finish), trim: new THREE.Color(edition.trim), art: artTint(edition), metal: { ...edition.metal } });
   const printed = useRef(edition.code);
 
   // Printed surfaces follow the edition (and are redrawn once web fonts are ready).
   const reprint = useMemo(
     () => () => {
-      const old = [b.mats.engraving.map, b.mats.plate.map];
-      b.mats.engraving.map = T.engraving(edition.ink).map;
+      const old = b.mats.plate.map;
       b.mats.plate.map = T.rearLabel(edition);
-      b.mats.engraving.needsUpdate = b.mats.plate.needsUpdate = true;
-      old.forEach((t) => t?.dispose());
+      b.mats.plate.needsUpdate = true;
+      old?.dispose();
       printed.current = edition.code;
     },
     [b, edition],
@@ -57,7 +56,7 @@ export function Device({
   useFontsReady(reprint);
 
   useEffect(() => {
-    target.current = { finish: new THREE.Color(edition.finish), trim: new THREE.Color(edition.trim), metal: { ...edition.metal } };
+    target.current = { finish: new THREE.Color(edition.finish), trim: new THREE.Color(edition.trim), art: artTint(edition), metal: { ...edition.metal } };
     if (printed.current !== edition.code) reprint();
     b.mats.smoke.attenuationColor.set(edition.smoke).lerp(new THREE.Color(color.claro), 0.25);
     b.mats.smoke.color.set(edition.smoke).lerp(new THREE.Color(color.paper), 0.62);
@@ -81,6 +80,7 @@ export function Device({
     const t = target.current;
     b.mats.shell.color.lerp(t.finish, k);
     b.mats.trim.color.lerp(t.trim, k);
+    b.mats.artwork.color.lerp(t.art, k);
     b.mats.shell.metalness = THREE.MathUtils.lerp(b.mats.shell.metalness, t.metal.metalness, k);
     b.mats.shell.roughness = THREE.MathUtils.lerp(b.mats.shell.roughness, Math.min(1, t.metal.roughness * 1.9), k);
     const goal = typeof explode === "number" ? explode : explode.current ?? 0;
