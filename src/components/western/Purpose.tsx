@@ -2,6 +2,7 @@ import Link from "next/link";
 import { loop } from "@/content/site";
 import { Cite } from "../ui/Cite";
 import { ScienceExplainer } from "../sections/ScienceExplainer";
+import { Band } from "./Band";
 
 /** The dependence loop, drawn on a square: six stations around the edge, one direction of travel. */
 function LoopDiagram() {
@@ -47,14 +48,13 @@ function LoopDiagram() {
 /** Chapter 04. Why the object exists: dependence is chemistry and ritual together. */
 export function Purpose() {
   return (
-    <section className="chapter purpose" data-tone="paper" aria-labelledby="purpose-title">
-      <div className="wrap">
-        <p className="kicker">04 · the purpose</p>
-        <h2 id="purpose-title" className="chapter__title">
-          Dependence is chemistry
-          <br />
-          <em>and ritual.</em>
-        </h2>
+    <section className="purpose" data-tone="paper" aria-labelledby="purpose-title">
+      <Band img="cinematography" kicker="04 · the purpose" id="purpose-title" tall position="50% 60%">
+        Dependence is chemistry
+        <br />
+        <em>and ritual.</em>
+      </Band>
+      <div className="wrap chapter chapter--banded">
         <div className="purpose__cols">
           <div className="purpose__text">
             <p className="lede">

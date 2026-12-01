@@ -1,36 +1,26 @@
 import { device, type PartId } from "@/content/device";
+import { explodeSpec, footprint } from "@/three/explode";
 
 /**
- * Side-elevation technical drawing of the exploded assembly (depth runs left to right, rear to front).
- * Used where WebGL is unavailable, and as the accessible, readable alternative to the 3D sequence.
- * Positions mirror src/three/device.ts.
+ * Front-elevation technical drawing of the exploded assembly, in the mockup's layout: the column of
+ * parts on the left, a numbered label column on the right. Used where WebGL is unavailable and as the
+ * readable alternative to the 3D sequence. Positions come from src/three/explode.ts.
  */
-type Shape = { id: PartId; z: number; y: number; d: number; h: number; kind: "solid" | "reserved" | "smoke" };
-const S = 52; // px per unit (10 mm)
-const shapes: Shape[] = [
-  { id: "rear", z: -0.71 - 4.4, y: -1, d: 0.18, h: 4.3, kind: "solid" },
-  { id: "chassis", z: -2.6, y: -1, d: 0.92, h: 3.96, kind: "solid" },
-  { id: "power", z: -0.18 - 1.4, y: -2.55 - 0.4, d: 0.4, h: 0.9, kind: "reserved" },
-  { id: "frame", z: 0, y: -1, d: 1.24, h: 4.4, kind: "solid" },
-  { id: "moduleB", z: 0.35, y: 0.88 + 1.15, d: 0.5, h: 0.5, kind: "reserved" },
-  { id: "moduleC", z: 0.3 + 1.5, y: -1.9 - 0.3, d: 0.08, h: 1.0, kind: "reserved" },
-  { id: "moduleA", z: 0.12 + 2.7, y: -0.25 + 0.2, d: 0.5, h: 1.5, kind: "reserved" },
-  { id: "front", z: 0.71 + 4.2, y: -1, d: 0.18, h: 4.3, kind: "solid" },
-  { id: "collar", z: 0, y: 1.345 + 2.0, d: 1.28, h: 0.29, kind: "solid" },
-];
-const X = (z: number) => (z + 6) * S;
-const Y = (y: number) => (7.6 - y) * S;
+const S = 40; // px per unit (10 mm)
+const X0 = 7, Y0 = 9.8; // origin offset in units
 
-export function ExplodedDrawing({ className, title = "Exploded side elevation of the वि concept" }: { className?: string; title?: string }) {
-  const label = (id: PartId) => device.parts.find((p) => p.id === id)!;
-  const mp = { base: 1.49 + 3.6, top: 3.42 + 3.6 };
-  const ids: PartId[] = ["mouthpiece", "collar", "moduleB", "front", "moduleA", "moduleC", "frame", "chassis", "power", "rear"];
-  const anchor = (id: PartId): [number, number] => {
-    if (id === "mouthpiece") return [X(0.4), Y((mp.base + mp.top) / 2)];
-    const s = shapes.find((x) => x.id === id)!;
-    return [X(s.z + s.d / 2), Y(s.y + s.h / 2) + 6];
+export function ExplodedDrawing({ className, title = "Exploded front elevation of the वि concept" }: { className?: string; title?: string }) {
+  const ids = (Object.keys(footprint) as PartId[]).sort((a, b) => footprint[a].at[2] + explodeSpec[a].to[2] - (footprint[b].at[2] + explodeSpec[b].to[2]));
+  const pos = (id: PartId) => {
+    const f = footprint[id], t = explodeSpec[id].to;
+    // a light oblique: depth shifts parts up and right, so stacked panels stay visible
+    const z = f.at[2] + t[2];
+    return { x: f.at[0] + t[0] + z * 0.35, y: f.at[1] + t[1] + z * 0.2, w: f.size[0], h: f.size[1] };
   };
-  const W = 12 * S + 380, H = 11.4 * S;
+  const px = (x: number) => (x + X0) * S;
+  const py = (y: number) => (Y0 - y) * S;
+  const W = 14 * S + 400, H = 16.2 * S;
+  const order: PartId[] = ["mouthpiece", "collar", "moduleB", "moduleA", "moduleC", "control", "rear", "chassis", "power", "frame", "front"];
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={`drawing ${className ?? ""}`} role="img" aria-labelledby="drawing-title">
       <title id="drawing-title">{title}</title>
@@ -39,41 +29,47 @@ export function ExplodedDrawing({ className, title = "Exploded side elevation of
           <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" strokeWidth="1" />
         </pattern>
       </defs>
-      <line x1={X(-6)} x2={X(6)} y1={Y(-3.4)} y2={Y(-3.4)} className="drawing__axis" />
-      <line x1={X(0)} x2={X(0)} y1={Y(7.4)} y2={Y(-3.6)} className="drawing__axis" strokeDasharray="10 4 2 4" />
-      {shapes.map((s) => (
-        <rect
-          key={s.id}
-          x={X(s.z - s.d / 2)}
-          y={Y(s.y + s.h / 2)}
-          width={s.d * S}
-          height={s.h * S}
-          rx={s.kind === "solid" ? Math.min(8, s.d * S * 0.3) : 0}
-          className={`drawing__part drawing__part--${s.kind}`}
-          fill={s.kind === "reserved" ? "url(#hatch)" : undefined}
-        />
-      ))}
-      <path
-        className="drawing__part drawing__part--smoke"
-        d={`M${X(-0.55)} ${Y(mp.base)} L${X(-0.33)} ${Y(mp.top - 0.15)} Q${X(0)} ${Y(mp.top + 0.08)} ${X(0.33)} ${Y(mp.top - 0.15)} L${X(0.55)} ${Y(mp.base)} Z`}
-      />
-      {ids.map((id, i) => {
-        const [ax, ay] = anchor(id);
-        const ly = 40 + i * ((H - 80) / (ids.length - 1));
-        const lx = 12 * S + 40;
-        const p = label(id);
+      {ids.map((id) => {
+        const p = pos(id);
+        const kind = device.parts.find((x) => x.id === id)!.kind;
+        if (id === "mouthpiece") {
+          const b = p.y - p.h / 2, t = p.y + p.h / 2;
+          return <path key={id} className="drawing__part drawing__part--smoke" d={`M${px(p.x - 1.12)} ${py(b)} L${px(p.x - 0.82)} ${py(t)} L${px(p.x + 0.82)} ${py(t)} L${px(p.x + 1.12)} ${py(b)} Z`} />;
+        }
+        const reserved = kind === "research" || id === "power";
         return (
-          <g key={id} className={`drawing__callout ${p.kind === "research" ? "is-research" : ""}`}>
-            <polyline points={`${ax},${ay} ${lx - 24},${ly} ${lx - 6},${ly}`} />
+          <rect
+            key={id}
+            x={px(p.x - p.w / 2)}
+            y={py(p.y + p.h / 2)}
+            width={p.w * S}
+            height={p.h * S}
+            rx={reserved ? 0 : Math.min(28, p.w * S * 0.17)}
+            className={`drawing__part drawing__part--${reserved ? "reserved" : "solid"}`}
+            fill={reserved ? "url(#hatch)" : undefined}
+          />
+        );
+      })}
+      {order.map((id, i) => {
+        const p = pos(id);
+        const part = device.parts.find((x) => x.id === id)!;
+        const ax = px(p.x + p.w / 2 - 0.15), ay = py(p.y);
+        const lx = 14 * S + 40, ly = 40 + i * ((H - 110) / (order.length - 1));
+        return (
+          <g key={id} className={`drawing__callout ${part.kind === "research" ? "is-research" : ""}`}>
+            <polyline points={`${ax},${ay} ${lx - 30},${ly} ${lx - 8},${ly}`} />
             <circle cx={ax} cy={ay} r="3" />
             <text x={lx} y={ly + 5}>
-              <tspan className="drawing__n">{String(p.n).padStart(2, "0")}</tspan> {p.name}
+              <tspan className="drawing__n">{String(part.n).padStart(2, "0")}</tspan> {part.name}
+            </text>
+            <text x={lx} y={ly + 26} className="drawing__s">
+              {part.status}
             </text>
           </g>
         );
       })}
-      <text x={X(-6)} y={H - 8} className="drawing__note">
-        Side elevation · rear ← → front · 1 square = 10 mm · hatched = reserved research volume, not designed
+      <text x={10} y={H - 8} className="drawing__note">
+        Front elevation, exploded · 1 square = 10 mm · hatched = reserved research volume, not designed
       </text>
     </svg>
   );

@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { editionByCode, type EditionCode } from "@/design/tokens";
 import { buildDevice, buildPackaging } from "@/three/device";
+import { figureReady } from "@/three/textures";
 import { RenderScene } from "@/components/three/lazy";
 
 declare global {
@@ -35,6 +36,7 @@ export function RenderTool() {
   useEffect(() => {
     window.__exportGLB = async (code) => {
       await document.fonts.ready;
+      await figureReady();
       const e = editionByCode(code);
       const scene = new THREE.Scene();
       scene.name = `vi-${code}`;

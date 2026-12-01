@@ -16,20 +16,8 @@ export const BODY = { w: 4.4, h: 4.4, frameDepth: 1.24, panel: 0.18, cy: -1.0 };
 const ZP = BODY.frameDepth / 2 + BODY.panel / 2; // panel centre z
 export const TOP = BODY.cy + BODY.h / 2; // 1.2
 
-/** Exploded offset of each part (added to its assembled position) and when it moves. */
-export const explodeSpec: Record<PartId, { to: [number, number, number]; from: number; until: number }> = {
-  front: { to: [0, 0, 4.2], from: 0.0, until: 0.45 },
-  rear: { to: [0, 0, -4.4], from: 0.04, until: 0.5 },
-  mouthpiece: { to: [0, 3.6, 0], from: 0.08, until: 0.5 },
-  collar: { to: [0, 2.0, 0], from: 0.12, until: 0.52 },
-  control: { to: [2.0, 0, 0], from: 0.14, until: 0.5 },
-  frame: { to: [0, 0, 0], from: 0, until: 1 },
-  moduleA: { to: [0, 0.2, 2.7], from: 0.42, until: 0.85 },
-  moduleC: { to: [0, -0.3, 1.5], from: 0.46, until: 0.88 },
-  moduleB: { to: [0, 1.15, 0.35], from: 0.5, until: 0.9 },
-  power: { to: [0, -0.4, -1.4], from: 0.5, until: 0.92 },
-  chassis: { to: [0, 0, -2.6], from: 0.54, until: 0.96 },
-};
+import { explodeSpec } from "./explode";
+export { explodeSpec };
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 export function partT(id: PartId, e: number) {
@@ -52,6 +40,22 @@ export const anchors: Record<PartId, [number, number, number]> = {
   rear: [1.4, BODY.cy - 1.4, -ZP - 0.1],
 };
 
+/** Artwork tint: the edition finish, lifted toward the warm canvas so the figure stays legible. */
+export function artTint(e: Edition) {
+  const k = e.code === "CL" ? 0.5 : e.code === "CM" ? 0.3 : 0.58;
+  return new THREE.Color(e.finish).lerp(new THREE.Color(color.paper), k);
+}
+
+/** Maps a flat shape's UVs to 0..1 across its bounding box. */
+function normaliseUV(g: THREE.BufferGeometry) {
+  g.computeBoundingBox();
+  const b = g.boundingBox!;
+  const uv = g.attributes.uv as THREE.BufferAttribute;
+  const pos = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) - b.min.x) / (b.max.x - b.min.x), (pos.getY(i) - b.min.y) / (b.max.y - b.min.y));
+  uv.needsUpdate = true;
+}
+
 export interface BuildOptions {
   /** Draw canvas textures (browser only). The exporter keeps them; tests turn them off. */
   textures?: boolean;
@@ -61,7 +65,6 @@ export function deviceMaterials(e: Edition, opts: BuildOptions = {}) {
   const tx = opts.textures !== false;
   const brushed = tx ? T.brushed(11) : null;
   const wear = tx ? T.weathering(5, e.metal.wear) : null;
-  const engr = tx ? T.engraving(e.ink) : null;
   const shell = new THREE.MeshStandardMaterial({
     name: `shell-${e.code}`,
     color: e.finish,
@@ -97,16 +100,20 @@ export function deviceMaterials(e: Edition, opts: BuildOptions = {}) {
   });
   const polymer = new THREE.MeshStandardMaterial({ name: "polymer", color: color.shadow, metalness: 0, roughness: 0.82 });
   const chimney = new THREE.MeshStandardMaterial({ name: "chimney", color: color.oscuro, metalness: 0.2, roughness: 0.5 });
-  const engraving = new THREE.MeshStandardMaterial({
-    name: `engraving-${e.code}`,
-    map: engr?.map ?? null,
-    transparent: true,
-    metalness: 0.15,
-    roughness: 0.75,
+  // The front artwork: the character figure and वि from the concept mockup, printed in a tint of
+  // the edition finish so each edition reads as its own colourway.
+  const artwork = new THREE.MeshStandardMaterial({
+    name: `artwork-${e.code}`,
+    map: tx ? T.figureArt() : null,
+    color: artTint(e),
+    emissive: artTint(e).multiplyScalar(0.06),
+    emissiveMap: tx ? T.figureArt() : null,
+    metalness: 0.25,
+    roughness: 0.72,
+    bumpMap: tx ? brushed : null,
+    bumpScale: 0.12,
     polygonOffset: true,
     polygonOffsetFactor: -2,
-    color: tx ? "#ffffff" : e.ink,
-    opacity: tx ? 1 : 0,
   });
   const plateMat = new THREE.MeshStandardMaterial({
     name: `plate-${e.code}`,
@@ -129,7 +136,7 @@ export function deviceMaterials(e: Edition, opts: BuildOptions = {}) {
     roughness: 1,
   });
   const researchLine = new THREE.LineBasicMaterial({ name: "research-edge", color: color.coloradoClaro, transparent: true, opacity: 0.95 });
-  return { shell, trim, smoke, polymer, chimney, engraving, plate: plateMat, research, researchLine, maps: { brushed, wear, engr } };
+  return { shell, trim, smoke, polymer, chimney, artwork, plate: plateMat, research, researchLine, maps: { brushed, wear } };
 }
 export type DeviceMaterials = ReturnType<typeof deviceMaterials>;
 
@@ -177,8 +184,10 @@ export function buildDevice(e: Edition, opts: BuildOptions = {}) {
 
   // Front and rear panels: inset slightly so the seam reads as a fine shadow line.
   const panelGeo = () => plate(BODY.w - 0.1, BODY.h - 0.1, 0.76, BODY.panel, 0.045).translate(0, BODY.cy, 0);
-  const engrPlane = new THREE.PlaneGeometry(BODY.w - 0.2, BODY.h - 0.2).translate(0, BODY.cy, ZP + BODY.panel / 2 + 0.003);
-  add("front", mesh(panelGeo().translate(0, 0, ZP), m.shell, "front-panel"), mesh(engrPlane, m.engraving, "front-engraving-vi", false));
+  const artGeo = new THREE.ShapeGeometry(roundedRect(BODY.w - 0.34, BODY.h - 0.34, 0.6), 24);
+  normaliseUV(artGeo);
+  artGeo.translate(0, BODY.cy, ZP + BODY.panel / 2 + 0.003);
+  add("front", mesh(panelGeo().translate(0, 0, ZP), m.shell, "front-panel"), mesh(artGeo, m.artwork, "front-artwork", false));
 
   const rearPanel = mesh(panelGeo().translate(0, 0, -ZP), m.shell, "rear-panel");
   const tag = plate(3.5, 3.36, 0.14, 0.035, 0.012);

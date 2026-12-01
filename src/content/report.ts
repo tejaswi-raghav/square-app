@@ -41,3 +41,43 @@ export const roadmap = [
   { stage: "5 · Trials", what: "Randomised trials against an approved treatment such as varenicline tablets, with quitting confirmed by tests." },
   { stage: "6 · Approval", what: "A full submission to regulators such as CDSCO. Only after approval could anyone use it." },
 ];
+
+/**
+ * Why varenicline cannot simply replace the nicotine in a vape. From our extended research on inhaled
+ * varenicline. Each point carries its source; no dose or quantity is stated.
+ */
+export const heatedVape: Array<{ t: string; d: string; cite: string[] }> = [
+  {
+    t: "No human evidence at all",
+    d: "No clinical trial or lung pharmacokinetic study of inhaled, nebulised or vaporised varenicline has been reported. Pulmonary delivery has been proposed and patented as an idea, not tested.",
+    cite: ["islam-rahman-2012", "varenicline-pulmonary-patent"],
+  },
+  {
+    t: "It does not work puff by puff",
+    d: "One low dose already fills nearly all the brain's α4β2 receptors, yet it did not ease withdrawal the way smoking did. Varenicline also clears slowly, so extra puffs would add exposure and side effects, not relief.",
+    cite: ["lotfipour-2012", "cochrane-partial-agonists"],
+  },
+  {
+    t: "Heat and impurities",
+    d: "Vapes work by heating liquid. Varenicline can form a nitrosamine impurity that caused a worldwide recall in 2021, and nobody has shown it stays intact at vaping temperatures.",
+    cite: ["fda-nnv"],
+  },
+  {
+    t: "The airway reacts to it",
+    d: "Even the tiny dose in the dry-eye nasal spray made most users sneeze, and some cough or get a sore throat. Lung tolerance at quitting doses is unknown.",
+    cite: ["tyrvaya-label"],
+  },
+  {
+    t: "What already works",
+    d: "Varenicline tablets with counselling helped young people quit vaping: 51% vs 14% at the end of treatment, 28% vs 7% at six months.",
+    cite: ["evins-2025"],
+  },
+];
+
+/** The approaches, side by side. The evidence column says only what the sources show. */
+export const approaches: Array<{ name: string; how: string; evidence: string; risk: string; cite?: string[] }> = [
+  { name: "Varenicline in a heated vape", how: "Varenicline heated in e-liquid", evidence: "None in people", risk: "Heat breakdown, nitrosamine, airway irritation; no puff-by-puff relief", cite: ["fda-nnv", "lotfipour-2012"] },
+  { name: "Unheated inhaler (powder or mist)", how: "The वि research direction", evidence: "None in people: a proposal and a patent filing", risk: "Avoids heat, but lung safety and any dose are unknown", cite: ["islam-rahman-2012", "varenicline-pulmonary-patent"] },
+  { name: "Tablets plus a nicotine-free ritual", how: "Swallowed varenicline; the habit kept separately", evidence: "Being studied", risk: "Keeps the medicine out of the lungs" },
+  { name: "Varenicline tablets plus support", how: "The approved treatment", evidence: "Strong for smoking; positive trials for vaping", risk: "Nausea is common; no lung exposure", cite: ["cochrane-partial-agonists", "evins-2025"] },
+];

@@ -301,6 +301,42 @@ export const sources: Source[] = [
     kind: "government",
     supports: "Varenicline batches were recalled in 2021 because of a nitrosamine impurity (N-nitroso-varenicline).",
   },
+  {
+    id: "lotfipour-2012",
+    title: "A single administration of low-dose varenicline saturates α4β2* nicotinic acetylcholine receptors in the human brain",
+    publisher: "Neuropsychopharmacology (Lotfipour et al.)",
+    year: 2012,
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3358744",
+    kind: "science",
+    supports: "A single low dose of varenicline fills nearly all α4β2* receptors in the thalamus and brainstem, yet did not reduce withdrawal; smoking to satiety did.",
+  },
+  {
+    id: "islam-rahman-2012",
+    title: "Improved treatment of nicotine addiction and emerging pulmonary drug delivery",
+    publisher: "Drug Discoveries & Therapeutics (Islam and Rahman)",
+    year: 2012,
+    url: "https://www.jstage.jst.go.jp/article/ddt/6/3/6_2012.v6.3.123/_article",
+    kind: "science",
+    supports: "Pulmonary delivery of quit medicines has been proposed as a future route; pulmonary delivery of varenicline had not been studied.",
+  },
+  {
+    id: "varenicline-pulmonary-patent",
+    title: "Compositions and methods for intranasal, buccal, sublingual and pulmonary delivery of varenicline (EP1802276A1)",
+    publisher: "European Patent Office",
+    year: 2007,
+    url: "https://data.epo.org/gpi/EP1802276A1",
+    kind: "government",
+    supports: "Pulmonary delivery of varenicline was described in a patent filing (priority 2004); the European application is listed as withdrawn.",
+  },
+  {
+    id: "evins-2025",
+    title: "Varenicline for youth nicotine vaping cessation: a randomized clinical trial",
+    publisher: "JAMA (Evins et al.)",
+    year: 2025,
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12019676",
+    kind: "trial",
+    supports: "In 261 people aged 16 to 25 who vaped nicotine, varenicline tablets plus counselling gave 51% vs 14% continuous abstinence at the end of treatment and 28% vs 7% at six months.",
+  },
 ];
 
 export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s])) as Record<string, Source>;

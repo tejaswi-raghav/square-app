@@ -9,15 +9,39 @@ import { Stage } from "../three/Stage";
 import { ExplodedScene } from "../three/lazy";
 import { activeAt, type Overlay } from "../three/western";
 import { ExplodedDrawing } from "./Drawing";
+import { Band } from "./Band";
 
 const STAGES = [
-  { at: 0, k: "i", t: "The assembled object", s: "Forty-four millimetres square. One engraved mark." },
+  { at: 0, k: "i", t: "The assembled object", s: "Forty-four millimetres square. वि and the lone rider on the front." },
   { at: 0.08, k: "ii", t: "Turn", s: "A machined frame, brushed panels and minimal seams." },
   { at: 0.24, k: "iii", t: "Separate", s: "The exterior comes away: panels, collar, mouthpiece, control." },
   { at: 0.4, k: "iv", t: "The architecture", s: "Structure, interface and three reserved research volumes." },
   { at: 0.54, k: "v", t: "Part by part", s: "" },
   { at: 0.87, k: "vi", t: "Reassemble", s: "The hatched volumes stay unresolved until qualified pharmaceutical and medical-device work resolves them." },
 ];
+
+/** Line icons for the annotation column, in the manner of the mockup. */
+function Icon({ id }: { id: PartId }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinejoin: "round" as const };
+  const g: Record<PartId, React.ReactNode> = {
+    mouthpiece: <path d="M8 24h14l-2-16h-10z" {...common} />,
+    collar: <><ellipse cx="15" cy="12" rx="9" ry="3" {...common} /><path d="M6 12v5c0 1.7 4 3 9 3s9-1.3 9-3v-5" {...common} /></>,
+    front: <><rect x="6" y="6" width="18" height="18" rx="4" {...common} /><path d="M11 18l4-7 4 7" {...common} /></>,
+    control: <rect x="12" y="5" width="6" height="20" rx="2" {...common} />,
+    frame: <><rect x="5" y="5" width="20" height="20" rx="5" {...common} /><rect x="9" y="9" width="12" height="12" rx="3" {...common} /></>,
+    chassis: <><rect x="6" y="6" width="18" height="18" rx="3" {...common} /><path d="M6 12h18M6 18h18" {...common} /></>,
+    moduleA: <><rect x="6" y="9" width="18" height="12" strokeDasharray="3 2" {...common} /><path d="M10 15h10" {...common} /></>,
+    moduleB: <><rect x="6" y="9" width="18" height="12" strokeDasharray="3 2" {...common} /><path d="M15 12v6" {...common} /></>,
+    moduleC: <><rect x="6" y="9" width="18" height="12" strokeDasharray="3 2" {...common} /><circle cx="15" cy="15" r="2" {...common} /></>,
+    power: <rect x="6" y="10" width="18" height="10" strokeDasharray="3 2" {...common} />,
+    rear: <><rect x="6" y="6" width="18" height="18" rx="2" {...common} /><path d="M10 11h10M10 15h10M10 19h6" {...common} /></>,
+  };
+  return (
+    <svg viewBox="0 0 30 30" className="ann__icon" aria-hidden>
+      {g[id]}
+    </svg>
+  );
+}
 
 const mq = "(max-width: 760px)";
 const sub = (cb: () => void) => {
@@ -66,6 +90,11 @@ export function Inside() {
 
   return (
     <section id="inside" className="inside" data-tone="dust" aria-labelledby="inside-title">
+      <Band img="product-presentation" kicker="03 · inside वि" position="50% 50%">
+        Precise. Three-dimensional.
+        <br />
+        <em>Taken apart.</em>
+      </Band>
       {reduced ? (
         <div className="wrap inside__static">
           <p className="kicker">03 · inside वि</p>
@@ -89,6 +118,7 @@ export function Inside() {
             {!compact &&
               parts.map((p) => (
                 <div key={p.id} className="ann" data-kind={p.kind} aria-hidden ref={(el) => void (overlay.current.labels[p.id] = el)} style={{ opacity: 0 }}>
+                  <Icon id={p.id} />
                   <span className="ann__n">{String(p.n).padStart(2, "0")}</span>
                   <span className="ann__name">{p.name}</span>
                   <span className="ann__status">{p.status}</span>
@@ -117,6 +147,11 @@ export function Inside() {
           </div>
         </div>
       )}
+      <Band img="rear-typography" kicker="the parts, in order">
+        Technical,
+        <br />
+        <em>understated identification.</em>
+      </Band>
       <div className="wrap inside__list" aria-labelledby="parts-title">
         <div className="inside__listhead">
           <h3 id="parts-title" className="kicker">the parts, in order</h3>

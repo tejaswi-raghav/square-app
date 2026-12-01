@@ -272,3 +272,24 @@ h1 em, h2 em { font-family: var(--font-serif); font-weight: 400; }
 @media (max-width: 900px) { .ds__sw { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ds__eds { grid-template-columns: 1fr; } .ds__renders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @keyframes card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.drawing__s { font-family: var(--font-cond); font-size: 14px; letter-spacing: 0.04em; fill: currentColor; opacity: 0.7; text-transform: none; }
+
+/* annotation icons, after the mockup */
+.ann { grid-template-columns: 30px 1fr; column-gap: 12px; align-items: start; }
+.ann__icon { grid-row: span 3; width: 30px; height: 30px; color: var(--ink); }
+.ann[data-kind="research"] .ann__icon { color: var(--colorado); }
+.ann > :not(.ann__icon) { grid-column: 2; }
+
+/* ---------- reference bands ---------- */
+.band { position: relative; min-height: 72svh; display: grid; align-items: end; background-size: cover; background-repeat: no-repeat; color: var(--paper); isolation: isolate; overflow: hidden; }
+.band--tall { min-height: 88svh; }
+.band::before { content: ""; position: absolute; inset: 0; background: inherit; filter: sepia(0.35) contrast(1.05) saturate(0.85); z-index: -2; }
+.band__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--oscuro) 30%, transparent) 0%, transparent 35%, color-mix(in srgb, var(--oscuro) 82%, transparent) 100%); }
+.band__copy { padding-bottom: clamp(40px, 7vw, 88px); }
+.band__copy .kicker { color: var(--claro); }
+.band__title { font-size: var(--step-4); margin: 0; max-width: 16ch; color: var(--paper); text-shadow: 0 2px 30px color-mix(in srgb, var(--oscuro) 50%, transparent); }
+.band__title em { color: var(--claro); }
+.chapter--banded { padding-top: clamp(72px, 9vw, 120px); }
+.research__table { overflow-x: auto; margin: 40px 0 8px; }
+.research__table .table th[scope="row"] { font-family: var(--font-serif); font-size: var(--step-0); color: var(--fg); font-weight: 500; }
+.hurdles + .research__table { margin-top: 12px; }

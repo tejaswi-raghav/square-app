@@ -10,10 +10,12 @@ export const evidenceRows: Array<{ claim: string; about: "existing" | "square"; 
   { claim: "Varenicline more than doubles six-month quit rates against placebo (risk ratio 2.32, 95% CI 2.15–2.51).", about: "existing", strength: "established", label: "high certainty", cite: ["cochrane-partial-agonists"] },
   { claim: "In a 1,025-person trial, 44.0% on varenicline vs 17.7% on placebo were abstinent at weeks 9–12; 21.9% vs 8.4% through a year. Nausea affected 28.1%.", about: "existing", strength: "established", label: "landmark trial", cite: ["jorenby-2006"] },
   { claim: "Varenicline helped people quit vaping (pooled OR 2.52); nicotine replacement did not show a significant effect.", about: "existing", strength: "emerging", label: "4 small trials", cite: ["vape-meta-2026"] },
+  { claim: "In 261 young people who vaped, varenicline tablets plus counselling gave 51% vs 14% abstinence at the end of treatment and 28% vs 7% at six months.", about: "existing", strength: "established", label: "randomised trial", cite: ["evins-2025"] },
   { claim: "Cytisinicline, a related partial agonist, beat placebo in two US Phase 3 trials: about 33% vs 7%, and 30.3% vs 9.4%, at the end of a 12-week course.", about: "existing", strength: "established", label: "two Phase 3 trials", cite: ["orca-2-2023", "orca-3-2025"] },
   { claim: "Cytisine was not shown to be as good as varenicline in a 1,452-person head-to-head trial using a shorter course.", about: "existing", strength: "established", label: "single trial", cite: ["courtney-2021"] },
   { claim: "For smokeless tobacco, counselling and varenicline probably help; nicotine replacement may.", about: "existing", strength: "emerging", cite: ["cochrane-slt-2025"] },
   { claim: "Varenicline breathed in can help people quit, at some safe dose.", about: "square", strength: "hypothesis", label: "untested, no dose exists" },
+  { claim: "Heated in a vape, it would not work like nicotine: one dose already fills the receptors without easing withdrawal, and heat risks breakdown and impurities.", about: "square", strength: "established", label: "why we do not heat it", cite: ["lotfipour-2012", "fda-nnv"] },
   { claim: "Keeping the hand-and-breath ritual, without nicotine, helps people stay quit.", about: "square", strength: "hypothesis", label: "untested" },
   { claim: "A lockout and a fixed course stop the device becoming a new habit.", about: "square", strength: "concept", label: "design goal" },
 ];
