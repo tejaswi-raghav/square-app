@@ -25,13 +25,26 @@ function Float({ children, reduced, spin = 0 }: { children: React.ReactNode; red
   return <group ref={g}>{children}</group>;
 }
 
-export function HeroScene({ reduced = false, onReady }: { reduced?: boolean; onReady?: () => void }) {
+export function HeroScene({
+  reduced = false,
+  onReady,
+  finish,
+  code,
+  mood = "studio",
+}: {
+  reduced?: boolean;
+  onReady?: () => void;
+  finish?: string;
+  code?: string;
+  mood?: "studio" | "night";
+}) {
+  const lightInk = !code || ["CO", "CM", "MA", "OS"].includes(code);
   return (
-    <Studio camera={[12, 6.5, 19]} fov={26} onCreated={onReady}>
+    <Studio camera={[12, 6.5, 19]} fov={26} onCreated={onReady} mood={mood}>
       <group position={[0, 0, 0]}>
         <PresentationControls global={false} cursor snap speed={1.4} polar={[-0.15, 0.35]} azimuth={[-0.9, 0.9]}>
           <Float reduced={reduced}>
-            <Kit />
+            <Kit finish={finish} code={code} lightInk={lightInk} />
           </Float>
         </PresentationControls>
       </group>
@@ -81,10 +94,14 @@ export function ExplodedScene({
   progress,
   active,
   onSelect,
+  finish,
+  code,
 }: {
   progress: React.RefObject<number>;
   active: KitPartId | null;
   onSelect: (id: KitPartId) => void;
+  finish?: string;
+  code?: string;
 }) {
   const pos = useRef(new THREE.Vector3(16, 6, 14));
   const look = useRef(new THREE.Vector3(0, 0, 0));
@@ -103,7 +120,7 @@ export function ExplodedScene({
   return (
     <group>
       <CameraRig pos={pos} look={look} speed={5} />
-      <Kit explode={explode} active={active} onSelect={onSelect} hotspots />
+      <Kit explode={explode} active={active} onSelect={onSelect} hotspots finish={finish} code={code} lightInk={!code || ["CO", "CM", "MA", "OS"].includes(code)} />
     </group>
   );
 }

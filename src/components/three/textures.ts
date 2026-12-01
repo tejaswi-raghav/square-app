@@ -63,53 +63,65 @@ export function grainTexture(seed = 7) {
   return t;
 }
 
-/** Front face: Claro, a 5 × 5 grid of small squares (course progress), small wordmark. */
-export function frontFace() {
+const DEVA = () =>
+  getComputedStyle(document.documentElement).getPropertyValue("--font-noto-deva").trim() || "sans-serif";
+
+/**
+ * Front face engraving, on a transparent background so the edition finish shows through:
+ * the वि/V wordmark, the edition code, a 5 × 5 day counter and one small status square.
+ * `light` engraves in pale ink for the dark editions.
+ */
+export function frontFace(code = "OS", light = true) {
   const [c, g] = canvas();
-  g.fillStyle = color.claro;
-  g.fillRect(0, 0, 1024, 1024);
-  const cell = 52, gap = 30, total = cell * 5 + gap * 4, o = (1024 - total) / 2;
+  g.clearRect(0, 0, 1024, 1024);
+  const ink = light ? "rgba(242,242,240,0.62)" : "rgba(20,20,20,0.6)";
+  const faint = light ? "rgba(242,242,240,0.16)" : "rgba(20,20,20,0.14)";
+  const cell = 34, gap = 22, total = cell * 5 + gap * 4, ox = 1024 - 96 - total, oy = 120;
   for (let i = 0; i < 25; i++) {
-    const x = o + (i % 5) * (cell + gap), y = o - 40 + Math.floor(i / 5) * (cell + gap);
-    g.globalAlpha = i < 7 ? 1 : 0.32;
-    g.fillStyle = i < 7 ? color.coloradoMaduro : color.colorado;
-    g.fillRect(x, y, cell, cell);
-    g.globalAlpha = 1;
+    g.fillStyle = i < 7 ? ink : faint;
+    g.fillRect(ox + (i % 5) * (cell + gap), oy + Math.floor(i / 5) * (cell + gap), cell, cell);
   }
-  g.fillStyle = color.oscuro;
-  g.font = `600 64px ${FONT()}`;
-  g.fillText("square", 72, 950);
-  g.fillRect(72, 72, 26, 26);
-  g.font = `400 26px ${MONO()}`;
-  g.fillStyle = color.maduro;
+  // status: one square, the only coloured element on the device
+  g.fillStyle = color.signal;
+  g.fillRect(96, 120, 22, 22);
+  g.fillStyle = ink;
+  g.font = `500 150px ${DEVA()}`;
+  g.textBaseline = "alphabetic";
+  g.fillText("वि", 92, 900);
+  const w = g.measureText("वि").width;
+  g.font = `200 140px ${FONT()}`;
+  g.fillText("/", 92 + w + 6, 896);
+  const w2 = g.measureText("/").width;
+  g.font = `500 150px ${FONT()}`;
+  g.fillText("V", 92 + w + w2 + 14, 900);
+  g.font = `400 30px ${MONO()}`;
   g.textAlign = "right";
-  g.fillText("day 7 of 25", 952, 950);
+  g.fillText(`${code} · concept 001`, 928, 900);
   return toTexture(c);
 }
 
-/** Back face: prescription label area. */
+/** Back face: prescription label area; transparent elsewhere so the finish shows. */
 export function backFace() {
   const [c, g] = canvas();
-  g.fillStyle = color.maduro;
-  g.fillRect(0, 0, 1024, 1024);
-  g.fillStyle = color.claro;
+  g.clearRect(0, 0, 1024, 1024);
+  g.fillStyle = color.white;
   g.fillRect(96, 300, 832, 420);
-  g.fillStyle = color.oscuro;
+  g.fillStyle = color.carbon;
   g.font = `600 52px ${FONT()}`;
   g.fillText("prescription only", 140, 390);
   g.font = `400 28px ${MONO()}`;
   const rows = ["patient", "prescriber", "course ends", "concept · not for human use"];
   rows.forEach((r, i) => {
-    g.fillStyle = color.maduro;
+    g.fillStyle = color.carbon;
     g.fillText(r, 140, 470 + i * 62);
     if (i < 3) {
       g.fillStyle = color.border;
       g.fillRect(420, 476 + i * 62, 460, 3);
     }
   });
-  g.fillStyle = color.claro;
+  g.fillStyle = "rgba(242,242,240,0.7)";
   g.font = `400 26px ${MONO()}`;
-  g.fillText("sq-01 · no nicotine · no flavours", 96, 940);
+  g.fillText("no nicotine · no flavours · no heat", 96, 940);
   return toTexture(c);
 }
 

@@ -39,7 +39,7 @@ export function Lights({ mood = "studio" }: { mood?: Mood }) {
 }
 
 /** Pulls the camera back on tall, narrow screens so the object always fits. */
-function Fit() {
+export function Fit() {
   useFrame(({ camera, size }) => {
     const aspect = size.width / Math.max(1, size.height);
     const zoom = Math.min(1, Math.max(0.5, aspect / 1.3));

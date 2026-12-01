@@ -59,6 +59,13 @@ describe("claims guard", () => {
     expect(hits).toEqual([]);
   });
 
+  it("never uses the mockup's unsupported claims or flavour names", () => {
+    const phrases = [/safe(,)? controlled dose/i, /regulated dos(e|age)/i, /micro-?dosing/i, /safer (formula|composition)/i, /vanilla leaf|caramel husk|cocoa drift|spiced wood|roasted bean|dark earth/i, /heating system/i, /clinically grounded/i, /last vape/i];
+    const hits: string[] = [];
+    for (const [f, text] of all) for (const re of phrases) if (re.test(text)) hits.push(`${path.relative(src, f)} ${re}`);
+    expect(hits).toEqual([]);
+  });
+
   it("states that the kit holds no medicine and is a concept", () => {
     expect(kit.status).toMatch(/concept/i);
     expect(kit.status).toMatch(/not for sale/i);

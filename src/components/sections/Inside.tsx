@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { kit, type KitPartId } from "@/content/site";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useEdition } from "@/lib/edition";
 import { Stage } from "../three/Stage";
 import { KitDrawing } from "../three/KitDrawing";
 import { ExplodedStudio } from "../three/lazy";
@@ -14,6 +15,7 @@ const ORDER = kit.components.map((c) => c.id);
 /** Scroll-controlled exploded view: parts separate, then each is annotated in turn. */
 export function Inside() {
   const reduced = useReducedMotion();
+  const edition = useEdition();
   const track = useRef<HTMLDivElement>(null);
   const progress = useRef(reduced ? 1 : 0);
   const [step, setStep] = useState<number>(reduced ? 0 : -1);
@@ -55,11 +57,12 @@ export function Inside() {
         <div className="inside__sticky" style={reduced ? { position: "static", height: "auto" } : undefined}>
           <div className="wrap inside__grid">
             <div className="inside__copy">
-              <Mark n="06">inside square</Mark>
+              <Mark n="VI">inside वि/V</Mark>
               <h2 id="inside-title">Seven parts. No nicotine. No heat.</h2>
               <p className="soft measure">
-                Scroll to take it apart. Every part is a design concept, labelled for what it is meant to do. Select a number to
-                read about a part.
+                Scroll to take it apart. Every part is a non-functional design concept. The drug-delivery parts (cartridge, mist
+                engine, dose controller) are unresolved research areas that only pharmaceutical and device specialists could
+                validate.
               </p>
               <ol className="parts">
                 {kit.components.map((c) => (
@@ -77,8 +80,8 @@ export function Inside() {
               </ol>
             </div>
             <div className="inside__stage">
-              <Stage label="Exploded 3D view of the square inhaler concept, with numbered parts" poster={<KitDrawing explode={drawingExplode} title="Exploded drawing of the square inhaler concept" />}>
-                {(ready) => <ExplodedStudio progress={progress} active={active} onSelect={setChosen} onReady={ready} />}
+              <Stage label="Exploded 3D view of the वि/V inhaler concept, with numbered parts" poster={<KitDrawing explode={drawingExplode} title="Exploded drawing of the वि/V inhaler concept" />}>
+                {(ready) => <ExplodedStudio progress={progress} active={active} onSelect={setChosen} onReady={ready} finish={edition.finish} code={edition.code} />}
               </Stage>
               {active && (
                 <div className="inside__caption" aria-live="polite">
