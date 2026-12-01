@@ -8,12 +8,14 @@ import { Tag } from "../ui/Tag";
 export const evidenceRows: Array<{ claim: string; about: "existing" | "square"; strength: Strength; label?: string; cite?: string[] }> = [
   { claim: "Behavioural support, digital tools and medicines help adults quit tobacco, including smokeless tobacco.", about: "existing", strength: "established", label: "WHO guideline", cite: ["who-guideline-2024"] },
   { claim: "Varenicline more than doubles six-month quit rates against placebo (risk ratio 2.32, 95% CI 2.15–2.51).", about: "existing", strength: "established", label: "high certainty", cite: ["cochrane-partial-agonists"] },
-  { claim: "Cytisine improves quit rates against placebo (1.30, 1.15–1.47); studies vary a lot.", about: "existing", strength: "established", label: "moderate certainty", cite: ["cochrane-partial-agonists"] },
-  { claim: "Cytisine was not shown to be as good as varenicline in a 1,452-person head-to-head trial.", about: "existing", strength: "established", label: "single trial", cite: ["courtney-2021"] },
+  { claim: "In a 1,025-person trial, 44.0% on varenicline vs 17.7% on placebo were abstinent at weeks 9–12; 21.9% vs 8.4% through a year. Nausea affected 28.1%.", about: "existing", strength: "established", label: "landmark trial", cite: ["jorenby-2006"] },
+  { claim: "Varenicline helped people quit vaping (pooled OR 2.52); nicotine replacement did not show a significant effect.", about: "existing", strength: "emerging", label: "4 small trials", cite: ["vape-meta-2026"] },
+  { claim: "Cytisinicline, a related partial agonist, beat placebo in two US Phase 3 trials: about 33% vs 7%, and 30.3% vs 9.4%, at the end of a 12-week course.", about: "existing", strength: "established", label: "two Phase 3 trials", cite: ["orca-2-2023", "orca-3-2025"] },
+  { claim: "Cytisine was not shown to be as good as varenicline in a 1,452-person head-to-head trial using a shorter course.", about: "existing", strength: "established", label: "single trial", cite: ["courtney-2021"] },
   { claim: "For smokeless tobacco, counselling and varenicline probably help; nicotine replacement may.", about: "existing", strength: "emerging", cite: ["cochrane-slt-2025"] },
-  { claim: "Counselling plus mobile messages was feasible in Indian primary care, with higher checked abstinence than usual care.", about: "existing", strength: "emerging", label: "feasibility trial", cite: ["certain-2024"] },
-  { claim: "A dentist referral, reliable follow-up and a clinic-run check will help more people quit.", about: "square", strength: "concept", label: "untested" },
-  { claim: "A medicine course could help people who use smokeless tobacco (SQ-02).", about: "square", strength: "hypothesis" },
+  { claim: "Varenicline breathed in can help people quit, at some safe dose.", about: "square", strength: "hypothesis", label: "untested, no dose exists" },
+  { claim: "Keeping the hand-and-breath ritual, without nicotine, helps people stay quit.", about: "square", strength: "hypothesis", label: "untested" },
+  { claim: "A lockout and a fixed course stop the device becoming a new habit.", about: "square", strength: "concept", label: "design goal" },
 ];
 
 export function Evidence() {
@@ -46,9 +48,9 @@ export function Evidence() {
               {group === "square" && (
                 <div className="evidence__status">
                   <p className="label">regulatory status</p>
-                  <p>No square product is approved anywhere and nothing has been submitted to a regulator. square has run no clinical study.</p>
+                  <p>No square product is approved anywhere and nothing has been submitted to a regulator. No formulation, prototype or study exists. In India, a device that heats a substance to make an aerosol is banned unless it is a licensed medicine; square is designed not to heat, and could only exist as a licensed prescription product.<Cite ids={["peca-2019"]} /></p>
                   <p className="label">development stage</p>
-                  <p>Validation: interviews with users and dentists, and conversations with partners. A pilot would need ethics approval first.</p>
+                  <p>Concept. Next: regulatory and inhalation-science advice, and whether varenicline can be formulated for inhalation at all.</p>
                 </div>
               )}
             </div>

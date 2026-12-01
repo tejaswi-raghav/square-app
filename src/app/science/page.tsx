@@ -62,7 +62,7 @@ export default function SciencePage() {
           <div className="split block">
             <div><h2>square&rsquo;s position</h2></div>
             <div className="prose">
-              <p>square has not developed a medicine and makes no claim that any medicine works for smokeless users. Its medicine idea, SQ-02, is a research hypothesis about access to an existing partial agonist.</p>
+              <p>square has not developed a medicine. Its idea is to deliver varenicline by inhalation instead of nicotine. Varenicline is approved as a tablet for quitting and as a nasal spray for dry eye; it has never been tested by inhalation for quitting, and no inhaled dose exists.<Cite ids={["tyrvaya-label"]} /></p>
               <Tag s="hypothesis" />
             </div>
           </div>

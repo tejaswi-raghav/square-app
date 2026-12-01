@@ -6,7 +6,7 @@ import { Cite } from "@/components/ui/Cite";
 
 export const metadata: Metadata = {
   title: "Our story",
-  description: "Why square exists: the largest group of tobacco users with the least help, and a gap between the chair and support.",
+  description: "Why square exists: quit medicines work, but people relapse once the ritual is left behind.",
 };
 
 const numbers = [
@@ -55,8 +55,8 @@ export default function StoryPage() {
           <div className="split block">
             <div><h2>What we&rsquo;re building</h2></div>
             <div className="prose">
-              <p>A bridge from the dentist&rsquo;s chair to support that already exists, with follow-up and a checked result. We intend to work with the quitline, dental colleges and researchers already in this field, not compete with them.</p>
-              <p>square is early and independent. Everything on this site is a concept until it is tested.</p>
+              <p>Then we asked why people relapse after medicines that work. Tablets treat the chemistry but leave the ritual: the hand, the breath, the break. So the product we are designing is a square inhaler that keeps the ritual, carries no nicotine, and would deliver a quit medicine instead. Varenicline is under evaluation.</p>
+              <p>It is a research concept. No formulation, prototype or dose exists, and getting there means laboratory, safety and clinical studies, each of which could stop it. Alongside it, we still intend to connect people to support that already exists, from the dentist&rsquo;s chair to the national quitline.</p>
               <Link className="btn" href="/contact">work with us</Link>
             </div>
           </div>

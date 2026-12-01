@@ -63,118 +63,90 @@ export function grainTexture(seed = 7) {
   return t;
 }
 
-/** Sleeve top: Claro board, wordmark, square window cut out (alpha). */
-export function sleeveTop() {
+/** Front face: Claro, a 5 × 5 grid of small squares (course progress), small wordmark. */
+export function frontFace() {
   const [c, g] = canvas();
   g.fillStyle = color.claro;
   g.fillRect(0, 0, 1024, 1024);
-  g.fillStyle = color.oscuro;
-  g.font = `600 112px ${FONT()}`;
-  g.textBaseline = "alphabetic";
-  g.fillText("square", 72, 950);
-  g.fillRect(72, 72, 34, 34);
-  g.font = `400 30px ${MONO()}`;
-  g.fillStyle = color.maduro;
-  g.fillText("sq-01  quit kit", 72, 830);
-  g.fillText("concept. not for sale.", 600, 950);
-  g.textAlign = "right";
-  g.fillText("96 × 96 × 24", 952, 104);
-  // window
-  g.clearRect(352, 352, 320, 320);
-  return toTexture(c, true, true);
-}
-
-/** Lid: Oscuro with an embossed 5 × 5 grid and a small wordmark. */
-export function lidTop() {
-  const [c, g] = canvas();
-  g.fillStyle = color.oscuro;
-  g.fillRect(0, 0, 1024, 1024);
-  const cell = 64, gap = 12, total = cell * 5 + gap * 4, o = (1024 - total) / 2;
+  const cell = 52, gap = 30, total = cell * 5 + gap * 4, o = (1024 - total) / 2;
   for (let i = 0; i < 25; i++) {
-    const x = o + (i % 5) * (cell + gap), y = o + Math.floor(i / 5) * (cell + gap);
-    g.fillStyle = i < 7 ? color.coloradoClaro : color.maduro;
+    const x = o + (i % 5) * (cell + gap), y = o - 40 + Math.floor(i / 5) * (cell + gap);
+    g.globalAlpha = i < 7 ? 1 : 0.32;
+    g.fillStyle = i < 7 ? color.coloradoMaduro : color.colorado;
     g.fillRect(x, y, cell, cell);
+    g.globalAlpha = 1;
   }
-  g.fillStyle = color.claro;
+  g.fillStyle = color.oscuro;
   g.font = `600 64px ${FONT()}`;
-  g.fillText("square", 72, 960);
+  g.fillText("square", 72, 950);
+  g.fillRect(72, 72, 26, 26);
   g.font = `400 26px ${MONO()}`;
-  g.fillStyle = color.coloradoClaro;
+  g.fillStyle = color.maduro;
   g.textAlign = "right";
-  g.fillText("break the habit.", 952, 960);
+  g.fillText("day 7 of 25", 952, 950);
   return toTexture(c);
 }
 
-/** Coach card: a square-module pattern standing in for a referral code. Not scannable. */
-export function coachCard() {
+/** Back face: prescription label area. */
+export function backFace() {
   const [c, g] = canvas();
-  g.fillStyle = color.coloradoClaro;
-  g.fillRect(0, 0, 1024, 1024);
-  const r = seeded(42), n = 21, m = 18, o = 512 - (n * m) / 2;
-  g.fillStyle = color.paper;
-  g.fillRect(o - 24, o - 24, n * m + 48, n * m + 48);
-  g.fillStyle = color.oscuro;
-  for (let y = 0; y < n; y++)
-    for (let x = 0; x < n; x++) {
-      const finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
-      if (finder) {
-        const fx = x % 14, fy = y % 14;
-        const ring = fx === 0 || fx === 6 || fy === 0 || fy === 6;
-        const core = fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4;
-        if (ring || core) g.fillRect(o + x * m, o + y * m, m, m);
-      } else if (r() > 0.52) g.fillRect(o + x * m, o + y * m, m, m);
-    }
-  g.font = `600 56px ${FONT()}`;
-  g.fillText("scan at the chair", 72, 140);
-  g.font = `400 28px ${MONO()}`;
   g.fillStyle = color.maduro;
-  g.fillText("coach card · concept, not a live code", 72, 960);
-  return toTexture(c, true, true);
-}
-
-/** Clinic check card: the follow-up record. */
-export function checkCard() {
-  const [c, g] = canvas();
-  g.fillStyle = color.paper;
   g.fillRect(0, 0, 1024, 1024);
-  g.fillStyle = color.oscuro;
-  g.font = `600 56px ${FONT()}`;
-  g.fillText("clinic check", 72, 140);
-  g.font = `400 30px ${MONO()}`;
-  const rows = ["referred by", "quit date", "follow-up visit", "checked result", "next step"];
-  rows.forEach((row, i) => {
-    const y = 300 + i * 120;
-    g.fillStyle = color.maduro;
-    g.fillText(row, 72, y);
-    g.fillStyle = color.border;
-    g.fillRect(420, y + 8, 532, 3);
-  });
-  g.strokeStyle = color.oscuro;
-  g.lineWidth = 4;
-  g.strokeRect(420, 300 + 3 * 120 - 44, 44, 44);
-  g.fillStyle = color.maduro;
-  g.fillText("completed by clinic staff · concept", 72, 960);
-  return toTexture(c, true, true);
-}
-
-/** Trigger journal cover. */
-export function journalCover() {
-  const [c, g] = canvas();
   g.fillStyle = color.claro;
-  g.fillRect(0, 0, 1024, 1024);
+  g.fillRect(96, 300, 832, 420);
   g.fillStyle = color.oscuro;
-  g.font = `600 96px ${FONT()}`;
-  g.fillText("trigger", 72, 200);
-  g.fillText("journal", 72, 300);
-  g.font = `600 420px ${FONT()}`;
-  g.fillStyle = color.coloradoClaro;
-  g.textAlign = "right";
-  g.fillText("25", 980, 940);
-  g.textAlign = "left";
+  g.font = `600 52px ${FONT()}`;
+  g.fillText("prescription only", 140, 390);
   g.font = `400 28px ${MONO()}`;
-  g.fillStyle = color.maduro;
-  g.fillText("notice · delay · replace · return", 72, 380);
-  return toTexture(c, true, true);
+  const rows = ["patient", "prescriber", "course ends", "concept · not for human use"];
+  rows.forEach((r, i) => {
+    g.fillStyle = color.maduro;
+    g.fillText(r, 140, 470 + i * 62);
+    if (i < 3) {
+      g.fillStyle = color.border;
+      g.fillRect(420, 476 + i * 62, 460, 3);
+    }
+  });
+  g.fillStyle = color.claro;
+  g.font = `400 26px ${MONO()}`;
+  g.fillText("sq-01 · no nicotine · no flavours", 96, 940);
+  return toTexture(c);
+}
+
+/** Cartridge label: says plainly that it is empty. */
+export function cartridgeLabel() {
+  const [c, g] = canvas(512);
+  g.fillStyle = color.coloradoClaro;
+  g.fillRect(0, 0, 512, 512);
+  g.fillStyle = color.oscuro;
+  g.font = `600 54px ${FONT()}`;
+  g.fillText("varenicline", 36, 120);
+  g.font = `400 26px ${MONO()}`;
+  g.fillText("cartridge · concept", 36, 180);
+  g.fillText("dose: not established", 36, 380);
+  g.fillText("empty · not for use", 36, 430);
+  return toTexture(c);
+}
+
+/** Circuit board: square traces, no decoration beyond what boards look like. */
+export function boardTexture() {
+  const [c, g] = canvas(512);
+  g.fillStyle = color.colorado;
+  g.fillRect(0, 0, 512, 512);
+  const r = seeded(11);
+  g.strokeStyle = color.coloradoClaro;
+  g.lineWidth = 3;
+  for (let i = 0; i < 40; i++) {
+    const x = Math.round(r() * 16) * 32, y = Math.round(r() * 16) * 32;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + (r() > 0.5 ? 96 : 0), y + (r() > 0.5 ? 0 : 96));
+    g.stroke();
+  }
+  g.fillStyle = color.oscuro;
+  g.fillRect(200, 180, 112, 112);
+  g.fillRect(64, 360, 64, 64);
+  return toTexture(c);
 }
 
 /** Small data URL of a material swatch, for the 2D material list. */

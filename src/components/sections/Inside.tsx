@@ -56,7 +56,7 @@ export function Inside() {
           <div className="wrap inside__grid">
             <div className="inside__copy">
               <Mark n="06">inside square</Mark>
-              <h2 id="inside-title">Seven parts. No medicine.</h2>
+              <h2 id="inside-title">Seven parts. No nicotine. No heat.</h2>
               <p className="soft measure">
                 Scroll to take it apart. Every part is a design concept, labelled for what it is meant to do. Select a number to
                 read about a part.
@@ -77,7 +77,7 @@ export function Inside() {
               </ol>
             </div>
             <div className="inside__stage">
-              <Stage label="Exploded 3D view of the square kit concept, with numbered parts" poster={<KitDrawing explode={drawingExplode} title="Exploded drawing of the square kit concept" />}>
+              <Stage label="Exploded 3D view of the square inhaler concept, with numbered parts" poster={<KitDrawing explode={drawingExplode} title="Exploded drawing of the square inhaler concept" />}>
                 {(ready) => <ExplodedStudio progress={progress} active={active} onSelect={setChosen} onReady={ready} />}
               </Stage>
               {active && (

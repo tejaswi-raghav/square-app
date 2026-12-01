@@ -2,36 +2,35 @@ import { color } from "@/design/tokens";
 import type { KitPartId } from "@/content/site";
 
 /**
- * Geometry of the square kit concept, shared by the WebGL model and the SVG fallback,
- * so both always show the same object. 1 unit = 10 mm. Outer size 96 × 24 × 96 mm.
- * y is up; the kit lies flat. Parts are listed bottom to top.
+ * Geometry of the square inhaler concept, shared by the WebGL model, the SVG fallback and the tests.
+ * 1 unit = 10 mm. Body 42 × 42 × 14 mm, standing upright, front facing +z; mouthpiece on top.
+ * Parts separate along z (front to back) and the mouthpiece lifts upward.
  */
 export interface Part {
   id: KitPartId;
-  /** size: width (x), height (y), depth (z) */
   size: [number, number, number];
-  /** resting centre */
   at: [number, number, number];
-  /** direction and distance travelled when fully exploded */
   explode: [number, number, number];
   color: string;
-  /** order in which parts separate (0 first) */
   order: number;
 }
 
-export const OUTER = { w: 9.6, h: 2.4, d: 9.6 };
+export const BODY = { w: 4.2, h: 4.2, d: 1.4 };
+export const OUTER = { w: 4.2, h: 5.2, d: 1.4 };
 
 export const parts: Part[] = [
-  { id: "tray", size: [9.3, 1.75, 9.3], at: [0, 0.875, 0], explode: [0, 0, 0], color: color.maduro, order: 6 },
-  { id: "grid", size: [9.0, 0.3, 9.0], at: [0, 0.25, 0], explode: [0, 1.9, 0], color: color.coloradoClaro, order: 5 },
-  { id: "journal", size: [8.6, 0.34, 8.6], at: [0, 0.57, 0], explode: [0, 3.5, 0], color: color.claro, order: 4 },
-  { id: "coach", size: [8.6, 0.04, 8.6], at: [0, 0.76, 0], explode: [0, 5.0, 0], color: color.coloradoClaro, order: 3 },
-  { id: "check", size: [8.6, 0.04, 8.6], at: [0, 0.81, 0], explode: [0, 6.3, 0], color: color.paper, order: 2 },
-  { id: "lid", size: [9.4, 0.42, 9.4], at: [0, 1.96, 0], explode: [0, 8.2, 0], color: color.oscuro, order: 1 },
-  { id: "sleeve", size: [9.6, 2.4, 9.6], at: [0, 1.2, 0], explode: [-12.5, 0, 0], color: color.claro, order: 0 },
+  { id: "back", size: [4.2, 4.2, 0.7], at: [0, 2.1, -0.35], explode: [0, 0, -5.4], color: color.maduro, order: 6 },
+  { id: "battery", size: [3.2, 1.3, 0.42], at: [0, 1.0, -0.15], explode: [0, 0, -3.4], color: color.oscuro, order: 5 },
+  { id: "controller", size: [3.4, 1.6, 0.08], at: [0, 1.4, 0.12], explode: [0, 0, -1.6], color: color.colorado, order: 4 },
+  { id: "engine", size: [1.6, 0.5, 0.5], at: [0, 3.85, 0], explode: [0, 0.6, 1.6], color: color.oscuro, order: 3 },
+  { id: "cartridge", size: [2.2, 1.5, 0.6], at: [0, 2.9, 0], explode: [0, 0, 3.4], color: color.coloradoClaro, order: 2 },
+  { id: "mouthpiece", size: [1.5, 1.0, 0.9], at: [0, 4.7, 0], explode: [0, 2.6, 0], color: color.coloradoMaduro, order: 1 },
+  { id: "front", size: [4.2, 4.2, 0.7], at: [0, 2.1, 0.35], explode: [0, 0, 5.6], color: color.claro, order: 0 },
 ];
 
-/** Smooth, staggered separation: part i moves during its own slice of the 0–1 range. */
+/** Vertical centre of the assembled device, used to centre it in scenes. */
+export const CENTER_Y = OUTER.h / 2;
+
 export function partProgress(explode: number, order: number) {
   const start = order * 0.075;
   const t = Math.min(1, Math.max(0, (explode - start) / 0.55));

@@ -21,10 +21,10 @@ const views: Array<{ id: View; label: string }> = [
 ];
 
 const swatches = [
-  { hex: color.claro, name: "Claro board", part: "sleeve, journal" },
-  { hex: color.coloradoClaro, name: "Colorado Claro pulp", part: "day grid, coach card" },
-  { hex: color.maduro, name: "Maduro board", part: "base tray" },
-  { hex: color.oscuro, name: "Oscuro board", part: "lid" },
+  { hex: color.claro, name: "Claro, bead-blasted", part: "front shell" },
+  { hex: color.coloradoMaduro, name: "Colorado Maduro, soft-touch", part: "mouthpiece" },
+  { hex: color.coloradoClaro, name: "Colorado Claro", part: "cartridge label" },
+  { hex: color.maduro, name: "Maduro, bead-blasted", part: "back shell" },
 ];
 
 const noop = () => () => {};
@@ -48,15 +48,15 @@ export function Meet() {
       <div className="wrap">
         <div className="meet__head">
           <Mark n="04">meet square</Mark>
-          <RevealLines id="meet-title" lines={["Ninety-six millimetres", "of structure."]} />
+          <RevealLines id="meet-title" lines={["Forty-two millimetres,", "square."]} />
           <p className="lede">
-            A square box you can carry in a pocket and a clinic can keep in a drawer. Everything inside has a job in the
-            first weeks of quitting. Nothing inside is medicine.
+            A square you hold, with a mouthpiece on top. Matte, quiet, with no clouds and no flavours. The cartridge in
+            this concept is empty: nothing in it has been made or tested.
           </p>
           <Tag s="concept">{kit.status}</Tag>
         </div>
         <div className="meet__viewer">
-          <Stage label="Interactive 3D view of the square kit concept. Drag to turn it all the way round." poster={<KitDrawing />}>
+          <Stage label="Interactive 3D view of the square inhaler concept. Drag to turn it all the way round." poster={<KitDrawing />}>
             {(ready) => <ShowcaseScene view={view} reduced={reduced} onReady={ready} />}
           </Stage>
           <div className="meet__views" role="group" aria-label="Viewpoint">
@@ -67,30 +67,30 @@ export function Meet() {
             ))}
           </div>
           <div className="meet__dims label" aria-hidden="true">
-            <span>w 96</span>
-            <span>d 96</span>
-            <span>h 24 mm</span>
+            <span>w {kit.outer.w}</span>
+            <span>h {kit.outer.h}</span>
+            <span>d {kit.outer.d} mm</span>
           </div>
         </div>
         <div className="meet__specs grid">
           <dl className="specs">
             <div>
               <dt>Format</dt>
-              <dd>Square box, sleeve and lid, seven parts</dd>
+              <dd>Hand-held, breath-activated inhaler, seven parts</dd>
             </div>
             <div>
               <dt>Size</dt>
               <dd>
-                {kit.outer.w} × {kit.outer.d} × {kit.outer.h} {kit.outer.unit}. {kit.outer.note}
+                {kit.outer.w} × {kit.outer.h} × {kit.outer.d} {kit.outer.unit} (width × height × depth). {kit.outer.note}
               </dd>
             </div>
             <div>
               <dt>Delivery</dt>
-              <dd>Handed over at a dental visit, with support started by scanning the coach card</dd>
+              <dd>An unheated mist, designed to start only on an inhaled breath. The actual method must be chosen and tested by inhalation scientists.</dd>
             </div>
             <div>
               <dt>Contains</dt>
-              <dd>Coach card, clinic check card, trigger journal, 25-day grid. No medicine.</dd>
+              <dd>Nothing yet. No formulation exists and no inhaled dose of varenicline has been established.</dd>
             </div>
           </dl>
           <ul className="swatches" aria-label="Materials">

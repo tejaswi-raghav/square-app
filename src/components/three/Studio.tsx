@@ -69,7 +69,7 @@ export function Studio({
   mood = "studio",
   camera = [10, 9, 14],
   fov = 30,
-  shadowY = -1.2,
+  shadowY = -3.92, // base of the device at DEVICE_SCALE (see Kit.tsx)
   onCreated,
   className,
 }: {
