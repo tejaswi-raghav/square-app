@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
+import { PageHead } from "@/components/flagship/PageHead";
 import { ScienceExplainer } from "@/components/sections/ScienceExplainer";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Cite } from "@/components/ui/Cite";
@@ -20,7 +20,7 @@ export default function SciencePage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="sci" kicker="science" lines={["From one receptor", "to a daily habit."]} lede="A simplified, cited explanation of nicotine dependence. Evidence labels say how sure the science is. Nothing here is advice to take any medicine." />
+      <PageHead plate="CM" title={<>From one receptor<br />to a daily habit.</>} lede="A simplified, cited explanation of nicotine dependence. Evidence labels say how sure the science is. Nothing here is advice to take any medicine." />
       <section className="section" data-tone="oscuro" aria-label="Interactive explanation">
         <div className="wrap">
           <ScienceExplainer />

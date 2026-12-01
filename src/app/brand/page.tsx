@@ -135,7 +135,7 @@ export default function BrandPage() {
                 <a href={`/models/vi-${e.code}.glb`} download>
                   vi-{e.code}.glb
                 </a>
-                <span className="label">device + packaging · separate meshes · PBR materials</span>
+                <span className="label">device + packaging · separate named meshes · PBR materials · about 1 MB, meshopt-compressed with WebP textures (load with a meshopt decoder)</span>
               </li>
             ))}
           </ul>

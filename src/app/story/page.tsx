@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/PageHero";
+import { PageHead } from "@/components/flagship/PageHead";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Cite } from "@/components/ui/Cite";
 
@@ -20,7 +20,7 @@ export default function StoryPage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="why" kicker="our story" lines={["The biggest group.", "The least help."]} lede="square started as a question about medicines and became a question about reach." />
+      <PageHead plate="OS" title={<>The biggest group.<br />The least help.</>} lede="square started as a question about medicines and became a question about reach." />
       <section className="section" data-tone="maduro" aria-label="The numbers">
         <div className="wrap">
           <div className="grid" style={{ rowGap: 48 }}>

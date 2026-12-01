@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Introducing } from "@/components/flagship/Introducing";
 import { ExplodedDrawing } from "@/components/flagship/Drawing";
@@ -7,7 +8,7 @@ import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Tag } from "@/components/ui/Tag";
 import { Cite } from "@/components/ui/Cite";
 import { pipeline } from "@/content/site";
-import { inhalerHurdles, roadmap } from "@/content/report";
+import { inhalerHurdles } from "@/content/report";
 
 export const metadata: Metadata = {
   title: "Product",
@@ -58,16 +59,10 @@ export default function ProductPage() {
           </div>
           <div className="split block">
             <div><h2>Roadmap</h2></div>
-            <ol className="timeline">
-              {roadmap.map((r) => (
-                <li key={r.stage} data-done="false">
-                  <span className="label">{r.stage}</span>
-                  <span className="timeline__sq" aria-hidden="true" />
-                  <p>{r.what}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="label" style={{ marginTop: 16 }}>In India each trial phase needs CDSCO permission; listed fees are INR 3 lakh for Phase 1 and INR 2 lakh for Phases 2–4.<Cite ids={["ndct-fees"]} /></p>
+            <div className="prose">
+              <p>Nine stages stand between this concept and any treatment, and each can end it. Only the evidence review and this design concept are complete. In India each trial phase needs CDSCO permission; listed fees are INR 3 lakh for Phase 1 and INR 2 lakh for Phases 2–4.<Cite ids={["ndct-fees"]} /></p>
+              <p><Link href="/#road-title">See the interactive roadmap</Link> · <Link href="/research#status">development status</Link></p>
+            </div>
           </div>
           <div className="split block">
             <div><h2>What it is not</h2></div>

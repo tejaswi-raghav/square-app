@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
+import { PageHead } from "@/components/flagship/PageHead";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Tag } from "@/components/ui/Tag";
 import { milestones, openQuestions, pipeline, strengthLabel, type Strength } from "@/content/site";
 import { sources } from "@/content/sources";
 import { evidenceRows } from "@/components/sections/Evidence";
 import { Cite } from "@/components/ui/Cite";
-import { reportScores, reportWeights } from "@/content/report";
+import { approaches, heatedVape, reportScores, reportWeights } from "@/content/report";
 import { testedRegimens } from "@/content/trials";
 
 export const metadata: Metadata = {
@@ -20,9 +20,16 @@ export default function ResearchPage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="rx" kicker="research" lines={["Show the work."]} lede="Where square is, what the evidence says, what we don't know, and every source we cite." />
+      <PageHead plate="CL" title="Show the work." lede="Where square is, what the evidence says, what we don't know, and every source we cite." />
       <section className="section" data-tone="paper" style={{ paddingTop: 0 }}>
         <div className="wrap">
+          <ul className="toc" aria-label="On this page">
+            {[["status", "Status"], ["pipeline", "Pipeline"], ["evidence", "Evidence"], ["inhaled", "Inhaled varenicline"], ["report", "Report"], ["safety", "Safety"], ["questions", "Open questions"], ["sources", "Sources"]].map(([id, l]) => (
+              <li key={id}>
+                <a href={`#${id}`}>{l}</a>
+              </li>
+            ))}
+          </ul>
           <div className="split block" id="status">
             <div><h2>Development status</h2></div>
             <div>
@@ -40,7 +47,7 @@ export default function ResearchPage() {
               </ol>
             </div>
           </div>
-          <div className="split block">
+          <div className="split block" id="pipeline">
             <div><h2>Pipeline</h2></div>
             <div className="pipeline">
               {pipeline.map((p) => (
@@ -69,7 +76,7 @@ export default function ResearchPage() {
               </ul>
             </div>
           </div>
-          <div className="split block">
+          <div className="split block" id="evidence">
             <div><h2>Evidence summary</h2></div>
             <div style={{ overflowX: "auto" }}>
               <table className="table">
@@ -80,6 +87,35 @@ export default function ResearchPage() {
                       <td>{r.claim}{r.cite && <Cite ids={r.cite} />}</td>
                       <td>{r.about === "square" ? "square" : "existing treatments"}</td>
                       <td><Tag s={r.strength} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="split block" id="inhaled">
+            <div><h2>Why not simply put varenicline in a vape</h2></div>
+            <div>
+              <ul className="plain">
+                {heatedVape.map((h) => (
+                  <li key={h.t}>
+                    <b>{h.t}.</b> {h.d}
+                    <Cite ids={h.cite} />
+                  </li>
+                ))}
+              </ul>
+              <table className="table" style={{ marginTop: 32 }}>
+                <caption className="sr-only">Approaches compared</caption>
+                <thead>
+                  <tr><th scope="col">approach</th><th scope="col">how</th><th scope="col">evidence in people</th><th scope="col">main risks</th></tr>
+                </thead>
+                <tbody>
+                  {approaches.map((a) => (
+                    <tr key={a.name}>
+                      <th scope="row">{a.name}</th>
+                      <td>{a.how}</td>
+                      <td>{a.evidence}</td>
+                      <td>{a.risk}{a.cite && <Cite ids={a.cite} />}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -134,7 +170,7 @@ export default function ResearchPage() {
               </div>
             </div>
           </div>
-          <div className="split block">
+          <div className="split block" id="safety">
             <div><h2>Safety signals we are watching</h2></div>
             <ul className="plain">
               <li>Varenicline caused nausea in 28.1% of people in its landmark trial.<Cite ids={["jorenby-2006"]} /></li>
@@ -143,7 +179,7 @@ export default function ResearchPage() {
               <li>Nothing is known about the lung safety of inhaled varenicline for quitting.</li>
             </ul>
           </div>
-          <div className="split block">
+          <div className="split block" id="questions">
             <div><h2>Open questions</h2></div>
             <ul className="plain">{openQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
           </div>

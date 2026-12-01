@@ -26,7 +26,7 @@ Raw numbers are in `docs/audit/before/metrics.json` and `docs/audit/after/metric
 - **Post-processing** (N8AO ambient occlusion, vignette and grain) runs only in the exploded view, and only on wide screens with more than 4 GB device memory. Elsewhere it is off.
 - **Photographic landscapes** are three graded WebP plates (280 KB in total) behind a transparent canvas. They replace a 33,000-vertex terrain that was rebuilt every frame during edition changes.
 - **Transparent device stills** (`public/renders`, 504 KB for nine) are shown until the first frame, and permanently where WebGL is unavailable or the visitor has Save-Data on.
-- **GLB models** (about 4.5 MB each, textures embedded) are downloads for designers. The site never loads them.
+- **GLB models** are downloads for designers and the site never loads them. They are meshopt-compressed with WebP textures, about 1 MB each (down from 4.7 MB), and still have 30 separate named meshes.
 
 ## Accessibility
 
