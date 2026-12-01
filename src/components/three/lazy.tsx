@@ -2,9 +2,8 @@
 import dynamic from "next/dynamic";
 
 /** Code-split 3D: three.js and the scenes load only when a Stage mounts them. */
-export const IntroScene = dynamic(() => import("./western").then((m) => m.IntroScene), { ssr: false });
-export const EditionScene = dynamic(() => import("./western").then((m) => m.EditionScene), { ssr: false });
-export const ExplodedScene = dynamic(() => import("./western").then((m) => m.ExplodedScene), { ssr: false });
-export const ClosingScene = dynamic(() => import("./western").then((m) => m.ClosingScene), { ssr: false });
-export const RenderScene = dynamic(() => import("./western").then((m) => m.RenderScene), { ssr: false });
+export const HeroScene = dynamic(() => import("./flagship").then((m) => m.HeroScene), { ssr: false });
+export const ConfigScene = dynamic(() => import("./flagship").then((m) => m.ConfigScene), { ssr: false });
+export const InsideScene = dynamic(() => import("./flagship").then((m) => m.InsideScene), { ssr: false });
+export const RenderScene = dynamic(() => import("./flagship").then((m) => m.RenderScene), { ssr: false });
 export const ReceptorScene = dynamic(() => import("./ReceptorScene").then((m) => m.ReceptorScene), { ssr: false });

@@ -67,8 +67,8 @@ export const device = {
       n: 3,
       name: "Front panel",
       kind: "exterior",
-      what: "Brushed metal printed with the front artwork: वि and the lone rider from the concept art, in a tint of the edition finish. No flavour name and no claim.",
-      material: "Brushed metal, printed artwork",
+      what: "Brushed metal with a woodcut rider etched into the surface and वि cut deeper beside it. The only mark on the front.",
+      material: "Brushed metal, etched",
       status: "Conceptual form",
     },
     {
@@ -139,7 +139,7 @@ export const device = {
       n: 11,
       name: "Rear panel and plate",
       kind: "exterior",
-      what: "A screwed-on technical plate in the manner of old equipment tags: edition, research candidate, status and safety, with space reserved for prescribed-use information.",
+      what: "A screwed-on identification plate in the manner of old equipment tags: edition, research status, research candidate, purpose and safety, with space reserved for prescribing information, to be filled only if a regulator ever authorises it.",
       material: "Brushed metal with printed plate",
       status: "Conceptual form",
     },
@@ -161,8 +161,6 @@ export function rearPlate(code: string, name: string) {
     warning: "Investigational · not for human use",
     safety: "Non-functional model. Contains no drug. No dose has been established for any inhaled form of varenicline.",
     reserved: "Prescribed-use information · reserved until clinically validated and legally approved",
-    batch: "Batch  ________",
-    maker: "Manufacturer  ________",
   };
 }
 

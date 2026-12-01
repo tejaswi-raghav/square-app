@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
-import { Editions } from "@/components/western/Editions";
-import { ExplodedDrawing } from "@/components/western/Drawing";
+import { Introducing } from "@/components/flagship/Introducing";
+import { ExplodedDrawing } from "@/components/flagship/Drawing";
+import { ProductObject } from "@/components/flagship/ProductObject";
 import { device } from "@/content/device";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Tag } from "@/components/ui/Tag";
@@ -18,13 +18,12 @@ export default function ProductPage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="001" kicker="वि · V by square. · product concept" lines={["The ritual,", "without the nicotine."]} lede="A square object designed to keep what people find hardest to give up, the grip, the breath, the pause, while carrying a quit medicine instead of nicotine. Everything below is a concept, shown so experts and partners can react to something real.">
-        <Tag s="hypothesis">{device.status}</Tag>
-      </PageHero>
-      <Editions id="editions-product" />
+      <Introducing id="product" />
+      <ProductObject />
       <section className="section" data-tone="dust" aria-labelledby="drawing-h">
         <div className="wrap">
-          <h2 id="drawing-h" className="kicker">exploded side elevation</h2>
+          <h2 id="drawing-h" className="pg__h">The assembly, drawn</h2>
+          <p className="pg__lede">{device.status}</p>
           <ExplodedDrawing />
         </div>
       </section>
@@ -35,7 +34,6 @@ export default function ProductPage() {
             <div className="prose">
               <p>Quit medicines work: in a landmark trial, 44.0% of smokers on varenicline had stopped at the end of treatment, against 17.7% on placebo. But by one year, 21.9% remained quit.<Cite ids={["jorenby-2006"]} /> Tablets treat the chemistry; they leave the hand-to-mouth habit, the breath and the break.</p>
               <p>Slow replacements also don&rsquo;t match the speed people are used to: nicotine peaks about 7 minutes after a cigarette, against roughly 20 minutes to an hour for oral nicotine pouches.<Cite ids={["pouch-pk-2021", "pouch-pk-2022"]} /> square asks whether the ritual itself can be kept, emptied of nicotine, and used to deliver a medicine that blunts nicotine&rsquo;s reward.</p>
-              <Tag s="hypothesis" />
             </div>
           </div>
           <div className="split block">

@@ -192,11 +192,6 @@ export function rearLabel(e: Edition) {
   g.setLineDash([]);
   g.font = `500 21px ${f.cond}`;
   g.fillText(p.reserved.toUpperCase(), L + 18, y + 43);
-  y += 120;
-  g.font = `500 24px ${f.cond}`;
-  g.fillText(p.batch.toUpperCase(), L, y);
-  g.textAlign = "right";
-  g.fillText(p.maker.toUpperCase(), R, y);
   return tex(c, true);
 }
 
@@ -270,8 +265,6 @@ export function packFace(e: Edition, face: PackFace) {
       g.fillText(l, 60, y);
       y += 26;
     }
-    g.font = `500 20px ${f.cond}`;
-    g.fillText(p.batch.toUpperCase(), 60, ch - 70);
   } else if (face === "side") {
     g.save();
     g.translate(cw / 2 + 12, ch / 2);
@@ -290,18 +283,82 @@ export function packFace(e: Edition, face: PackFace) {
   return t;
 }
 
-let figure: THREE.Texture | null = null;
-let figureLoaded: Promise<void> | null = null;
-/** Resolves once the front artwork has loaded (used by the GLB exporter). */
-export const figureReady = () => (figureArt(), figureLoaded!);
-/** The character figure for the front panel (supplied artwork, greyscale, tinted per edition). */
-export function figureArt() {
-  if (!figure) {
-    let done!: () => void;
-    figureLoaded = new Promise((r) => (done = r));
-    figure = new THREE.TextureLoader().load("/art/front-figure.webp", () => done());
-    figure.colorSpace = THREE.SRGBColorSpace;
-    figure.anisotropy = 8;
+let woodcut: HTMLImageElement | null = null;
+let woodcutLoaded: Promise<HTMLImageElement> | null = null;
+/** Loads the supplied woodcut rider once. */
+export function woodcutReady() {
+  if (!woodcutLoaded)
+    woodcutLoaded = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve((woodcut = img));
+      img.src = "/art/woodcut-rider.webp";
+    });
+  return woodcutLoaded;
+}
+/** Back-compat for the exporter. */
+export const figureReady = () => woodcutReady().then(() => undefined);
+
+/**
+ * The etched front: the woodcut rider cut into the metal, with वि cut deeper at the upper left.
+ * Returns a colour map (finish with the groove colour revealed), a bump map (grooves sit lower) and a
+ * roughness map (grooves are matte). Redrawn per edition, and again when the woodcut and fonts arrive.
+ */
+export function etching(e: Edition) {
+  const N = 1024;
+  const shape = () => {
+    const [c, g] = canvas(N, N);
+    // white = untouched surface, black = groove
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, N, N);
+    if (woodcut) {
+      g.save();
+      g.globalAlpha = 0.92;
+      g.drawImage(woodcut, 0, 0, N, N);
+      g.restore();
+      // clear a quiet field at the upper left for the mark
+      const grd = g.createRadialGradient(N * 0.2, N * 0.2, 0, N * 0.2, N * 0.2, N * 0.42);
+      grd.addColorStop(0, "rgba(255,255,255,1)");
+      grd.addColorStop(0.62, "rgba(255,255,255,0.95)");
+      grd.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = grd;
+      g.fillRect(0, 0, N, N);
+    }
+    g.save();
+    g.translate(N * 0.07, N * 0.33);
+    g.transform(1, 0, -0.21, 1, 0, 0);
+    g.font = `700 ${N * 0.27}px ${fonts().deva}`;
+    g.fillStyle = "#000000";
+    g.fillText("वि", 0, 0);
+    g.restore();
+    return c;
+  };
+  const mask = shape();
+  // colour: finish everywhere, the etch colour in the grooves
+  const [cc, cg] = canvas(N, N);
+  const md = mask.getContext("2d")!.getImageData(0, 0, N, N).data;
+  const out = cg.createImageData(N, N);
+  const base = hexRGB(e.finish), groove = hexRGB(e.etch);
+  for (let i = 0; i < md.length; i += 4) {
+    const k = 1 - md[i] / 255; // 1 in the groove
+    out.data[i] = base[0] + (groove[0] - base[0]) * k;
+    out.data[i + 1] = base[1] + (groove[1] - base[1]) * k;
+    out.data[i + 2] = base[2] + (groove[2] - base[2]) * k;
+    out.data[i + 3] = 255;
   }
-  return figure;
+  cg.putImageData(out, 0, 0);
+  const [rc, rg] = canvas(N, N);
+  rg.drawImage(mask, 0, 0);
+  rg.globalCompositeOperation = "difference";
+  rg.fillStyle = "#ffffff";
+  rg.fillRect(0, 0, N, N); // inverted: grooves bright = rough
+  const map = tex(cc, true);
+  const bump = tex(mask, false);
+  const rough = tex(rc, false);
+  for (const t of [map, bump, rough]) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  return { map, bump, rough };
+}
+
+function hexRGB(h: string): [number, number, number] {
+  const n = parseInt(h.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }

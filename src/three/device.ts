@@ -40,12 +40,6 @@ export const anchors: Record<PartId, [number, number, number]> = {
   rear: [1.4, BODY.cy - 1.4, -ZP - 0.1],
 };
 
-/** Artwork tint: the edition finish, lifted toward the warm canvas so the figure stays legible. */
-export function artTint(e: Edition) {
-  const k = e.code === "CL" ? 0.5 : e.code === "CM" ? 0.3 : 0.58;
-  return new THREE.Color(e.finish).lerp(new THREE.Color(color.paper), k);
-}
-
 /** Maps a flat shape's UVs to 0..1 across its bounding box. */
 function normaliseUV(g: THREE.BufferGeometry) {
   g.computeBoundingBox();
@@ -100,18 +94,17 @@ export function deviceMaterials(e: Edition, opts: BuildOptions = {}) {
   });
   const polymer = new THREE.MeshStandardMaterial({ name: "polymer", color: color.shadow, metalness: 0, roughness: 0.82 });
   const chimney = new THREE.MeshStandardMaterial({ name: "chimney", color: color.oscuro, metalness: 0.2, roughness: 0.5 });
-  // The front artwork: the character figure and वि from the concept mockup, printed in a tint of
-  // the edition finish so each edition reads as its own colourway.
+  // The front: the woodcut rider and वि etched into the same brushed metal as the housing.
+  const etch = tx ? T.etching(e) : null;
   const artwork = new THREE.MeshStandardMaterial({
-    name: `artwork-${e.code}`,
-    map: tx ? T.figureArt() : null,
-    color: artTint(e),
-    emissive: artTint(e).multiplyScalar(0.06),
-    emissiveMap: tx ? T.figureArt() : null,
-    metalness: 0.25,
-    roughness: 0.72,
-    bumpMap: tx ? brushed : null,
-    bumpScale: 0.12,
+    name: `etched-front-${e.code}`,
+    color: tx ? "#ffffff" : e.finish,
+    map: etch?.map ?? null,
+    bumpMap: etch?.bump ?? null,
+    bumpScale: 2.2,
+    roughnessMap: etch?.rough ?? null,
+    roughness: 0.62,
+    metalness: e.metal.metalness,
     polygonOffset: true,
     polygonOffsetFactor: -2,
   });

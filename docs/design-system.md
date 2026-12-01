@@ -1,10 +1,12 @@
 # वि · V by square. Design system
 
+> Flagship overhaul, December 2026: the landing page is one narrative in seven chapters. Problem → understanding → hypothesis → product → validation. See `docs/audit.md` and `docs/performance-accessibility.md`.
+
 The product is the protagonist, the landscape is the atmosphere, the exploded view is the spectacle, and the science is the foundation. The eyes appear only in the browser tab.
 
 ## Identity
 - **Wordmark:** वि (Noto Serif Devanagari 600, with a hand-set 12° oblique because the face has no italic). *V by square.* (Bodoni Moda) is the supporting line.
-- **Device front:** वि with the lone-rider figure from the supplied concept art (`public/art/front-figure.webp`), printed in a tint of each edition's finish.
+- **Device front:** the supplied woodcut rider (`public/art/woodcut-rider.webp`) and वि, etched into the brushed metal. They are generated as colour, bump and roughness maps (`three/textures.ts › etching`). The grooves reveal Maduro on CL, Oscuro on CM and bright Claro on OS. There is no other front-facing text.
 - **Favicon:** the eyes in the red brushstroke, cut from the supplied image with the white canvas removed. Files: `src/app/favicon.ico` (16/32/48), `icon.png`, `apple-icon.png`, `public/icons/icon-{192,512}.png` and `manifest.ts`. The eyes are not used anywhere else. 
 
 ## Type
@@ -57,5 +59,15 @@ The plate shows:
 
 It shows no dose, quantity or approval identifier.
 
+## Environments
+Each edition has a photographic plate graded from the supplied landscape (`public/env/{CL,CM,OS}.webp`): pale sandstone daylight, rust canyon, charcoal monochrome. The plate sits behind a transparent WebGL canvas. The device's key light, sky fill and reflections follow the plate's sun, and all of them ease between editions.
+
+## Layout and motion
+- Headlines name the chapters. There are no eyebrow labels, pills or card grids on the landing page.
+- Controls are quiet condensed-caps text buttons.
+- Evidence uses a typographic ledger: a filled square for established, half-filled for hypothesis, dashed for unknown.
+- Motion is scroll-scrubbed (GSAP ScrollTrigger) for the cycle and the exploded view, eased camera presets for inspection, and Framer Motion for the two-sides reveal. Each has a reduced-motion path.
+
 ## Supplied imagery
-- None outstanding. Reference photography (Western still, brass gauge, locomotive plate, exploded engine) is used as chapter backdrops from `public/references/`; supplied at about 500 px wide, so higher-resolution originals would sharpen the bands.
+- The landscape and the woodcut are used. The exploded-shaver photograph and the Swiss poster were references only: one for the layout of the exploded view on a studio surface, one for the typographic hierarchy. They are not reproduced.
+- The earlier reference bands (film still, gauge, plate, engine) were removed. They were low-resolution third-party images.

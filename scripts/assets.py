@@ -15,15 +15,21 @@ with sync_playwright() as p:
     if "renders" in only:
         for code in ["CL", "CM", "OS"]:
             for view in ["three-quarter", "front", "rear"]:
-                pg = b.new_page(viewport={"width": 1920, "height": 1200}, device_scale_factor=1)
+                pg = b.new_page(viewport={"width": 1600, "height": 1600}, device_scale_factor=1)
                 pg.goto(f"{B}/dev/render?code={code}&view={view}", wait_until="networkidle")
                 pg.wait_for_function("window.__ready === true", timeout=120000)
-                pg.add_style_tag(content="nextjs-portal, .hdr, .grain, .skip { display: none !important; }")
+                pg.add_style_tag(content="nextjs-portal, .hdr, .grain, .skip, footer { display: none !important; } html, body, main { background: transparent !important; transition: none !important; }")
+                pg.wait_for_timeout(600)
                 tmp = f"/tmp/{code}-{view}.png"
-                pg.screenshot(path=tmp)
-                im = Image.open(tmp).convert("RGB")
-                im.save(f"{R}/{code}-{view}.webp", quality=82)
-                im.resize((960, 600), Image.LANCZOS).save(f"{R}/{code}-{view}-960.webp", quality=80)
+                pg.screenshot(path=tmp, omit_background=True)
+                im = Image.open(tmp).convert("RGBA")
+                bbox = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+                if bbox:
+                    pad = 24
+                    im = im.crop((max(0, bbox[0] - pad), max(0, bbox[1] - pad), min(im.width, bbox[2] + pad), min(im.height, bbox[3] + pad)))
+                h = 1100
+                im = im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+                im.save(f"{R}/{code}-{view}.webp", quality=86)
                 print("render", code, view)
                 pg.close()
     if "models" in only:
