@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { EditionStudio } from "@/components/sections/EditionStudio";
-import { Inside } from "@/components/sections/Inside";
+import { Editions } from "@/components/western/Editions";
+import { ExplodedDrawing } from "@/components/western/Drawing";
+import { device } from "@/content/device";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Tag } from "@/components/ui/Tag";
 import { Cite } from "@/components/ui/Cite";
-import { kit, pipeline } from "@/content/site";
+import { pipeline } from "@/content/site";
 import { inhalerHurdles, roadmap } from "@/content/report";
 
 export const metadata: Metadata = {
   title: "Product",
-  description: "वि/V by square: a research concept for a square, unheated, nicotine-free inhaler that would carry varenicline. No dose established. Not for sale.",
+  description: "वि, V by square: an industrial design concept for a square, nicotine-free therapeutic device researched around varenicline. No delivery mechanism, no formulation, no dose. Not for human use.",
 };
 
 export default function ProductPage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="001" kicker="वि/V · product concept" lines={["The ritual,", "without the nicotine."]} lede="A square inhaler designed to keep what people find hardest to give up, the grip, the breath, the pause, while carrying a quit medicine instead of nicotine. Everything below is a concept, shown so experts and partners can react to something real.">
-        <Tag s="hypothesis">{kit.status}</Tag>
+      <PageHero n="001" kicker="वि · V by square. · product concept" lines={["The ritual,", "without the nicotine."]} lede="A square object designed to keep what people find hardest to give up, the grip, the breath, the pause, while carrying a quit medicine instead of nicotine. Everything below is a concept, shown so experts and partners can react to something real.">
+        <Tag s="hypothesis">{device.status}</Tag>
       </PageHero>
-      <EditionStudio id="editions-product" />
-      <Inside />
+      <Editions id="editions-product" />
+      <section className="section" data-tone="dust" aria-labelledby="drawing-h">
+        <div className="wrap">
+          <h2 id="drawing-h" className="kicker">exploded side elevation</h2>
+          <ExplodedDrawing />
+        </div>
+      </section>
       <section className="section" data-tone="paper" aria-labelledby="why">
         <div className="wrap">
           <div className="split block">
@@ -69,7 +75,7 @@ export default function ProductPage() {
             <div><h2>What it is not</h2></div>
             <div className="prose">
               <ul>
-                <li>Not a vape, an e-cigarette or a nicotine product. It heats nothing and holds no nicotine or flavours.</li>
+                <li>Not a vape, an e-cigarette or a nicotine product. No delivery mechanism has been designed: the model holds no drug, no nicotine and no flavours.</li>
                 <li>Not something to copy: never put varenicline or any medicine into a vape or nebuliser.</li>
                 <li>Not a cure. Nothing cures addiction.</li>
                 <li>Not for sale, and not approved by any regulator.</li>

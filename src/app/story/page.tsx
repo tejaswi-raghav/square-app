@@ -55,7 +55,7 @@ export default function StoryPage() {
           <div className="split block">
             <div><h2>What we&rsquo;re building</h2></div>
             <div className="prose">
-              <p>Then we asked why people relapse after medicines that work. Tablets treat the chemistry but leave the ritual: the hand, the breath, the break. So the product we are designing is वि/V, a square inhaler that keeps the ritual, carries no nicotine, and would deliver a quit medicine instead. Varenicline is under evaluation.</p>
+              <p>Then we asked why people relapse after medicines that work. Tablets treat the chemistry but leave the ritual: the hand, the breath, the break. So the product we are designing is वि, a square inhaler that keeps the ritual, carries no nicotine, and would deliver a quit medicine instead. Varenicline is under evaluation.</p>
               <p>It is a research concept. No formulation, prototype or dose exists, and getting there means laboratory, safety and clinical studies, each of which could stop it. Alongside it, we still intend to connect people to support that already exists, from the dentist&rsquo;s chair to the national quitline.</p>
               <Link className="btn" href="/contact">work with us</Link>
             </div>

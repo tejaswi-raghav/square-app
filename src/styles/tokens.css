@@ -20,13 +20,10 @@
   --success: #2D6640;
   --success-on-dark: #9CD6AE;
   --notice: #1F4F7A;
-  --white: #F2F2F0;
-  --carbon: #141414;
-  --signal: #C60000;
-  --white-soft: #B8B6B0;
-  --carbon-line: #2E2E2C;
-  --carbon-edge: #3A3A38;
-  --carbon-mid: #4A4A48;
+  --dust: #E8DCCB;
+  --shadow: #2A2421;
+  --shadow-line: #3A302A;
+  --shadow-soft: #CDB596;
 
   /* Live tone: changed by the scroll colour narrative */
   --bg: var(--paper);
@@ -37,7 +34,9 @@
 
   /* Type */
   --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-deva: var(--font-noto-deva), "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+  --font-serif: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-cond: var(--font-barlow-cond), "Arial Narrow", sans-serif;
+  --font-deva: var(--font-noto-serif-deva), "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --step--1: clamp(0.78rem, 0.75rem + 0.1vw, 0.84rem);
   --step-0: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
