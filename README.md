@@ -75,11 +75,13 @@ A Blender GLB is not included: the kit design is still a concept, and the code m
 
 ## Deploying to Vercel
 
-1. Import `tejaswi-raghav/square-app` in Vercel (framework: Next.js; `vercel.json` is included).
-2. Set the environment variables above for **Preview**.
-3. Every pull request and branch push gets a preview URL.
+Either way works; use one, not both.
 
-`vercel.json` turns off automatic deployments from `main`, so nothing reaches production without someone deciding to promote a deployment.
+**Git integration (simplest).** In Vercel choose Add New → Project, import `tejaswi-raghav/square-app`, keep the detected Next.js settings, add the environment variables above, then deploy. Every push to `main` deploys to production and every pull request gets a preview. Then delete `.github/workflows/vercel.yml`.
+
+**GitHub Actions.** Add repository secrets `VERCEL_TOKEN` (Vercel → Account Settings → Tokens), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (from `.vercel/project.json` after running `vercel link` locally). `.github/workflows/vercel.yml` then deploys `main` to production and pull requests to previews.
+
+`.github/workflows/ci.yml` runs lint, typecheck, tests and a build on every pull request and push to `main`.
 
 ## Before launch
 

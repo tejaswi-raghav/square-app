@@ -97,7 +97,7 @@ export function Loop() {
       <div ref={ref} className="loop__track" style={reduced ? { height: "auto" } : undefined}>
         <div className="loop__sticky wrap" style={reduced ? { position: "static", height: "auto" } : undefined}>
           <div className="loop__head">
-            <Mark n="02">the problem</Mark>
+            <Mark n="03">the habit</Mark>
             <h2 id="loop-title">The habit is a loop.</h2>
           </div>
           <div className="loop__body">

@@ -48,7 +48,7 @@ export default function StoryPage() {
           <div className="split block">
             <div><h2>What we found</h2></div>
             <div className="prose">
-              <p>Most tobacco users in India chew rather than smoke, and most quitting research is about smokers.<Cite ids={["york-slt-trials"]} /> India has built real services: a free national quitline in 16 languages and over 2,000 cessation centres, 607 of them in dental colleges and private hospitals and clinics.<Cite ids={["ntcp-cessation"]} /> The quitline has helped more than 650,000 callers since 2016.<Cite ids={["who-india-quitline"]} /></p>
+              <p>Smokeless tobacco is the biggest tobacco habit in South Asia, yet most quitting research is about smokers.<Cite ids={["york-slt-trials"]} /> India has built real services: a free national quitline in 16 languages and over 2,000 cessation centres, 607 of them in dental colleges and private hospitals and clinics.<Cite ids={["ntcp-cessation"]} /> The quitline has helped more than 650,000 callers since 2016.<Cite ids={["who-india-quitline"]} /></p>
               <p>The gap is getting people there and staying with them. In 2021–22, 28.3% of calls to one quitline centre were answered.<Cite ids={["ntqls-mumbai"]} /></p>
             </div>
           </div>

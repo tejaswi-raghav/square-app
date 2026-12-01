@@ -13,7 +13,7 @@ export function LifeBeyond() {
   return (
     <section className="section life" data-tone="paper" aria-labelledby="life-title">
       <div className="wrap">
-        <Mark n="06">life beyond nicotine</Mark>
+        <Mark n="07">life beyond nicotine</Mark>
         <RevealLines id="life-title" lines={["Quitting is not one decision.", "It is a few hundred small ones."]} className="life__title" />
         <div className="life__grid">
           {moves.map((m, i) => (

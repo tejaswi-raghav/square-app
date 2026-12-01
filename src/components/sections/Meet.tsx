@@ -47,7 +47,7 @@ export function Meet() {
     <section id="meet" className="section meet" data-tone="claro" aria-labelledby="meet-title">
       <div className="wrap">
         <div className="meet__head">
-          <Mark n="03">meet square</Mark>
+          <Mark n="04">meet square</Mark>
           <RevealLines id="meet-title" lines={["Ninety-six millimetres", "of structure."]} />
           <p className="lede">
             A square box you can carry in a pocket and a clinic can keep in a drawer. Everything inside has a job in the

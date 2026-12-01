@@ -228,3 +228,28 @@
 @media (max-width: 900px) { .habit { grid-template-columns: 1fr; } .habit__out { position: static; } }
 .stat-col { grid-column: span 3; border-top: 1px solid var(--line); padding-top: 20px; }
 @media (max-width: 760px) { .stat-col { grid-column: span 2; } }
+
+/* ---------- problem and product ---------- */
+.gap__title { font-size: var(--step-4); margin: 24px 0 28px; }
+.gap__facts { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--fg); }
+.gap__facts li { padding: 22px 20px 0 0; display: grid; gap: 10px; align-content: start; }
+.gap__facts b { font-size: var(--step-3); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.gap__facts span { max-width: 30ch; font-size: var(--step--1); color: var(--soft); }
+.gap__product { margin-top: clamp(80px, 10vw, 140px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px var(--gutter); align-items: start; }
+.gap__product > div { display: grid; gap: 18px; }
+.gap__product .tag { justify-self: start; }
+.gap__h { font-size: var(--step-2); max-width: 18ch; }
+.gap__steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.gap__steps li { padding: 22px 20px 0 0; display: grid; gap: 12px; align-content: start; }
+.gap__sq { width: 40px; height: 40px; background: var(--fg); color: var(--bg); font-family: var(--font-mono); font-size: 13px; display: grid; place-items: end start; padding: 6px; }
+.gap__steps li:nth-child(2) .gap__sq { background: var(--accent-decor); color: var(--ink); }
+.gap__steps li:nth-child(3) .gap__sq { background: var(--accent); color: var(--paper); }
+.gap__steps h3 { font-size: var(--step-1); }
+.gap__steps p { margin: 0; }
+.gap__product > .btn { grid-column: 2; justify-self: start; }
+@media (max-width: 900px) {
+  .gap__facts { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .gap__product { grid-template-columns: 1fr; }
+  .gap__steps { grid-template-columns: 1fr; }
+  .gap__product > .btn { grid-column: 1; }
+}

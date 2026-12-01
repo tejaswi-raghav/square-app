@@ -55,7 +55,7 @@ export function Inside() {
         <div className="inside__sticky" style={reduced ? { position: "static", height: "auto" } : undefined}>
           <div className="wrap inside__grid">
             <div className="inside__copy">
-              <Mark n="05">inside square</Mark>
+              <Mark n="06">inside square</Mark>
               <h2 id="inside-title">Seven parts. No medicine.</h2>
               <p className="soft measure">
                 Scroll to take it apart. Every part is a design concept, labelled for what it is meant to do. Select a number to

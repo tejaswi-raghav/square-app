@@ -1,0 +1,35 @@
+# Deploys to Vercel from GitHub Actions: production on pushes to main, previews on pull requests.
+# Needs three repository secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
+# Without them the job skips. (If you instead connect the repo with Vercel's Git integration,
+# delete this file to avoid deploying twice.)
+name: Vercel
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Check secrets
+        id: s
+        run: echo "ok=${{ env.VERCEL_TOKEN != '' && env.VERCEL_PROJECT_ID != '' }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.s.outputs.ok == 'true'
+        with: { node-version: 22 }
+      - name: Deploy
+        if: steps.s.outputs.ok == 'true'
+        run: |
+          npm i -g vercel@latest
+          ENV=${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+          PROD=${{ github.ref == 'refs/heads/main' && '--prod' || '' }}
+          vercel pull --yes --environment=$ENV --token=$VERCEL_TOKEN
+          vercel build $PROD --token=$VERCEL_TOKEN
+          url=$(vercel deploy --prebuilt $PROD --token=$VERCEL_TOKEN)
+          echo "Deployed: $url" >> "$GITHUB_STEP_SUMMARY"
