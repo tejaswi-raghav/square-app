@@ -2,7 +2,7 @@ import { color } from "@/design/tokens";
 import { parts, partPosition, type Part } from "./kitSpec";
 
 /**
- * Static isometric drawing of the square inhaler, generated from the same geometry as the 3D model.
+ * Static isometric drawing of the वि/V inhaler, generated from the same geometry as the 3D model.
  * Used as the poster while 3D loads, and as the fallback without WebGL or on low-power devices.
  */
 function shade(hex: string, k: number) {
@@ -54,7 +54,7 @@ function Part3({ p, at }: { p: Part; at: [number, number, number] }) {
   );
 }
 
-export function KitDrawing({ explode = 0, title = "Drawing of the square inhaler concept" }: { explode?: number; title?: string }) {
+export function KitDrawing({ explode = 0, title = "Drawing of the वि/V inhaler concept" }: { explode?: number; title?: string }) {
   const placed = parts.map((p) => ({ p, at: partPosition(p, explode) }));
   // Painter's order for a view from +x, +y, +z: furthest (smallest x + y + z) first.
   const order = [...placed].sort((a, b) => a.at[0] + a.at[1] + a.at[2] - (b.at[0] + b.at[1] + b.at[2]));

@@ -12,7 +12,7 @@ import * as tex from "./textures";
 export const DEVICE_SCALE = 1.5;
 export const DEVICE_BASE_Y = -CENTER_Y * DEVICE_SCALE;
 
-type Mats = ReturnType<typeof useDeviceMaterials>;
+type Mats = ReturnType<typeof useDeviceMaterials> & { frontFace: THREE.Material };
 
 function useFontsReady() {
   const [ready, setReady] = useState(false);
@@ -38,10 +38,10 @@ function useDeviceMaterials() {
       new THREE.MeshStandardMaterial({ map, roughness: rough, metalness: 0, bumpMap: grain, bumpScale: 0.08 });
     return {
       fontsReady: fonts,
-      shellFront: matte(color.claro, 0.68),
-      shellBack: matte(color.maduro, 0.7),
-      frontFace: printed(tex.frontFace()),
-      backFace: printed(tex.backFace()),
+      // Matte anodised-metal concept finish: low gloss, a little metalness, no chrome.
+      shellFront: new THREE.MeshStandardMaterial({ color: color.oscuro, roughness: 0.42, metalness: 0.55, bumpMap: grain, bumpScale: 0.05 }),
+      shellBack: new THREE.MeshStandardMaterial({ color: color.oscuro, roughness: 0.5, metalness: 0.45, bumpMap: grain, bumpScale: 0.05 }),
+      backFace: new THREE.MeshStandardMaterial({ map: tex.backFace(), transparent: true, roughness: 0.7, metalness: 0 }),
       mouth: matte(color.coloradoMaduro, 0.55),
       cartridge: new THREE.MeshPhysicalMaterial({ color: color.claro, roughness: 0.35, transmission: 0.35, thickness: 0.4, metalness: 0 }),
       cartridgeLabel: printed(tex.cartridgeLabel(), 0.8),
@@ -49,7 +49,7 @@ function useDeviceMaterials() {
       dark: matte(color.oscuro, 0.6),
       mesh: new THREE.MeshStandardMaterial({ color: color.coloradoClaro, roughness: 0.45, metalness: 0.2 }),
     };
-    // Rebuilt once the brand font is available, so printed text uses Geist.
+    // Rebuilt once the brand fonts are available, so printed text uses Geist and Noto.
   }, [fonts]);
 }
 
@@ -122,19 +122,37 @@ export interface KitProps {
   active?: KitPartId | null;
   onSelect?: (id: KitPartId) => void;
   hotspots?: boolean;
+  /** Edition finish colour; the shells blend to it smoothly. */
+  finish?: string;
+  /** Edition code engraved on the front. */
+  code?: string;
+  /** Engrave in pale ink (for dark finishes). */
+  lightInk?: boolean;
 }
 
-/** The square inhaler: a labelled industrial design concept, centred on its own origin. */
-export function Kit({ explode = 0, active = null, onSelect, hotspots = false }: KitProps) {
-  const m = useDeviceMaterials();
+/** The वि/V inhaler: a labelled industrial design concept, centred on its own origin. */
+export function Kit({ explode = 0, active = null, onSelect, hotspots = false, finish = color.oscuro, code = "OS", lightInk = true }: KitProps) {
+  const base = useDeviceMaterials();
+  const frontFace = useMemo(
+    () => new THREE.MeshStandardMaterial({ map: tex.frontFace(code, lightInk), transparent: true, roughness: 0.6, metalness: 0.2 }),
+    // Engraving follows the edition; rebuilt with the base materials once fonts load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [code, lightInk, base],
+  );
+  const m: Mats = useMemo(() => ({ ...base, frontFace }), [base, frontFace]);
+  const target = useMemo(() => new THREE.Color(finish), [finish]);
+  const targetBack = useMemo(() => new THREE.Color(finish).multiplyScalar(0.72), [finish]);
   const groups = useRef<Record<string, THREE.Group | null>>({});
   const current = useRef(typeof explode === "number" ? explode : 0);
   const lift = useRef<Record<string, number>>({});
   const [showHotspots, setShowHotspots] = useState(false);
 
   useFrame((_, dt) => {
-    const target = typeof explode === "number" ? explode : explode.current ?? 0;
-    current.current = THREE.MathUtils.damp(current.current, target, 6, dt);
+    const k = 1 - Math.exp(-4 * dt);
+    m.shellFront.color.lerp(target, k);
+    m.shellBack.color.lerp(targetBack, k);
+    const goal = typeof explode === "number" ? explode : explode.current ?? 0;
+    current.current = THREE.MathUtils.damp(current.current, goal, 6, dt);
     for (const p of parts) {
       const g = groups.current[p.id];
       if (!g) continue;

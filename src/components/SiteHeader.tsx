@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nav } from "@/content/site";
 import { Magnetic } from "./ui/Magnetic";
+import { MicroMark } from "./brand/Wordmark";
 
 export function SiteHeader() {
   const path = usePathname();
@@ -36,8 +37,8 @@ export function SiteHeader() {
       <header className="hdr" data-scrolled={scrolled || open} style={open ? { color: "var(--claro)" } : undefined}>
         <div className="wrap hdr__bar">
           <Link href="/" className="wordmark" aria-label="square, home">
-            <i aria-hidden="true" />
-            square
+            <MicroMark size={20} />
+            square.
           </Link>
           <nav aria-label="Main">
             <ul>

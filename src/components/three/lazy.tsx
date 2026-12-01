@@ -7,3 +7,4 @@ export const ShowcaseScene = dynamic(() => import("./scenes").then((m) => m.Show
 export const ExplodedStudio = dynamic(() => import("./scenes").then((m) => m.ExplodedStudio), { ssr: false });
 export const ClosingScene = dynamic(() => import("./scenes").then((m) => m.ClosingScene), { ssr: false });
 export const ReceptorScene = dynamic(() => import("./ReceptorScene").then((m) => m.ReceptorScene), { ssr: false });
+export const WorldsScene = dynamic(() => import("./Worlds").then((m) => m.WorldsScene), { ssr: false });

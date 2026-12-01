@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { Meet } from "@/components/sections/Meet";
+import { EditionStudio } from "@/components/sections/EditionStudio";
 import { Inside } from "@/components/sections/Inside";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Tag } from "@/components/ui/Tag";
@@ -10,17 +10,17 @@ import { inhalerHurdles, roadmap } from "@/content/report";
 
 export const metadata: Metadata = {
   title: "Product",
-  description: "The square inhaler: a research concept for a square, unheated, nicotine-free inhaler that would carry varenicline. No dose established. Not for sale.",
+  description: "वि/V by square: a research concept for a square, unheated, nicotine-free inhaler that would carry varenicline. No dose established. Not for sale.",
 };
 
 export default function ProductPage() {
   return (
     <>
       <ToneDirector />
-      <PageHero n="sq-01" kicker="product" lines={["The ritual,", "without the nicotine."]} lede="A square inhaler designed to keep what people find hardest to give up, the grip, the breath, the pause, while carrying a quit medicine instead of nicotine. Everything below is a concept, shown so experts and partners can react to something real.">
+      <PageHero n="001" kicker="वि/V · product concept" lines={["The ritual,", "without the nicotine."]} lede="A square inhaler designed to keep what people find hardest to give up, the grip, the breath, the pause, while carrying a quit medicine instead of nicotine. Everything below is a concept, shown so experts and partners can react to something real.">
         <Tag s="hypothesis">{kit.status}</Tag>
       </PageHero>
-      <Meet />
+      <EditionStudio id="editions-product" />
       <Inside />
       <section className="section" data-tone="paper" aria-labelledby="why">
         <div className="wrap">

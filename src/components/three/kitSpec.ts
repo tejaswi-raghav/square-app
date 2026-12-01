@@ -2,7 +2,7 @@ import { color } from "@/design/tokens";
 import type { KitPartId } from "@/content/site";
 
 /**
- * Geometry of the square inhaler concept, shared by the WebGL model, the SVG fallback and the tests.
+ * Geometry of the वि/V inhaler concept, shared by the WebGL model, the SVG fallback and the tests.
  * 1 unit = 10 mm. Body 42 × 42 × 14 mm, standing upright, front facing +z; mouthpiece on top.
  * Parts separate along z (front to back) and the mouthpiece lifts upward.
  */

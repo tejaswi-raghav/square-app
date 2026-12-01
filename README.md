@@ -1,5 +1,7 @@
 # square-app
 
+Website for **वि/V by square**, a research-stage concept for a square, nicotine-free inhaler that would carry a quit medicine instead of nicotine. Brand system: [`docs/brand-vi.md`](docs/brand-vi.md).
+
 The website for **square**: a quit kit, at research and design stage, that starts at the dentist's chair for people who use smokeless tobacco.
 
 > **Status.** Nothing on this site is a product, medicine or treatment. The kit is a labelled industrial design concept. No product is approved, manufactured or for sale, and the site never takes orders. A separate private research repository holds the evidence review and models; nothing confidential is published here.

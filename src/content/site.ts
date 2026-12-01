@@ -18,12 +18,14 @@ export const nav = [
   { href: "/product", label: "product" },
   { href: "/science", label: "science" },
   { href: "/the-habit", label: "the habit" },
+  { href: "/companion", label: "app" },
   { href: "/research", label: "research" },
-  { href: "/story", label: "our story" },
 ] as const;
 
 export const footerNav = [
   ...nav,
+  { href: "/story", label: "our story" },
+  { href: "/brand", label: "brand" },
   { href: "/faq", label: "faq" },
   { href: "/contact", label: "contact" },
 ] as const;
@@ -85,7 +87,7 @@ export const interventions = [
  * No dose is given anywhere: an inhaled dose of varenicline has not been established.
  */
 export const kit = {
-  name: "square",
+  name: "वि/V",
   code: "SQ-01",
   status: "Industrial design concept. The cartridge is empty: no inhaled dose of varenicline has been established. Not tested, not approved, not for sale.",
   outer: { w: 42, d: 14, h: 52, unit: "mm", note: "Concept dimensions: a 42 mm square body with the mouthpiece on top. Small enough to hold, not to hide." },
@@ -152,7 +154,7 @@ export type KitPartId = (typeof kit.components)[number]["id"];
 export const pipeline = [
   {
     code: "SQ-01",
-    name: "square inhaler",
+    name: "वि/V inhaler concept",
     what: "A square, prescription-only inhaler designed to deliver varenicline as a mist, with a dose controller and coaching. No formulation, dose or prototype exists.",
     stage: "Concept. Needs feasibility and lung-safety studies before any human use.",
     strength: "hypothesis" as Strength,
@@ -177,7 +179,7 @@ export const milestones = [
   { date: "Nov 2026", title: "Evidence review", text: "Compared existing medicines and delivery formats. No clear winner; varenicline, cytisine and combination nicotine replacement scored within two points.", done: true },
   { date: "Nov 2026", title: "Business case for a medicine", text: "A costed India and UAE plan for a medicine course did not repay development in the base case, so it was parked.", done: true },
   { date: "Nov 2026", title: "Focus on smokeless tobacco", text: "The largest group with the thinnest local evidence. Existing free services were mapped; the gap is reach and follow-through.", done: true },
-  { date: "Dec 2026", title: "Inhaler concept", text: "Industrial design for a square inhaler that would carry varenicline instead of nicotine. No formulation or prototype.", done: true },
+  { date: "Dec 2026", title: "Inhaler concept", text: "Industrial design for वि/V, a square inhaler that would carry varenicline instead of nicotine. No formulation or prototype.", done: true },
   { date: "Next", title: "Validation", text: "30 user and 10 dentist interviews; two academic partners; written interest from a pilot site and a funder.", done: false },
   { date: "Later", title: "Pilot, with ethics approval", text: "Only with ethics approval, consent and checked quit results. Not started.", done: false },
 ] as const;
@@ -189,7 +191,7 @@ export const openQuestions = [
   "Who pays: state programmes, insurers, employers or funders?",
   "Can varenicline be delivered safely to the lungs or mouth as a mist, and at what dose? This has never been tested for quitting.",
   "Does keeping the hand-to-mouth ritual help people quit, or keep the habit alive?",
-  "Would regulators treat a square inhaler as a medicine, given vape-style devices are banned in India?",
+  "Would regulators treat वि/V as a medicine, given vape-style devices are banned in India?",
 ];
 
 export const safety = [
