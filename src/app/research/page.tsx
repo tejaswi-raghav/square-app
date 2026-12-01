@@ -6,6 +6,8 @@ import { milestones, openQuestions, pipeline, strengthLabel, type Strength } fro
 import { sources } from "@/content/sources";
 import { evidenceRows } from "@/components/sections/Evidence";
 import { Cite } from "@/components/ui/Cite";
+import { reportScores, reportWeights } from "@/content/report";
+import { testedRegimens } from "@/content/trials";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -83,6 +85,63 @@ export default function ResearchPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+          <div className="split block" id="report">
+            <div><h2>From our research report</h2></div>
+            <div>
+              <p className="soft measure">
+                We scored existing medicines and delivery formats on weighted criteria (
+                {reportWeights.map((w) => `${w.k.toLowerCase()} ${w.w}%`).join(", ")}). Scores out of 10 are judgements from
+                the evidence, not measurements. The inhaler was not scored: there is no human evidence to score it on.
+              </p>
+              <div style={{ overflowX: "auto" }}>
+                <table className="table">
+                  <thead><tr><th scope="col">Option</th><th scope="col">Score</th><th scope="col">Why</th></tr></thead>
+                  <tbody>
+                    {reportScores.map((r) => (
+                      <tr key={r.option}>
+                        <td>{r.option}</td>
+                        <td>{r.score.toFixed(2)}</td>
+                        <td>{r.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="soft measure" style={{ marginTop: 20 }}>
+                The report recommended a swallowed tablet for a first product. We are pursuing the inhaler as a longer-term
+                concept, knowing it starts further from the evidence.
+              </p>
+            </div>
+          </div>
+          <div className="split block">
+            <div><h2>Regimens tested in trials</h2></div>
+            <div>
+              <p className="soft measure">What published trials gave participants, under medical supervision. These are facts about studies, not instructions, and not square&rsquo;s dosing. square has no dose.</p>
+              <div style={{ overflowX: "auto" }}>
+                <table className="table">
+                  <thead><tr><th scope="col">Trial</th><th scope="col">Medicine</th><th scope="col">Regimen tested</th></tr></thead>
+                  <tbody>
+                    {testedRegimens.map((t) => (
+                      <tr key={t.trial}>
+                        <td>{t.trial}<Cite ids={t.cite} /></td>
+                        <td>{t.drug}</td>
+                        <td>{t.regimen}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div className="split block">
+            <div><h2>Safety signals we are watching</h2></div>
+            <ul className="plain">
+              <li>Varenicline caused nausea in 28.1% of people in its landmark trial.<Cite ids={["jorenby-2006"]} /></li>
+              <li>In the ORCA-3 trial, four participants died, all in cytisinicline groups; the authors judged all four unrelated or unlikely to be related to the drug, and no serious adverse event was judged treatment-related.<Cite ids={["orca-3-2025"]} /></li>
+              <li>Varenicline batches were recalled in 2021 over a nitrosamine impurity.<Cite ids={["fda-nnv"]} /></li>
+              <li>Nothing is known about the lung safety of inhaled varenicline for quitting.</li>
+            </ul>
           </div>
           <div className="split block">
             <div><h2>Open questions</h2></div>

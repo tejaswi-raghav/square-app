@@ -12,7 +12,7 @@ export function Closing() {
   return (
     <section id="updates" className="closing" data-tone="oscuro" aria-labelledby="closing-title">
       <div className="closing__stage">
-        <Stage label="The square kit concept, lit on a dark background" poster={<div className="closing__poster"><KitDrawing /></div>}>
+        <Stage label="The square inhaler concept, lit on a dark background" poster={<div className="closing__poster"><KitDrawing /></div>}>
           {(ready) => <ClosingScene reduced={reduced} onReady={ready} />}
         </Stage>
       </div>
@@ -20,8 +20,8 @@ export function Closing() {
         <RevealLines id="closing-title" as="h2" className="display closing__title" lines={["Make the last", "one count."]} />
         <div className="closing__form">
           <p className="lede">
-            square is being designed now. Get short updates when there is real progress: interviews, partners, a pilot. No
-            marketing, and nothing to buy.
+            square is a research concept. Get short updates when there is real progress: expert advice, feasibility work,
+            partners. No marketing, and nothing to buy.
           </p>
           <UpdatesForm idPrefix="closing" />
           <p className="label">{site.status}</p>
