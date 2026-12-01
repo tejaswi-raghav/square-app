@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nav } from "@/content/site";
-import { Magnetic } from "./ui/Magnetic";
 
 export function SiteHeader() {
   const path = usePathname();
@@ -53,11 +52,6 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="hdr__cta">
-            <Magnetic>
-              <Link href="/#updates" className="btn btn--solid">
-                research updates
-              </Link>
-            </Magnetic>
             <button
               className="menu-btn"
               aria-expanded={open}
@@ -84,7 +78,7 @@ export function SiteHeader() {
           >
             <nav aria-label="Menu">
               <ul>
-                {[...nav, { href: "/faq", label: "faq" }, { href: "/contact", label: "contact" }].map((n) => (
+                {[...nav, { href: "/companion", label: "companion app" }, { href: "/faq", label: "faq" }, { href: "/contact", label: "contact" }].map((n) => (
                   <li key={n.href}>
                     <Link href={n.href} aria-current={isCurrent(n.href)}>
                       {n.label}

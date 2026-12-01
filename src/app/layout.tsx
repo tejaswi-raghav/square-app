@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SourceDrawer } from "@/components/ui/SourceDrawer";
 import { site } from "@/content/site";
 import { color } from "@/design/tokens";
 import "@/styles/globals.css";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <SourceDrawer />
       </body>
     </html>
   );

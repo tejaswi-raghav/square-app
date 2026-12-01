@@ -26,7 +26,7 @@ export default function StoryPage() {
           <div className="grid" style={{ rowGap: 48 }}>
             {numbers.map((x) => (
               <div key={x.n} className="stat-col">
-                <p className="h2" style={{ fontSize: "var(--step-4)", margin: 0 }}>{x.n}</p>
+                <p className="h2" style={{ fontSize: "clamp(2.6rem, 1.4rem + 3.2vw, 5rem)", margin: 0 }}>{x.n}</p>
                 <p>
                   {x.t}
                   <Cite ids={x.cite} />

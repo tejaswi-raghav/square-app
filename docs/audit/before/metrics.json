@@ -1,0 +1,30 @@
+{
+ "home-1440": {
+  "height": 24340,
+  "load_s": 1.14,
+  "raf_fps_swiftshader": 2.5,
+  "overflow": 0,
+  "errors": []
+ },
+ "home-1920": {
+  "height": 27265,
+  "load_s": 1.44,
+  "raf_fps_swiftshader": 2,
+  "overflow": 0,
+  "errors": []
+ },
+ "home-1024": {
+  "height": 31740,
+  "load_s": 1.03,
+  "raf_fps_swiftshader": 2.5,
+  "overflow": 0,
+  "errors": []
+ },
+ "home-390": {
+  "height": 26816,
+  "load_s": 0.89,
+  "raf_fps_swiftshader": 5,
+  "overflow": 0,
+  "errors": []
+ }
+}

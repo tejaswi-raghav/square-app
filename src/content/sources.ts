@@ -337,6 +337,15 @@ export const sources: Source[] = [
     kind: "trial",
     supports: "In 261 people aged 16 to 25 who vaped nicotine, varenicline tablets plus counselling gave 51% vs 14% continuous abstinence at the end of treatment and 28% vs 7% at six months.",
   },
+  {
+    id: "who-tobacco-2025",
+    title: "Tobacco: key facts",
+    publisher: "World Health Organization",
+    year: 2025,
+    url: "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+    kind: "government",
+    supports: "Tobacco kills up to half of its users who do not quit, and more than 7 million people a year, including about 1.6 million non-smokers exposed to second-hand smoke. Counselling and medication can more than double the chance of quitting.",
+  },
 ];
 
 export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s])) as Record<string, Source>;

@@ -79,6 +79,8 @@ export interface Edition {
   trim: string;
   /** Engraving on the front and ink on the rear plate. */
   ink: string;
+  /** Colour revealed in the etched grooves of the front artwork. */
+  etch: string;
   /** Rear plate base. */
   plate: string;
   /** Smoked mouthpiece tint. */
@@ -112,6 +114,7 @@ export const editions: Edition[] = [
     metal: { metalness: 0.72, roughness: 0.4, wear: 0.35 },
     trim: "#B58A50",
     ink: "#432C23",
+    etch: "#432C23",
     plate: "#F4EDE3",
     smoke: "#432C23",
     pack: { base: "#F4EDE3", ink: "#432C23", rule: "#B58A50" },
@@ -139,6 +142,7 @@ export const editions: Edition[] = [
     metal: { metalness: 0.6, roughness: 0.46, wear: 0.5 },
     trim: "#B58A50",
     ink: "#D9C3A5",
+    etch: "#191513",
     plate: "#8B5E3C",
     smoke: "#432C23",
     pack: { base: "#794336", ink: "#F4EDE3", rule: "#B58A50" },
@@ -166,6 +170,7 @@ export const editions: Edition[] = [
     metal: { metalness: 0.7, roughness: 0.52, wear: 0.6 },
     trim: "#794336",
     ink: "#D9C3A5",
+    etch: "#D9C3A5",
     plate: "#432C23",
     smoke: "#191513",
     pack: { base: "#191513", ink: "#D9C3A5", rule: "#794336" },
@@ -191,7 +196,7 @@ export const editionByCode = (c: EditionCode) => editions.find((e) => e.code ===
 
 /** Every colour an edition carries, for the hard-coded colour test. */
 export const editionColours = (e: Edition) => [
-  e.finish, ...e.support, e.trim, e.ink, e.plate, e.smoke, e.pack.base, e.pack.ink, e.pack.rule,
+  e.finish, ...e.support, e.trim, e.ink, e.etch, e.plate, e.smoke, e.pack.base, e.pack.ink, e.pack.rule,
   e.env.horizon, e.env.zenith, e.env.ground, e.env.rock, e.env.sun, e.env.dust, e.ui, e.uiSoft,
 ];
 

@@ -17,16 +17,16 @@ export const site = {
 export const nav = [
   { href: "/product", label: "product" },
   { href: "/science", label: "science" },
-  { href: "/the-habit", label: "the habit" },
-  { href: "/companion", label: "app" },
   { href: "/research", label: "research" },
+  { href: "/story", label: "about" },
 ] as const;
 
 export const footerNav = [
   ...nav,
-  { href: "/story", label: "our story" },
-  { href: "/brand", label: "brand" },
+  { href: "/the-habit", label: "the habit" },
+  { href: "/companion", label: "companion app" },
   { href: "/faq", label: "faq" },
+  { href: "/brand", label: "design system" },
   { href: "/contact", label: "contact" },
 ] as const;
 
