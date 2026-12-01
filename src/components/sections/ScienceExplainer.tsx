@@ -42,10 +42,10 @@ const steps: Array<{ title: string; simple: string; detail: string; cite: string
   },
   {
     title: "Where square stands",
-    simple: "square has no medicine. Our medicine idea is about access to an existing type of treatment, not a new discovery.",
+    simple: "square's idea is to deliver varenicline, a partial agonist, by breathing it in, instead of nicotine. Nobody has tested that for quitting, and no inhaled dose exists.",
     detail:
-      "SQ-02 is a desk-research hypothesis: whether a course based on an existing partial agonist could help people who use smokeless tobacco. That has not been shown. Any medicine would need trials and regulatory approval first.",
-    cite: ["cochrane-slt-2025"],
+      "Varenicline is approved as a swallowed tablet for quitting, and as a nasal spray for dry eye, not for quitting. Breathing it in to help people quit is square's untested hypothesis. It would need formulation work, lung-safety studies and clinical trials before any dose could be named.",
+    cite: ["cochrane-partial-agonists", "tyrvaya-label"],
     strength: "hypothesis",
   },
 ];

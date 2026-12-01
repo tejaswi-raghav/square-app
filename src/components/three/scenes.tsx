@@ -7,7 +7,7 @@ import type { KitPartId } from "@/content/site";
 import { Kit } from "./Kit";
 import { CameraRig, Studio } from "./Studio";
 
-/** Subtle cursor-responsive tilt plus an entrance: the kit settles onto its shadow. */
+/** Subtle cursor-responsive tilt plus an entrance: the device settles onto its shadow. */
 function Float({ children, reduced, spin = 0 }: { children: React.ReactNode; reduced: boolean; spin?: number }) {
   const g = useRef<THREE.Group>(null);
   const t0 = useRef<number | null>(null);
@@ -18,7 +18,7 @@ function Float({ children, reduced, spin = 0 }: { children: React.ReactNode; red
     const t = Math.min(1, (clock.elapsedTime - t0.current) / 1.6);
     const e = reduced ? 1 : 1 - Math.pow(1 - t, 4);
     g.current.position.y = (1 - e) * 2.2;
-    const baseY = -0.62 + (1 - e) * -0.9 + (reduced ? 0 : clock.elapsedTime * spin);
+    const baseY = -0.38 + (1 - e) * -0.9 + (reduced ? 0 : clock.elapsedTime * spin);
     g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, baseY + (reduced ? 0 : pointer.x * 0.18), 4, dt);
     g.current.rotation.x = THREE.MathUtils.damp(g.current.rotation.x, reduced ? 0 : -pointer.y * 0.07, 4, dt);
   });
@@ -27,13 +27,11 @@ function Float({ children, reduced, spin = 0 }: { children: React.ReactNode; red
 
 export function HeroScene({ reduced = false, onReady }: { reduced?: boolean; onReady?: () => void }) {
   return (
-    <Studio camera={[13, 12.5, 18]} fov={26} onCreated={onReady}>
+    <Studio camera={[12, 6.5, 19]} fov={26} onCreated={onReady}>
       <group position={[0, 0, 0]}>
         <PresentationControls global={false} cursor snap speed={1.4} polar={[-0.15, 0.35]} azimuth={[-0.9, 0.9]}>
           <Float reduced={reduced}>
-            <group position={[0, -1.2, 0]}>
-              <Kit />
-            </group>
+            <Kit />
           </Float>
         </PresentationControls>
       </group>
@@ -43,11 +41,11 @@ export function HeroScene({ reduced = false, onReady }: { reduced?: boolean; onR
 
 export type View = "three-quarter" | "front" | "top" | "side" | "macro";
 const VIEWS: Record<View, { pos: [number, number, number]; look: [number, number, number] }> = {
-  "three-quarter": { pos: [12, 10, 15], look: [0, 0.4, 0] },
-  front: { pos: [0, 2.6, 21], look: [0, 0.6, 0] },
-  top: { pos: [0.01, 22, 0.01], look: [0, 0, 0] },
-  side: { pos: [21, 2.6, 0], look: [0, 0.6, 0] },
-  macro: { pos: [6.2, 3.4, 6.6], look: [3.4, 1.9, 3.6] },
+  "three-quarter": { pos: [12, 6, 16], look: [0, 0, 0] },
+  front: { pos: [0, 0.6, 20], look: [0, 0, 0] },
+  top: { pos: [0.01, 21, 0.01], look: [0, 0, 0] },
+  side: { pos: [20, 0.6, 0], look: [0, 0, 0] },
+  macro: { pos: [3.2, 2.6, 7.5], look: [1.2, 1.4, 1.0] },
 };
 
 function Spin({ active, children }: { active: boolean; children: React.ReactNode }) {
@@ -71,9 +69,7 @@ export function ShowcaseScene({ view, reduced = false, onReady }: { view: View; 
       <CameraRig pos={pos} look={look} />
       <PresentationControls global={false} cursor speed={1.6} polar={[-0.3, 0.5]} azimuth={[-Infinity, Infinity]}>
         <Spin active={!reduced && view === "three-quarter"}>
-          <group position={[0, -1.2, 0]}>
-            <Kit />
-          </group>
+          <Kit />
         </Spin>
       </PresentationControls>
     </Studio>
@@ -90,8 +86,8 @@ export function ExplodedScene({
   active: KitPartId | null;
   onSelect: (id: KitPartId) => void;
 }) {
-  const pos = useRef(new THREE.Vector3(13, 9, 17));
-  const look = useRef(new THREE.Vector3(0, 0.5, 0));
+  const pos = useRef(new THREE.Vector3(16, 6, 14));
+  const look = useRef(new THREE.Vector3(0, 0, 0));
   const explode = useRef(0);
   const { size } = useThree();
   useFrame(() => {
@@ -100,8 +96,9 @@ export function ExplodedScene({
     const k = explode.current;
     const narrow = size.width < size.height;
     const back = narrow ? 1.55 : 1;
-    pos.current.set((13 + k * 5) * back, (9 + k * 9) * back, (17 + k * 9) * back);
-    look.current.set(-k * 3.2, 0.5 + k * 3.3, 0);
+    // The shells separate front to back, so the camera swings to the side as they open.
+    pos.current.set((16 + k * 12) * back, (6 + k * 3) * back, (14 - k * 2) * back);
+    look.current.set(0, k * 1.2, 0);
   });
   return (
     <group>
@@ -113,10 +110,8 @@ export function ExplodedScene({
 
 export function ExplodedStudio({ onReady, ...props }: Parameters<typeof ExplodedScene>[0] & { onReady?: () => void }) {
   return (
-    <Studio camera={[13, 9, 17]} fov={30} onCreated={onReady}>
-      <group position={[0, -1.2, 0]}>
-        <ExplodedScene {...props} />
-      </group>
+    <Studio camera={[16, 6, 14]} fov={30} onCreated={onReady}>
+      <ExplodedScene {...props} />
     </Studio>
   );
 }
@@ -125,10 +120,10 @@ export function ExplodedStudio({ onReady, ...props }: Parameters<typeof Exploded
 function Sway({ reduced, children }: { reduced: boolean; children: React.ReactNode }) {
   const g = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
-    if (g.current) g.current.rotation.y = -0.9 + (reduced ? 0 : Math.sin(clock.elapsedTime * 0.15) * 0.35);
+    if (g.current) g.current.rotation.y = -0.5 + (reduced ? 0 : Math.sin(clock.elapsedTime * 0.15) * 0.35);
   });
   return (
-    <group ref={g} position={[0, -1.2, 0]} rotation={[0, -0.9, 0]}>
+    <group ref={g} rotation={[0, -0.5, 0]}>
       {children}
     </group>
   );
@@ -136,7 +131,7 @@ function Sway({ reduced, children }: { reduced: boolean; children: React.ReactNo
 
 export function ClosingScene({ reduced = false, onReady }: { reduced?: boolean; onReady?: () => void }) {
   return (
-    <Studio mood="night" camera={[0, 7.5, 17]} fov={24} onCreated={onReady} shadowY={-1.2}>
+    <Studio mood="night" camera={[0, 2.5, 19]} fov={26} onCreated={onReady}>
       <Sway reduced={reduced}>
         <Kit />
       </Sway>
