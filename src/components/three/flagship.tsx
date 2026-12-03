@@ -398,7 +398,7 @@ function Annotations({ build, overlay, progress, state, compact }: { build: Reac
       const label = o.labels[r.id], line = o.lines[r.id], dot = o.dots[r.id];
       const isActive = active === r.id;
       if (label) {
-        label.style.opacity = active && !isActive ? "0.35" : "1";
+        label.style.opacity = active && !isActive ? "0.22" : "1";
         label.dataset.active = String(isActive);
         if (!compact) {
           label.style.transform = `translate(${lx + 10}px, ${ly - 12}px)`;
@@ -406,7 +406,7 @@ function Annotations({ build, overlay, progress, state, compact }: { build: Reac
         }
       }
       line?.setAttribute("points", compact ? "" : `${lx},${ly} ${lx - 18},${ly} ${r.x},${r.y}`);
-      line?.setAttribute("opacity", active && !isActive ? "0.25" : "0.85");
+      line?.setAttribute("opacity", active && !isActive ? "0.15" : "0.85");
       dot?.setAttribute("cx", String(r.x));
       dot?.setAttribute("cy", String(r.y));
       dot?.setAttribute("opacity", "1");

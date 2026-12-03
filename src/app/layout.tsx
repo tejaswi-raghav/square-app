@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SourceDrawer } from "@/components/ui/SourceDrawer";
 import { site } from "@/content/site";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <SmoothScroll />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
