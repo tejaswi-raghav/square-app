@@ -1,6 +1,7 @@
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Hero } from "@/components/flagship/Hero";
 import { Cycle } from "@/components/flagship/Cycle";
+import { Toll } from "@/components/flagship/Toll";
 import { TwoSides } from "@/components/flagship/TwoSides";
 import { Introducing } from "@/components/flagship/Introducing";
 import { Inside } from "@/components/flagship/Inside";
@@ -17,6 +18,7 @@ export default function Home() {
       <ToneDirector />
       <Hero />
       <Cycle />
+      <Toll />
       <TwoSides />
       <Introducing />
       <Inside />

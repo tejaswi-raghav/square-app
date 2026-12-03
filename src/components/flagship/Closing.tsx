@@ -12,7 +12,7 @@ export function Closing() {
       <section className="road__sec" data-tone="paper" aria-labelledby="road-title">
         <div className="wrap">
           <h2 id="road-title" className="road__title">
-            What must be proven before it can be a treatment
+            Nine gates before anyone can use it.
           </h2>
           <Roadmap />
         </div>
@@ -26,14 +26,10 @@ export function Closing() {
             <br />
             to need nothing.
           </h2>
-          <p className="end__lede">
-            The purpose of square is not to make anyone want another device. It is to find out how people might, in the end, need no device at all.
-          </p>
           <div className="end__form">
-            <p>Follow the research as it moves, or stops. We write only when there is real progress.</p>
+            <p>Follow the research, wherever it goes.</p>
             <UpdatesForm idPrefix="end" />
           </div>
-          <p className="end__mark">square.</p>
         </div>
       </section>
     </>

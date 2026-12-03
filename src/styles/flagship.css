@@ -167,7 +167,7 @@
 .ledger h3 { font-family: var(--font-cond); font-weight: 600; font-size: 1rem; display: flex; align-items: center; gap: 12px; margin: 0 0 20px; color: var(--claro); }
 .ledger h3::before { content: ""; width: 12px; height: 12px; border: 1.5px solid currentColor; }
 .ledger__col[data-k="established"] h3::before { background: currentColor; }
-.ledger__col[data-k="hypothesis"] h3::before { background: linear-gradient(135deg, currentColor 50%, transparent 50%); }
+.ledger__col[data-k="hypothesis"] h3::before { border-radius: 50%; }
 .ledger__col[data-k="unknown"] h3::before { border-style: dashed; }
 .ledger ul { list-style: none; margin: 0; padding: 0; }
 .ledger li { padding: 16px 0; border-top: 1px solid var(--shadow-line); color: var(--claro); line-height: 1.45; }

@@ -12,8 +12,6 @@ const VIEWS: Array<[View, string]> = [
   ["three-quarter", "Turn"],
   ["front", "Front"],
   ["rear", "Rear plate"],
-  ["macro", "Detail"],
-  ["packaging", "Packaging"],
 ];
 
 /**
@@ -43,7 +41,6 @@ export function Introducing({ id = "vi", heading = true }: { id?: string; headin
             वि configurator
           </h2>
         )}
-        <p className="intro4__lede">A square object built around the ritual, not the drug. The front carries one mark and an etched rider. Inside, the parts that would matter most are still research.</p>
       </div>
       <div className="intro4__bar">
         <div role="radiogroup" aria-label="Edition" className="intro4__eds">
@@ -66,7 +63,7 @@ export function Introducing({ id = "vi", heading = true }: { id?: string; headin
           </button>
         </div>
         <p className="intro4__note">
-          Editions are colour, material and landscape only, not flavours.
+          Three editions. Colour and landscape, never flavour.
         </p>
       </div>
     </section>

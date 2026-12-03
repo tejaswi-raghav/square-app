@@ -6,34 +6,25 @@ import { HeroScene } from "../three/lazy";
 import { Plate } from "./Plate";
 import { DeviceStill } from "./DeviceStill";
 
-/**
- * Poster hero: the device stands full-bleed in the landscape; the words sit on a small paper plate at
- * the image's base, like the label under a photograph in a museum.
- */
+/** Opening frame: the landscape, the object, three words. Nothing else competes. */
 export function Hero() {
   const e = useEdition();
   const reduced = useReducedMotion();
   return (
-    <section className="hero hero--poster" data-tone={toneFor(e)} aria-labelledby="hero-title" style={{ color: e.ui, ["--fg" as string]: e.ui, ["--soft" as string]: e.uiSoft, ["--hz" as string]: e.env.horizon }}>
+    <section className="hero hero--film" data-tone={toneFor(e)} aria-labelledby="hero-title" style={{ color: e.ui, ["--fg" as string]: e.ui, ["--soft" as string]: e.uiSoft, ["--hz" as string]: e.env.horizon }}>
       <Plate code={e.code} still={reduced} />
       <Stage className="hero__stage" eager label="The वि device concept, a square object with an etched front, standing in a desert landscape." poster={<DeviceStill code={e.code} className="hero__still" priority />}>
         {(ready) => <HeroScene edition={e} reduced={reduced} onReady={ready} />}
       </Stage>
-      <p className="hero__caption">
-        वि, {e.name} edition
+      <h1 id="hero-title" className="film__title">
+        Break the
         <br />
-        Industrial design concept, 2026
-      </p>
-      <div className="hero__label">
-        <h1 id="hero-title" className="hero__title">
-          Break the pattern.
-        </h1>
-        <p className="hero__lede">An investigational approach to nicotine dependence, between chemistry and habit.</p>
-        <a className="hero__go" href="#cycle">
-          Explore the concept
-        </a>
-        <p className="hero__status">Research stage. Not tested in people, not approved, not for human use.</p>
-      </div>
+        pattern.
+      </h1>
+      <p className="film__status">A research concept. Not tested, not approved, not for human use.</p>
+      <a className="film__cue" href="#loop" aria-label="Begin the story">
+        <i aria-hidden />
+      </a>
     </section>
   );
 }
