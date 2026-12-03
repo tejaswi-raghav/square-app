@@ -1,0 +1,4 @@
+/* Hallmark · v2.0.0 · redesign: full · genre: editorial · theme: brand (kept: the cigar-wrapper palette, Bodoni Moda heads, Geist body, Noto Serif Devanagari for वि; dealt studio/almanac/dose set aside for the brand) · shape: Photographic (draw f5bd95 dealt Feature Stack; swapped: the material is photographs and one 3D object) · hero: Poster · nav: edge-aligned wordmark and four links · footer: colophon · signature: the etched device standing full-bleed in the landscape · built: the project */
+/* critique: the page had a cinematic system wearing template habits: tracked capital labels everywhere, italic accent words in heads, two pinned scroll sequences, chrome as loud as content. Now one photograph or object per image band, quiet body-face labels, roman heads, one scroll sequence (the exploded view). */
+/* Page shell: nothing may scroll sideways, and clip (not hidden) keeps sticky working. */
+html, body { overflow-x: clip; }

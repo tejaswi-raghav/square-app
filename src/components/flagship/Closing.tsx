@@ -12,9 +12,7 @@ export function Closing() {
       <section className="road__sec" data-tone="paper" aria-labelledby="road-title">
         <div className="wrap">
           <h2 id="road-title" className="road__title">
-            What must be proven
-            <br />
-            <em>before it can be a treatment</em>
+            What must be proven before it can be a treatment
           </h2>
           <Roadmap />
         </div>

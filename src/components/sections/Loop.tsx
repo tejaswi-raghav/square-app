@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { interventions, loop } from "@/content/site";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { Cite } from "../ui/Cite";
-import { Mark } from "../ui/Mark";
 import { Tag } from "../ui/Tag";
 
 /** A point on the perimeter of the 400 × 400 square, t in [0, 1), clockwise from top-left. */
@@ -97,7 +96,6 @@ export function Loop() {
       <div ref={ref} className="loop__track" style={reduced ? { height: "auto" } : undefined}>
         <div className="loop__sticky wrap" style={reduced ? { position: "static", height: "auto" } : undefined}>
           <div className="loop__head">
-            <Mark n="03">the habit</Mark>
             <h2 id="loop-title">The habit is a loop.</h2>
           </div>
           <div className="loop__body">
@@ -105,8 +103,9 @@ export function Loop() {
             <div className="loop__panel" aria-hidden="true">
               {shown === 0 ? (
                 <div key={node.id} className="loop__card">
-                  <p className="label">step {Math.max(0, activeNode) + 1} of {loop.length}</p>
-                  <h3>{node.label}</h3>
+                  <h3>
+                    {node.label} <span className="loop__of">({Math.max(0, activeNode) + 1} of {loop.length})</span>
+                  </h3>
                   <p>
                     {node.text}
                     {"cite" in node && node.cite ? <Cite ids={node.cite} focusable={false} /> : null}
@@ -114,8 +113,9 @@ export function Loop() {
                 </div>
               ) : (
                 <div key={iv.title} className="loop__card">
-                  <p className="label">where square steps in · {shown} of {interventions.length}</p>
-                  <h3>{iv.title}</h3>
+                  <h3>
+                    {iv.title} <span className="loop__of">(where square steps in, {shown} of {interventions.length})</span>
+                  </h3>
                   <p>
                     {iv.text}
                     <Cite ids={iv.cite} focusable={false} />

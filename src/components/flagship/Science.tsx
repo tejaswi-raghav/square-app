@@ -40,9 +40,7 @@ export function Science() {
     <section className="sci2" data-tone="shadow" aria-labelledby="sci2-title">
       <div className="wrap">
         <h2 id="sci2-title" className="sci2__title">
-          What the science
-          <br />
-          <em>says, and what it doesn&rsquo;t</em>
+          What the science says, and what it doesn&rsquo;t
         </h2>
         <Mechanism />
         <div className="ledger">

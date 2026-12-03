@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { editions } from "@/design/tokens";
 import { setEdition, toneFor, useEdition } from "@/lib/edition";
-import { device } from "@/content/device";
 import { Stage } from "../three/Stage";
 import { ConfigScene } from "../three/lazy";
 import type { View } from "../three/flagship";
@@ -67,7 +66,7 @@ export function Introducing({ id = "vi", heading = true }: { id?: string; headin
           </button>
         </div>
         <p className="intro4__note">
-          {e.env.place} Editions are colour, material and landscape only, not flavours. {device.status}
+          Editions are colour, material and landscape only, not flavours.
         </p>
       </div>
     </section>

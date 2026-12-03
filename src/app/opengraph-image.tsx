@@ -16,7 +16,7 @@ export default function OG() {
           <span>to need nothing.</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div style={{ fontSize: 24, color: color.maduro }}>Industrial design concept · investigational · not for human use</div>
+          <div style={{ fontSize: 24, color: color.maduro }}>Industrial design concept. Investigational, not for human use.</div>
           <div style={{ display: "flex" }}>
             {[color.claro, color.coloradoMaduro, color.oscuro].map((c) => (
               <div key={c} style={{ width: 56, height: 56, background: c, marginLeft: 10 }} />
