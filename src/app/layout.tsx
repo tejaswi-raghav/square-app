@@ -54,7 +54,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${notoSerifDeva.variable} ${bodoni.variable} ${barlow.variable}`}>
       <body>
-        <div className="grain" aria-hidden />
         <a className="skip" href="#main">
           Skip to content
         </a>

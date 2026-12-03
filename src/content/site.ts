@@ -15,19 +15,19 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/product", label: "product" },
-  { href: "/science", label: "science" },
-  { href: "/research", label: "research" },
-  { href: "/story", label: "about" },
+  { href: "/product", label: "Product" },
+  { href: "/science", label: "Science" },
+  { href: "/research", label: "Research" },
+  { href: "/story", label: "About" },
 ] as const;
 
 export const footerNav = [
   ...nav,
-  { href: "/the-habit", label: "the habit" },
-  { href: "/companion", label: "companion app" },
-  { href: "/faq", label: "faq" },
-  { href: "/brand", label: "design system" },
-  { href: "/contact", label: "contact" },
+  { href: "/the-habit", label: "The habit" },
+  { href: "/companion", label: "Companion app" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/brand", label: "Design system" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 /** Evidence strength labels used everywhere on the site. */

@@ -62,6 +62,15 @@ It shows no dose, quantity or approval identifier.
 ## Environments
 Each edition has a photographic plate graded from the supplied landscape (`public/env/{CL,CM,OS}.webp`): pale sandstone daylight, rust canyon, charcoal monochrome. The plate sits behind a transparent WebGL canvas. The device's key light, sky fill and reflections follow the plate's sun, and all of them ease between editions.
 
+## Unslop pass (December 2026)
+- Labels and controls use sentence case at near-normal tracking. Uppercase stays only on edition codes and printed packaging.
+- Two weights only: 400 and 500.
+- Spacing sits on a 4px grid.
+- Headings have no trailing full stop, except the brand lines "Break the pattern." and "The goal is to need nothing."
+- Emphasis is shown with colour, not italics.
+- Grain is static and appears only on the photographic plates. The drifting plates and the animated full-page grain are gone.
+- One easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`, with 160 ms for feedback.
+
 ## Layout and motion
 - Headlines name the chapters. There are no eyebrow labels, pills or card grids on the landing page.
 - Controls are quiet condensed-caps text buttons.

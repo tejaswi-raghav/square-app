@@ -58,7 +58,7 @@ export function Cycle() {
           <div className="wrap cycle__grid">
             <div className="cycle__copy">
               <h2 id="cycle-title" className="cycle__title">
-                The cycle.
+                The cycle
               </h2>
               <p className="cycle__lede">Dependence is a loop. Every time it closes, it gets easier to start again.</p>
               <div className="cycle__now" aria-live="polite" key={done ? "done" : station}>

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
-import { EffectComposer, N8AO, Noise, Vignette } from "@react-three/postprocessing";
+import { EffectComposer, N8AO, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { color, type Edition } from "@/design/tokens";
 import type { PartId } from "@/content/device";
@@ -465,7 +465,6 @@ export function InsideScene({
         <EffectComposer multisampling={4}>
           <N8AO aoRadius={0.8} intensity={1.6} distanceFalloff={0.6} quality="medium" />
           <Vignette offset={0.32} darkness={0.42} />
-          <Noise opacity={0.035} premultiply />
         </EffectComposer>
       )}
     </Shell>

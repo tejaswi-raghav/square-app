@@ -28,7 +28,7 @@ export function Hero() {
         </a>
       </div>
       <p className="hero__status">
-        <b>Research stage.</b> A design concept for वि. Not tested in people, not approved, not for human use.
+        <b>Research stage</b> · A design concept for वि. Not tested in people, not approved, not for human use.
       </p>
     </section>
   );

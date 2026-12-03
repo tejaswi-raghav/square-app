@@ -14,7 +14,7 @@ export function Closing() {
           <h2 id="road-title" className="road__title">
             What must be proven
             <br />
-            <em>before it can be a treatment.</em>
+            <em>before it can be a treatment</em>
           </h2>
           <Roadmap />
         </div>

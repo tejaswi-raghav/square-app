@@ -59,7 +59,7 @@ export function TwoSides() {
         <motion.div className="sides__half sides__half--chem" {...enter(-40)}>
           <p className="sides__k">Chemistry</p>
           <Receptor />
-          <h3>The body learns to expect nicotine.</h3>
+          <h3>The body learns to expect nicotine</h3>
           <p>
             Nicotine binds α4β2 receptors and triggers dopamine release. Between doses, the brain is short of it, and withdrawal follows.
             <Cite ids={["wilkerson-a4b2", "benowitz-2010"]} />
@@ -69,7 +69,7 @@ export function TwoSides() {
         <motion.div className="sides__half sides__half--habit" {...enter(40)}>
           <p className="sides__k">Habit</p>
           <Habit />
-          <h3>The mind learns when to expect it.</h3>
+          <h3>The mind learns when to expect it</h3>
           <p>
             Places, people, moods and the hand-to-mouth ritual become cues. They can bring craving back long after withdrawal has passed.
             <Cite ids={["prochaska-benowitz-2016"]} />
