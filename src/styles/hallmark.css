@@ -88,3 +88,45 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .film__cue i { animation: none; }
 }
 .sides__half .cite, .sides__half .cite:focus-visible { color: inherit; outline-color: currentColor; }
+
+/* ---------- film: the opening shot, scrubbed by scroll ---------- */
+.film2 { --lb: max(64px, calc((100svh - 100vw / 2.1) / 2)); background: var(--oscuro); color: var(--claro); position: relative; }
+.film2__track { height: 760svh; }
+.film2__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--oscuro); }
+.film2__frame { position: absolute; left: 0; right: 0; top: var(--lb); bottom: var(--lb); }
+.film2__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.film2__frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(90deg, color-mix(in srgb, var(--oscuro) 55%, transparent) 0%, transparent 55%),
+  radial-gradient(120% 90% at 50% 45%, transparent 55%, color-mix(in srgb, var(--oscuro) 45%, transparent) 100%); }
+.film2__grain { position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(3) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } }
+.film2__beat { position: absolute; inset: 0; z-index: 2; will-change: opacity, transform; }
+.film2__card { position: absolute; left: max(var(--gutter), calc((100vw - 1440px) / 2)); bottom: clamp(32px, 7vh, 80px); max-width: 86vw; color: var(--paper); }
+.film2__beat--big .film2__card { left: 0; right: 0; max-width: none; bottom: auto; top: 50%; transform: translateY(-50%); text-align: center; }
+.film2__h1 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(3.4rem, 1rem + 8vw, 9rem); line-height: 0.88; letter-spacing: -0.035em; }
+.film2__line { max-width: 17ch; margin: 0; font-family: var(--font-serif); font-size: clamp(2rem, 1rem + 3.2vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; }
+.film2__num { margin: 0; font-family: var(--font-serif); font-size: clamp(4.6rem, 1rem + 15vw, 15rem); line-height: 0.85; letter-spacing: -0.045em; font-variant-numeric: lining-nums; text-shadow: 0 2px 40px color-mix(in srgb, var(--oscuro) 45%, transparent); }
+.film2__sub { position: absolute; left: var(--gutter); right: var(--gutter); top: 100%; height: var(--lb); margin: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.15rem); color: var(--claro); }
+.film2__sub .cite { color: var(--colorado-claro); }
+.film2__fade { position: absolute; inset: 0; z-index: 3; background: var(--oscuro); opacity: 0; display: grid; place-items: center; pointer-events: none; }
+.film2__fade span { font-family: var(--font-deva); font-size: clamp(5rem, 14vw, 12rem); color: var(--claro); line-height: 1; }
+.film2__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: color-mix(in srgb, var(--claro) 14%, transparent); }
+.film2__bar span { display: block; height: 100%; background: var(--colorado-claro); transform-origin: left; transform: scaleX(0); }
+.film2--still .film2__frame { position: relative; inset: auto; height: 100svh; margin: 0; border-block: var(--lb) solid var(--oscuro); box-sizing: border-box; }
+.film2--still .film2__sub { position: absolute; top: auto; bottom: calc(-1 * var(--lb)); }
+@media (max-aspect-ratio: 1/1) {
+  .film2 { --lb: 72px; }
+  .film2__card { bottom: 32px; max-width: 86vw; }
+}
+@media (prefers-reduced-motion: reduce) { .film2__grain { animation: none; } }
+.ann2:not([data-active="true"]) .ann2__status { display: none; }
+
+/* ---------- the film's grade carried through: plates warmed, the ending returns to the first frame ---------- */
+.plate img { filter: saturate(1.55) contrast(1.04) sepia(0.12); }
+.end--film { color: var(--paper); background: var(--oscuro); }
+.end__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.end--film::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--oscuro) 70%, transparent) 0%, transparent 22%, color-mix(in srgb, var(--oscuro) 40%, transparent) 45%, color-mix(in srgb, var(--oscuro) 82%, transparent) 72%, var(--oscuro) 100%); }
+.end--film .end__title { color: var(--paper); }
+.end--film .end__form > p { color: var(--claro); }

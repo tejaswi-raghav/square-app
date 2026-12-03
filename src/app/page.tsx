@@ -1,25 +1,19 @@
 import { ToneDirector } from "@/components/ui/ToneDirector";
-import { Hero } from "@/components/flagship/Hero";
-import { Cycle } from "@/components/flagship/Cycle";
-import { Toll } from "@/components/flagship/Toll";
-import { TwoSides } from "@/components/flagship/TwoSides";
+import { Film } from "@/components/flagship/Film";
 import { Introducing } from "@/components/flagship/Introducing";
 import { Inside } from "@/components/flagship/Inside";
 import { Science } from "@/components/flagship/Science";
 import { Closing } from "@/components/flagship/Closing";
 
 /**
- * One narrative in seven chapters:
- * problem → understanding → research hypothesis → product concept → scientific validation.
+ * One shot, then one object. The film carries the problem and the question; the object, its insides,
+ * the evidence and the road ahead follow.
  */
 export default function Home() {
   return (
     <>
       <ToneDirector />
-      <Hero />
-      <Cycle />
-      <Toll />
-      <TwoSides />
+      <Film />
       <Introducing />
       <Inside />
       <Science />
