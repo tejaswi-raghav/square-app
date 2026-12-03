@@ -78,7 +78,7 @@ export function SiteHeader() {
           >
             <nav aria-label="Menu">
               <ul>
-                {[...nav, { href: "/companion", label: "companion app" }, { href: "/faq", label: "faq" }, { href: "/contact", label: "contact" }].map((n) => (
+                {[...nav, { href: "/companion", label: "Companion app" }, { href: "/faq", label: "FAQ" }, { href: "/contact", label: "Contact" }].map((n) => (
                   <li key={n.href}>
                     <Link href={n.href} aria-current={isCurrent(n.href)}>
                       {n.label}

@@ -42,7 +42,7 @@ export function Science() {
         <h2 id="sci2-title" className="sci2__title">
           What the science
           <br />
-          <em>says, and doesn&rsquo;t.</em>
+          <em>says, and what it doesn&rsquo;t</em>
         </h2>
         <Mechanism />
         <div className="ledger">
