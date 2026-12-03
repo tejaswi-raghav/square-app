@@ -52,15 +52,15 @@ export default function BrandPage() {
           <ul className="ds__type">
             <li>
               <span className="ds__specimen ds__specimen--serif">The goal is to need nothing.</span>
-              <span className="label">Bodoni Moda · cinematic headlines</span>
+              <span className="label">Bodoni Moda, cinematic headlines</span>
             </li>
             <li>
-              <span className="ds__specimen ds__specimen--cond">RESEARCH CONCEPT · CL / 001</span>
-              <span className="label">Barlow Condensed · technical labels</span>
+              <span className="ds__specimen ds__specimen--cond">Research concept, CL / 001</span>
+              <span className="label">Barlow Condensed, technical labels</span>
             </li>
             <li>
               <span className="ds__specimen ds__specimen--sans">Body copy stays neutral and readable at every size.</span>
-              <span className="label">Geist · body</span>
+              <span className="label">Geist, body</span>
             </li>
           </ul>
 
@@ -135,7 +135,7 @@ export default function BrandPage() {
                 <a href={`/models/vi-${e.code}.glb`} download>
                   vi-{e.code}.glb
                 </a>
-                <span className="label">device + packaging · separate meshes · PBR materials</span>
+                <span className="label">device and packaging, separate meshes, PBR materials</span>
               </li>
             ))}
           </ul>

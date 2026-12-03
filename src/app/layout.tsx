@@ -8,6 +8,7 @@ import { SourceDrawer } from "@/components/ui/SourceDrawer";
 import { site } from "@/content/site";
 import { color } from "@/design/tokens";
 import "@/styles/globals.css";
+import "./shell.css";
 
 // Self-hosted type. Devanagari for वि; a Western-cinema serif for headlines; condensed industrial labels.
 const notoSerifDeva = localFont({

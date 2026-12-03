@@ -118,9 +118,8 @@ export function ScienceExplainer({ compact = false }: { compact?: boolean }) {
           </button>
         </div>
         <ol className="sci__steps">
-          {shown.map((s, i) => (
+          {shown.map((s) => (
             <li key={s.title}>
-              <span className="label">0{i + 1}</span>
               <h3>{s.title}</h3>
               <p>
                 {detail ? s.detail : s.simple}

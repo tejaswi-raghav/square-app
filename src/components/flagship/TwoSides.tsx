@@ -46,7 +46,7 @@ function Habit() {
   );
 }
 
-/** 03 · Two sides of dependence, then square's research question. */
+/** Two sides of dependence, drawn, then the one question square asks. */
 export function TwoSides() {
   const still = useFmReduced();
   const enter = (x: number) => (still ? {} : { initial: { opacity: 0, x }, whileInView: { opacity: 1, x: 0 }, viewport: { once: true, amount: 0.35 }, transition: { duration: 0.9, ease: [0.2, 0.7, 0.1, 1] as const } });
@@ -57,36 +57,25 @@ export function TwoSides() {
       </h2>
       <div className="sides__split">
         <motion.div className="sides__half sides__half--chem" {...enter(-40)}>
-          <p className="sides__k">Chemistry</p>
           <Receptor />
-          <h3>The body learns to expect nicotine</h3>
-          <p>
-            Nicotine binds α4β2 receptors and triggers dopamine release. Between doses, the brain is short of it, and withdrawal follows.
+          <h3>
+            The body learns to expect nicotine.
             <Cite ids={["wilkerson-a4b2", "benowitz-2010"]} />
-          </p>
-          <p className="sides__tx">Treated by medicines: nicotine replacement, varenicline, cytisine.</p>
+          </h3>
+          <p className="sides__tx">Medicines treat this side.</p>
         </motion.div>
         <motion.div className="sides__half sides__half--habit" {...enter(40)}>
-          <p className="sides__k">Habit</p>
           <Habit />
-          <h3>The mind learns when to expect it</h3>
-          <p>
-            Places, people, moods and the hand-to-mouth ritual become cues. They can bring craving back long after withdrawal has passed.
+          <h3>
+            The mind learns when to want it.
             <Cite ids={["prochaska-benowitz-2016"]} />
-          </p>
-          <p className="sides__tx">Treated by counselling and behavioural support.</p>
+          </h3>
+          <p className="sides__tx">Counselling treats this side.</p>
         </motion.div>
       </div>
       <div className="wrap sides__q">
-        <p className="sides__both">
-          Both sides matter. Counselling and medication together can more than double the chance of quitting.
-          <Cite ids={["who-tobacco-2025"]} />
-        </p>
-        <p className="sides__label">The research question</p>
-        <p className="sides__question">Could a medically governed intervention address both the chemical and the behavioural side of dependence, without reinforcing the original addiction?</p>
-        <p className="sides__caveat">
-          Keeping a familiar ritual might help some people let go. It might also keep the habit alive. That is unresolved, and only evidence can answer it.
-        </p>
+        <p className="sides__question">Could one treatment reach both sides, without feeding the habit?</p>
+        <p className="sides__caveat">Unproven. Only evidence can answer it.</p>
       </div>
     </section>
   );

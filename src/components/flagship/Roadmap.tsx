@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { pipeline } from "@/content/site";
 
 type Status = "done" | "pending" | "unresolved";
 /** Honest status only: two pieces of desk work are done; nothing experimental has started. */
@@ -41,19 +40,6 @@ export function Roadmap() {
         <h3>{cur.t}</h3>
         <p>{cur.d}</p>
         {cur.stop && <p className="road__stop">{cur.stop}</p>}
-      </div>
-      <div className="road__alt">
-        <h3>If the inhaled route fails</h3>
-        <p>square exists to help people stop needing nicotine, not to defend one design. These routes rest on evidence that already exists:</p>
-        <ul>
-          {pipeline
-            .filter((p) => p.code !== "SQ-01")
-            .map((p) => (
-              <li key={p.code}>
-                <b>{p.name}.</b> {p.what}
-              </li>
-            ))}
-        </ul>
       </div>
     </div>
   );

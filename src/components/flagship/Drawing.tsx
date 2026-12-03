@@ -69,7 +69,7 @@ export function ExplodedDrawing({ className, title = "Exploded front elevation o
         );
       })}
       <text x={10} y={H - 8} className="drawing__note">
-        Front elevation, exploded · 1 square = 10 mm · hatched = reserved research volume, not designed
+        Front elevation, exploded. One square is 10 mm; hatching marks the reserved research volume, not a design.
       </text>
     </svg>
   );

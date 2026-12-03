@@ -1,7 +1,11 @@
+/* Hallmark · v2.0.0 · redesign: full · genre: editorial · theme: brand (kept: the cigar-wrapper palette, Bodoni Moda heads, Geist body, Noto Serif Devanagari for वि; dealt studio/almanac/dose set aside for the brand) · shape: Photographic (draw f5bd95 dealt Feature Stack; swapped: the material is photographs and one 3D object) · hero: Poster · nav: edge-aligned wordmark and four links · footer: colophon · signature: the etched device standing full-bleed in the landscape · built: the project */
+/* critique: the page had a cinematic system wearing template habits: tracked capital labels everywhere, italic accent words in heads, two pinned scroll sequences, chrome as loud as content. Now one photograph or object per image band, quiet body-face labels, roman heads, one scroll sequence (the exploded view). */
+/* Hallmark · reworded "cycle-svg-d, cycle-svg-t" to "the cycle rows and laps" · the pinned cycle became a stepper (56) */
 @import "./tokens.css";
 @import "./sections.css";
 @import "./western.css";
 @import "./flagship.css";
+@import "./hallmark.css";
 
 *,
 *::before,
@@ -29,12 +33,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .skip {
   position: absolute; left: var(--gutter); top: -100px; z-index: 100;
-  background: var(--ink); color: var(--paper); padding: 10px 14px;
+  background: var(--ink); color: var(--paper); padding: 8px 16px;
 }
 .skip:focus { top: 12px; }
+.skip:focus-visible { outline-color: var(--colorado-maduro); }
 
 .sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: 0px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
@@ -64,15 +69,15 @@ p { margin: 0 0 1em; }
 .mono { font-family: var(--font-mono); font-size: var(--step--1); }
 
 /* Section marker: a filled square plus a number. The brand's signature. */
-.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-cond); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.mark { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: var(--step--1); color: var(--soft); }
 .mark::before { content: ""; width: 10px; height: 10px; background: currentColor; }
 .mark b { color: var(--fg); font-weight: 500; }
 
 /* Evidence strength tags: shape, not just colour, carries meaning. */
 .tag {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-cond); font-size: 0.86rem; letter-spacing: 0.04em; line-height: 1;
-  padding: 6px 8px; border: 1px solid var(--line); max-width: 100%;
+  font-family: var(--font-sans); font-size: var(--step--1); line-height: 1;
+  padding: 4px 8px; border: 1px solid var(--line); max-width: 100%;
 }
 .tag::before { content: ""; width: 8px; height: 8px; border: 1.5px solid currentColor; }
 .tag[data-s="established"]::before { background: currentColor; }
@@ -81,7 +86,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- buttons ---------- */
 .btn {
-  position: relative; display: inline-flex; align-items: center; gap: 14px;
+  position: relative; display: inline-flex; align-items: center; gap: 16px;
   min-height: 48px; padding: 0 20px; border: 1px solid var(--fg);
   background: transparent; color: var(--fg); text-decoration: none; cursor: pointer;
   font-size: var(--step-0); letter-spacing: -0.01em;
@@ -95,10 +100,10 @@ p { margin: 0 0 1em; }
 .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
 
 /* ---------- forms ---------- */
-.field { display: grid; gap: 6px; }
-.field label { font-size: var(--step--1); font-family: var(--font-mono); color: var(--soft); }
+.field { display: grid; gap: 8px; }
+.field label { font-size: var(--step--1); font-family: var(--font-sans); color: var(--soft); }
 .field input, .field select, .field textarea {
-  width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line);
+  width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--soft);
   background: transparent; border-radius: 0; color: var(--fg);
 }
 .field textarea { min-height: 140px; resize: vertical; }
@@ -112,11 +117,11 @@ p { margin: 0 0 1em; }
 
 /* ---------- tables ---------- */
 .table { width: 100%; border-collapse: collapse; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
-.table th, .table td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid var(--line); }
-.table th { font-family: var(--font-mono); font-weight: 400; color: var(--soft); }
+.table th, .table td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; border-top: 1px solid var(--line); }
+.table th { font-family: var(--font-sans); font-weight: 400; color: var(--soft); }
 
 /* ---------- citations ---------- */
-.cite { font-family: var(--font-mono); font-size: 0.68em; vertical-align: super; line-height: 0; margin-left: 2px; text-decoration: none; color: var(--tint); }
+.cite { font-family: var(--font-mono); font-size: 0.68em; vertical-align: super; line-height: 0; margin-left: 0px; text-decoration: none; color: var(--tint); }
 .cite:hover { text-decoration: underline; }
 
 /* ---------- tone sections ---------- */
@@ -149,20 +154,20 @@ html:not(.tones-live) [data-tone="oscuro"] { --bg: var(--oscuro); --fg: var(--cl
 .hdr::before { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity var(--dur-short) var(--ease), background-color 900ms var(--ease); border-bottom: 1px solid var(--line); }
 .hdr[data-scrolled="true"]::before { opacity: 1; }
 .hdr > * { position: relative; }
-.wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.05em; text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.05em; text-decoration: none; }
 .wordmark i { width: 14px; height: 14px; background: currentColor; display: block; }
-.hdr nav ul { display: flex; gap: clamp(14px, 2vw, 30px); list-style: none; margin: 0; padding: 0; }
-.hdr nav a { text-decoration: none; font-size: var(--step--1); position: relative; padding: 6px 0; }
-.hdr nav a[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: currentColor; }
+.hdr nav ul { display: flex; gap: clamp(16px, 2vw, 32px); list-style: none; margin: 0; padding: 0; }
+.hdr nav a { text-decoration: none; font-size: var(--step--1); position: relative; padding: 8px 0; }
+.hdr nav a[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 50%; width: 6px; height: 6px; margin-top: -4px; background: currentColor; }
 .hdr__cta { display: flex; align-items: center; gap: 16px; }
-.hdr__cta .btn { min-height: 40px; padding: 0 14px; font-size: var(--step--1); }
+.hdr__cta .btn { min-height: 40px; padding: 0 16px; font-size: var(--step--1); }
 .menu-btn { display: none; background: none; border: 1px solid var(--fg); width: 44px; height: 44px; cursor: pointer; padding: 0; }
 .menu-btn span { display: block; width: 16px; height: 1.5px; background: currentColor; margin: 4px auto; transition: transform var(--dur-short) var(--ease); }
 .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(2.75px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-2.75px) rotate(-45deg); }
 .drawer { position: fixed; inset: 0; z-index: 49; background: var(--oscuro); color: var(--claro); padding: 104px var(--gutter) 40px; display: flex; flex-direction: column; justify-content: space-between; }
 .drawer ul { list-style: none; margin: 0; padding: 0; }
-.drawer li a { display: block; font-size: var(--step-3); font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; text-decoration: none; padding: 6px 0; }
+.drawer li a { display: block; font-size: var(--step-3); font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; text-decoration: none; padding: 8px 0; }
 @media (max-width: 900px) {
   .hdr nav { display: none; }
   .menu-btn { display: block; }
