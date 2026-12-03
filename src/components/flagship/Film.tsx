@@ -136,7 +136,7 @@ export function Film() {
       ? null
       : portrait
         ? "/film/road-720p.mp4"
-        : "/film/road-1600.mp4";
+        : "/film/road-1280.mp4";
 
   useEffect(() => {
     if (reduced || !src || !track.current || !video.current) return;
@@ -184,16 +184,17 @@ export function Film() {
     const tick = (now: number) => {
       // Ease the playhead toward the scroll position so the shot glides rather than steps. Time-based, so
       // the glide feels the same at 30 or 120 frames a second.
-      const k = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) * 9);
+      const k = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) * 14);
       last = now;
       const cur = shown < 0 ? target : shown + (target - shown) * k;
-      if (Math.abs(cur - shown) > 0.004) {
+      if (Math.abs(cur - shown) > 0.002) {
         shown = cur;
-        const vt = Math.min(cur, DUR - 0.05);
-        if (v.readyState >= 1 && Math.abs(v.currentTime - vt) > 1 / 48)
-          v.currentTime = vt;
         paint(cur);
       }
+      // One seek at a time, checked every frame: queued seeks are what make scrubbed video stutter, and a
+      // skipped seek is picked up on the next frame.
+      const vt = Math.min(shown, DUR - 0.05);
+      if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - vt) > 1 / 48) v.currentTime = vt;
       raf = requestAnimationFrame(tick);
     };
     target = toT(st.progress);

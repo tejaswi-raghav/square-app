@@ -98,7 +98,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .film2__frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
   linear-gradient(90deg, color-mix(in srgb, var(--oscuro) 55%, transparent) 0%, transparent 55%),
   radial-gradient(120% 90% at 50% 45%, transparent 55%, color-mix(in srgb, var(--oscuro) 45%, transparent) 100%); }
-.film2__grain { position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+.film2__grain { position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 0.6s steps(3) infinite; }
 @keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } }
@@ -146,3 +146,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .film2__credit .film2__card { top: 10%; transform: none; }
 }
 .film2__clip { position: absolute; inset: 0; overflow: hidden; }
+
+/* smooth scrolling (Lenis) and compositor hints for the scroll-linked layers */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.film2__stage, .film2__img, .film2__lens, .film2__beat { backface-visibility: hidden; }
+.film2__img { transform: translateZ(0); }

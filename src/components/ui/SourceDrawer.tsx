@@ -39,7 +39,7 @@ export function SourceDrawer() {
   return (
     <div className="srcd" data-open={!!s} aria-hidden={!s}>
       <button className="srcd__scrim" tabIndex={-1} aria-label="Close source" onClick={() => setId(null)} />
-      <div className="srcd__panel" role="dialog" aria-modal="true" aria-labelledby="srcd-title" tabIndex={-1} ref={panel}>
+      <div className="srcd__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="srcd-title" tabIndex={-1} ref={panel}>
         {s && (
           <>
             <p className="srcd__n">
