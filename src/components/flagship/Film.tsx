@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEdition } from "@/lib/edition";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -13,7 +14,15 @@ import { Cite } from "../ui/Cite";
  * Beats are placed on the shot's own timeline (seconds), so each line lands on the image it belongs to.
  */
 const DUR = 14.9;
-type Beat = { id: string; from: number; to: number; still: string; card?: React.ReactNode; sub?: React.ReactNode; big?: boolean };
+type Beat = {
+  id: string;
+  from: number;
+  to: number;
+  still: string;
+  card?: React.ReactNode;
+  sub?: React.ReactNode;
+  big?: boolean;
+};
 const BEATS: Beat[] = [
   {
     id: "open",
@@ -27,7 +36,12 @@ const BEATS: Beat[] = [
         pattern.
       </h1>
     ),
-    sub: <>A research concept for nicotine dependence. Not tested, not approved, not for human use.</>,
+    sub: (
+      <>
+        A research concept for nicotine dependence. Not tested, not approved,
+        not for human use.
+      </>
+    ),
   },
   {
     id: "road",
@@ -75,14 +89,24 @@ const BEATS: Beat[] = [
     from: 12.2,
     to: 14.2,
     still: "14.6",
-    card: <p className="film2__line">Could one treatment reach both, without feeding the habit?</p>,
+    card: (
+      <p className="film2__line">
+        Could one treatment reach both, without feeding the habit?
+      </p>
+    ),
     sub: <>Unproven. Only evidence can answer it.</>,
   },
 ];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+/** The shot runs for the first SHOT of the scroll; the rest holds its last frame while the object arrives. */
+const SHOT = 0.78;
+const HOLD = DUR + 6; // a virtual timeline: DUR..HOLD is the held frame
 /** Opacity of a beat at time t: 0.45 s fades at each end. */
-const vis = (b: Beat, t: number) => clamp((t - b.from) / 0.45) * clamp((b.to - t) / 0.45);
+const toT = (p: number) =>
+  p <= SHOT ? (p / SHOT) * DUR : DUR + ((p - SHOT) / (1 - SHOT)) * (HOLD - DUR);
+const vis = (b: Beat, t: number) =>
+  clamp((t - b.from) / 0.45) * clamp((b.to - t) / 0.45);
 
 const PORTRAIT = "(max-aspect-ratio: 1/1)";
 function subPortrait(cb: () => void) {
@@ -98,15 +122,30 @@ export function Film() {
   const beats = useRef<Record<string, HTMLDivElement | null>>({});
   const fade = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLSpanElement>(null);
-  const portrait = useSyncExternalStore(subPortrait, () => window.matchMedia(PORTRAIT).matches, () => null);
-  const src = reduced || portrait === null ? null : portrait ? "/film/road-720p.mp4" : "/film/road-1600.mp4";
+  const arrive = useRef<HTMLImageElement>(null);
+  const lens = useRef<HTMLDivElement>(null);
+  const credit = useRef<HTMLDivElement>(null);
+  const e = useEdition();
+  const portrait = useSyncExternalStore(
+    subPortrait,
+    () => window.matchMedia(PORTRAIT).matches,
+    () => null,
+  );
+  const src =
+    reduced || portrait === null
+      ? null
+      : portrait
+        ? "/film/road-720p.mp4"
+        : "/film/road-1600.mp4";
 
   useEffect(() => {
     if (reduced || !src || !track.current || !video.current) return;
     gsap.registerPlugin(ScrollTrigger);
     const v = video.current;
     // iOS only honours seeks on a video that has played once.
-    v.play().then(() => v.pause()).catch(() => {});
+    v.play()
+      .then(() => v.pause())
+      .catch(() => {});
     let target = 0;
     let shown = -1;
     let raf = 0;
@@ -119,26 +158,45 @@ export function Film() {
         el.style.transform = `translateY(${(1 - o) * 14}px)`;
         el.style.visibility = o > 0.01 ? "visible" : "hidden";
       }
-      if (fade.current) fade.current.style.opacity = String(clamp((t - 14.2) / 0.6));
-      if (rail.current) rail.current.style.transform = `scaleX(${t / DUR})`;
+      const f = clamp((t - DUR) / (HOLD - DUR));
+      if (arrive.current) {
+        const o = clamp((f - 0.06) / 0.28);
+        arrive.current.style.opacity = String(o);
+      }
+      if (lens.current)
+        lens.current.style.transform = `scale(${1 + 0.09 * f * f})`;
+      if (credit.current) {
+        const o = clamp((f - 0.32) / 0.14) * clamp((0.86 - f) / 0.1);
+        credit.current.style.opacity = String(o);
+        credit.current.style.visibility = o > 0.01 ? "visible" : "hidden";
+      }
+      if (fade.current)
+        fade.current.style.opacity = String(clamp((f - 0.86) / 0.12));
+      if (rail.current) rail.current.style.transform = `scaleX(${t / HOLD})`;
     };
     const st = ScrollTrigger.create({
       trigger: track.current,
       start: "top top",
       end: "bottom bottom",
-      onUpdate: (s) => (target = s.progress * DUR),
+      onUpdate: (s) => (target = toT(s.progress)),
     });
-    const tick = () => {
-      // Ease the playhead toward the scroll position so the shot glides rather than steps.
-      const cur = shown < 0 ? target : shown + (target - shown) * 0.14;
+    let last = performance.now();
+    const tick = (now: number) => {
+      // Ease the playhead toward the scroll position so the shot glides rather than steps. Time-based, so
+      // the glide feels the same at 30 or 120 frames a second.
+      const k = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) * 9);
+      last = now;
+      const cur = shown < 0 ? target : shown + (target - shown) * k;
       if (Math.abs(cur - shown) > 0.004) {
         shown = cur;
-        if (v.readyState >= 1 && Math.abs(v.currentTime - cur) > 1 / 48) v.currentTime = Math.min(cur, DUR - 0.05);
+        const vt = Math.min(cur, DUR - 0.05);
+        if (v.readyState >= 1 && Math.abs(v.currentTime - vt) > 1 / 48)
+          v.currentTime = vt;
         paint(cur);
       }
       raf = requestAnimationFrame(tick);
     };
-    target = st.progress * DUR;
+    target = toT(st.progress);
     paint(target);
     raf = requestAnimationFrame(tick);
     return () => {
@@ -151,15 +209,50 @@ export function Film() {
     return (
       <div className="film2 film2--still" data-tone="oscuro">
         {BEATS.map((b) => (
-          <section key={b.id} className="film2__frame" aria-label={b.id === "open" ? undefined : "Story"}>
+          <section
+            key={b.id}
+            className="film2__frame"
+            aria-label={b.id === "open" ? undefined : "Story"}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="film2__img" src={`/film/still-${b.still}.webp`} alt="" />
-            <div className={`film2__beat${b.big ? " film2__beat--big" : ""}`} style={{ opacity: 1, visibility: "visible" }}>
+            <img
+              className="film2__img"
+              src={`/film/still-${b.still}.webp`}
+              alt=""
+            />
+            <div
+              className={`film2__beat${b.big ? " film2__beat--big" : ""}`}
+              style={{ opacity: 1, visibility: "visible" }}
+            >
               <div className="film2__card">{b.card}</div>
               {b.sub && <p className="film2__sub">{b.sub}</p>}
             </div>
           </section>
         ))}
+        <section className="film2__frame" aria-label="वि">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="film2__img" src="/film/still-end.webp" alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="film2__img"
+            src={`/film/arrival-${e.code}.webp`}
+            alt="The वि device standing in the empty street."
+          />
+          <div
+            className="film2__beat film2__credit"
+            style={{ opacity: 1, visibility: "visible" }}
+          >
+            <div className="film2__card">
+              <p className="film2__vi" lang="hi">
+                वि
+              </p>
+              <p className="film2__by">V by square.</p>
+            </div>
+            <p className="film2__sub">
+              An industrial design concept. What goes inside is still research.
+            </p>
+          </div>
+        </section>
       </div>
     );
   }
@@ -169,39 +262,121 @@ export function Film() {
       <div ref={track} className="film2__track">
         <div className="film2__stage">
           <div className="film2__frame">
-            <video
-              ref={video}
-              className="film2__img"
-              src={src ?? undefined}
-              poster="/film/still-0.webp"
-              muted
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              aria-hidden
-              tabIndex={-1}
-            />
+            <div className="film2__clip">
+              <div ref={lens} className="film2__lens">
+                <video
+                  ref={video}
+                  className="film2__img"
+                  src={src ?? undefined}
+                  poster="/film/still-0.webp"
+                  muted
+                  playsInline
+                  preload="auto"
+                  disablePictureInPicture
+                  aria-hidden
+                  tabIndex={-1}
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  ref={arrive}
+                  className="film2__img film2__arrive"
+                  src={`/film/arrival-${e.code}.webp`}
+                  alt=""
+                  aria-hidden
+                  decoding="async"
+                />
+              </div>
+            </div>
             <i className="film2__grain" aria-hidden />
             {BEATS.map((b) => (
               <div
                 key={b.id}
                 ref={(el) => void (beats.current[b.id] = el)}
                 className={`film2__beat${b.big ? " film2__beat--big" : ""}`}
-                style={b.id === "open" ? undefined : { opacity: 0, visibility: "hidden" }}
+                style={
+                  b.id === "open"
+                    ? undefined
+                    : { opacity: 0, visibility: "hidden" }
+                }
               >
                 <div className="film2__card">{b.card}</div>
                 {b.sub && <p className="film2__sub">{b.sub}</p>}
               </div>
             ))}
-            <div ref={fade} className="film2__fade" aria-hidden>
-              <span lang="hi">वि</span>
+            <div
+              ref={credit}
+              className="film2__beat film2__credit"
+              style={{ opacity: 0, visibility: "hidden" }}
+            >
+              <div className="film2__card">
+                <p className="film2__vi" lang="hi">
+                  वि
+                </p>
+                <p className="film2__by">V by square.</p>
+              </div>
+              <p className="film2__sub">
+                An industrial design concept. What goes inside is still
+                research.
+              </p>
             </div>
+            <div ref={fade} className="film2__fade" aria-hidden />
           </div>
           <div className="film2__bar" aria-hidden>
             <span ref={rail} />
           </div>
+          <Sound />
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Optional sound: the wind and the street from the shot, looped quietly. Off until asked for; fades out
+ * when the film leaves the screen.
+ */
+function Sound() {
+  const [on, setOn] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const a = audio.current;
+    const host = btn.current?.closest(".film2");
+    if (!a || !host) return;
+    let raf = 0;
+    let want = 0;
+    const ramp = () => {
+      a.volume = a.volume + (want - a.volume) * 0.08;
+      if (Math.abs(a.volume - want) > 0.005) raf = requestAnimationFrame(ramp);
+      else {
+        a.volume = want;
+        if (want === 0) a.pause();
+      }
+    };
+    const io = new IntersectionObserver(([en]) => {
+      want = on && en.isIntersecting ? 0.55 : 0;
+      if (want > 0) a.play().catch(() => {});
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(ramp);
+    });
+    io.observe(host);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [on]);
+  return (
+    <>
+      <audio ref={audio} src="/film/wind.m4a" loop preload="none" />
+      <button
+        ref={btn}
+        type="button"
+        className="film2__sound"
+        aria-pressed={on}
+        onClick={() => setOn((v) => !v)}
+      >
+        {on ? "Sound on" : "Sound off"}
+      </button>
+    </>
   );
 }
