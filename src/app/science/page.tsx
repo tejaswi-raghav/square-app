@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { ScienceExplainer } from "@/components/sections/ScienceExplainer";
-import { Mechanism } from "@/components/flagship/Mechanism";
+import { Synapse } from "@/components/flagship/Synapse";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Cite } from "@/components/ui/Cite";
 import { Tag } from "@/components/ui/Tag";
@@ -22,10 +22,8 @@ export default function SciencePage() {
     <>
       <ToneDirector />
       <PageHero n="sci" kicker="science" lines={["From one receptor", "to a daily habit."]} lede="A simplified, cited explanation of nicotine dependence. Evidence labels say how sure the science is. Nothing here is advice to take any medicine." />
-      <section className="section" data-tone="oscuro" aria-label="How a quit medicine changes the signal">
-        <div className="wrap">
-          <Mechanism />
-        </div>
+      <section className="sci2--film sci2--page" data-tone="oscuro" aria-label="How a quit medicine changes the signal">
+        <Synapse />
       </section>
       <section className="section" data-tone="paper" aria-label="Step by step">
         <div className="wrap">

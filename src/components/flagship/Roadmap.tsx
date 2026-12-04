@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
 
-type Status = "done" | "pending" | "unresolved";
+export type Status = "done" | "pending" | "unresolved";
 /** Honest status only: two pieces of desk work are done; nothing experimental has started. */
-const STEPS: Array<{ t: string; s: Status; d: string; stop?: string }> = [
+export const STEPS: Array<{ t: string; s: Status; d: string; stop?: string }> = [
   { t: "Evidence review", s: "done", d: "Existing medicines and delivery formats compared, with sources. Varenicline, cytisine and combination nicotine replacement scored within two points." },
   { t: "Design concept", s: "done", d: "The industrial design concept shown on this site. A model, not a prototype." },
   { t: "Scientific feasibility", s: "pending", d: "Expert review of whether any inhaled form of varenicline is worth testing at all.", stop: "Stops if experts judge the route unsound." },
@@ -14,7 +14,7 @@ const STEPS: Array<{ t: string; s: Status; d: string; stop?: string }> = [
   { t: "Comparative effectiveness", s: "pending", d: "Randomised trials against an approved treatment such as varenicline tablets, with quitting confirmed by tests." },
   { t: "Regulatory approval", s: "pending", d: "A full submission to regulators. Only after approval could anyone use it." },
 ];
-const label: Record<Status, string> = { done: "Complete", pending: "Not started", unresolved: "Unresolved" };
+export const label: Record<Status, string> = { done: "Complete", pending: "Not started", unresolved: "Unresolved" };
 
 /** 07 · The research roadmap, as an interactive timeline. */
 export function Roadmap() {
