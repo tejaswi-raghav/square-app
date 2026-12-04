@@ -320,7 +320,7 @@ export function Film() {
                 research.
               </p>
             </div>
-            <div ref={fade} className="film2__fade" aria-hidden />
+            <div ref={fade} className="film2__fade" style={{ opacity: 0 }} aria-hidden />
           </div>
           <div className="film2__bar" aria-hidden>
             <span ref={rail} />

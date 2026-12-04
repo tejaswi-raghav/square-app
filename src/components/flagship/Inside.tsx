@@ -47,6 +47,7 @@ export function Inside() {
   const [apart, setApart] = useState(true);
   const [focus, setFocus] = useState<PartId | null>(null);
   const rail = useRef<HTMLSpanElement>(null);
+  const set = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     state.current = { mode: inspect ? "inspect" : "scroll", explode: apart ? 1 : 0, focus };
@@ -64,6 +65,8 @@ export function Inside() {
         const p = s.progress;
         progress.current = p;
         if (rail.current) rail.current.style.transform = `scaleX(${p})`;
+        // The street behind drifts slowly closer, out of focus, as the object comes apart.
+        if (set.current) set.current.style.transform = `scale(${1.12 + p * 0.1}) translateY(${p * -1.5}%)`;
         let i = 0;
         STAGES.forEach((x, j) => p >= x.at && (i = j));
         setStage(i);
@@ -105,7 +108,7 @@ export function Inside() {
   );
 
   return (
-    <section id="inside" className="inside2" data-tone="dust" aria-labelledby="inside-title">
+    <section id="inside" className="inside2 inside2--film" data-tone="oscuro" aria-labelledby="inside-title">
       {reduced ? (
         <div className="wrap inside2__static">
           <h2 id="inside-title" className="inside2__h">
@@ -116,42 +119,52 @@ export function Inside() {
       ) : (
         <div ref={track} className="inside2__track">
           <div className="inside2__sticky">
-            <Stage className="inside2__stage" label="Exploded assembly of the वि concept, driven by scrolling, with a pause control for free inspection. A readable parts list follows." poster={<ExplodedDrawing className="inside2__poster" />}>
-              {(ready) => <InsideScene edition={e} progress={progress} overlay={overlay} state={state} compact={compact} quality={compact || lowPower() ? "low" : "high"} onReady={ready} />}
-            </Stage>
-            <svg className="ann2__svg" aria-hidden>
-              {device.parts.map((p) => (
-                <g key={p.id} data-kind={p.kind}>
-                  <polyline ref={(el) => void (overlay.current.lines[p.id] = el)} points="" />
-                  <circle ref={(el) => void (overlay.current.dots[p.id] = el)} r="3" opacity="0" />
-                </g>
-              ))}
-            </svg>
-            {!compact &&
-              device.parts.map((p) => (
-                <div key={p.id} className="ann2" data-kind={p.kind} aria-hidden ref={(el) => void (overlay.current.labels[p.id] = el)} style={{ opacity: 0 }}>
-                  <span className="ann2__name">
-                    <b>{String(p.n).padStart(2, "0")}</b> {p.name}
-                  </span>
-                  <span className="ann2__status">{p.status}</span>
-                </div>
-              ))}
-            <div className="inside2__cap">
-              <h2 id="inside-title" className="inside2__h">
-                {inspect ? "Inspect" : s.t}
-              </h2>
-              {a ? (
-                <div className="inside2__part" data-kind={a.kind} key={a.id}>
-                  <p className="inside2__pname">
-                    <b>{String(a.n).padStart(2, "0")}</b> {a.name}
-                  </p>
-                  <p>{a.what}</p>
-                </div>
-              ) : (
-                !inspect && s.s && <p className="inside2__sub">{s.s}</p>
-              )}
+            <div className="inside2__frame">
+              <div className="inside2__set" aria-hidden>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img ref={set} src="/film/still-end.webp" alt="" />
+              </div>
+              <Stage className="inside2__stage" label="Exploded assembly of the वि concept in the street, driven by scrolling, with a pause control for free inspection. A readable parts list follows." poster={<ExplodedDrawing className="inside2__poster" />}>
+                {(ready) => <InsideScene edition={e} progress={progress} overlay={overlay} state={state} compact={compact} quality={compact || lowPower() ? "low" : "high"} onReady={ready} />}
+              </Stage>
+              <svg className="ann2__svg" aria-hidden>
+                {device.parts.map((p) => (
+                  <g key={p.id} data-kind={p.kind}>
+                    <polyline ref={(el) => void (overlay.current.lines[p.id] = el)} points="" />
+                    <circle ref={(el) => void (overlay.current.dots[p.id] = el)} r="3" opacity="0" />
+                  </g>
+                ))}
+              </svg>
+              {!compact &&
+                device.parts.map((p) => (
+                  <div key={p.id} className="ann2" data-kind={p.kind} aria-hidden ref={(el) => void (overlay.current.labels[p.id] = el)} style={{ opacity: 0 }}>
+                    <span className="ann2__name">
+                      <b>{String(p.n).padStart(2, "0")}</b> {p.name}
+                    </span>
+                    <span className="ann2__status">{p.status}</span>
+                  </div>
+                ))}
+              <i className="film2__grain" aria-hidden />
+              <div className="inside2__cap" key={inspect ? "inspect" : s.t}>
+                <h2 id="inside-title" className="inside2__h">
+                  {inspect ? "Inspect" : s.t}
+                </h2>
+                {!inspect && !a && s.s && <p className="inside2__sub">{s.s}</p>}
+              </div>
             </div>
-            {controls}
+            <div className="inside2__bar">
+              {controls}
+              <div className="inside2__now" aria-live="polite">
+                {a && (
+                  <p className="inside2__part" data-kind={a.kind} key={a.id}>
+                    <b>
+                      {String(a.n).padStart(2, "0")} {a.name}.
+                    </b>{" "}
+                    {a.what} <span className="inside2__pstatus">{a.status}</span>
+                  </p>
+                )}
+              </div>
+            </div>
             <div className="inside2__rail" aria-hidden>
               <span ref={rail} />
             </div>

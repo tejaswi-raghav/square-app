@@ -2,8 +2,7 @@
 /* eslint-disable react-hooks/immutability -- three.js scene objects, materials and overlay DOM nodes are mutated imperatively inside the R3F render loop (useFrame), which is how R3F is meant to be driven; nothing here is React state. */
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
-import { EffectComposer, N8AO, Vignette } from "@react-three/postprocessing";
+import { ContactShadows, Environment, Lightformer, OrbitControls, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import { color, type Edition } from "@/design/tokens";
 import type { PartId } from "@/content/device";
@@ -258,8 +257,8 @@ export const KEYS: Key[] = [
   { p: 0.73, az: 0.6, el: 0.35, dist: 10, target: [0, 4.5, 0.3], ex: 1 },
   { p: 0.78, az: 0.9, el: 0.3, dist: 11, target: [0, 0.3, 0.5], ex: 1 },
   { p: 0.84, az: 2.64, el: 0.2, dist: 15, target: [1.6, -2.8, -4.2], ex: 1 },
-  { p: 0.94, az: 0.6 + TAU, el: 0.2, dist: 22, target: [0, 0, 0], ex: 0 }, // 8 reassemble
-  { p: 1.0, az: 0.6 + TAU, el: 0.2, dist: 22, target: [0, 0, 0], ex: 0 },
+  { p: 0.94, az: 0.6 + TAU, el: 0.2, dist: 28, target: [0, 0.4, 0], ex: 0 }, // 8 reassemble
+  { p: 1.0, az: 0.6 + TAU, el: 0.2, dist: 28, target: [0, 0.4, 0], ex: 0 },
 ];
 
 export const TOUR: Array<{ id: PartId; from: number; to: number }> = [
@@ -314,7 +313,9 @@ function ScrollCamera({ progress, explode, state, compact }: { progress: React.R
     const c = cur.current;
     c.az += (s.az - c.az) * k;
     c.el += (s.el - c.el) * k;
-    c.dist += (s.dist - c.dist) * k;
+    const tour = s.p > 0.55 && s.p < 0.9;
+    const want = s.dist * (tour ? (compact ? 1.3 : 1.18) : 1);
+    c.dist += (want - c.dist) * k;
     for (let i = 0; i < 3; i++) c.target[i] += (s.target[i] - c.target[i]) * k;
     explode.current = s.ex;
     const t = new THREE.Vector3(...c.target);
@@ -443,30 +444,27 @@ export function InsideScene({
   const explode = useRef(0);
   const build = useRef<DeviceBuild | null>(null);
   return (
-    <Shell camera={[12, 4, 26]} fov={28} onReady={onReady} alpha={false}>
+    <Shell camera={[12, 4, 26]} fov={28} onReady={onReady}>
       <Fit min={0.5} />
-      <color attach="background" args={[color.dust]} />
-      <hemisphereLight intensity={1.0} color={color.paper} groundColor={color.claro} />
-      <directionalLight position={[-8, 16, 10]} intensity={2.6} color={color.paper} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0003} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={14} shadow-camera-bottom={-12} />
-      <directionalLight position={[12, 4, -6]} intensity={0.8} color={color.coloradoClaro} />
+      {/* Lit as the street is lit: low sun from the right and behind, warm sand bounce, cool sky fill. */}
+      <hemisphereLight intensity={0.75} color={color.paper} groundColor={color.maduro} />
+      <directionalLight position={[14, 10, -6]} intensity={3.4} color={color.paper} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0003} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={14} shadow-camera-bottom={-12} />
+      <directionalLight position={[-10, 6, 12]} intensity={0.9} color={color.claro} />
+      <directionalLight position={[0, -8, 6]} intensity={0.5} color={color.coloradoClaro} />
       <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={2.2} color={color.paper} position={[-5, 8, 8]} scale={[12, 6, 1]} />
-        <Lightformer form="rect" intensity={1.1} color={color.coloradoClaro} position={[9, 2, -4]} rotation-y={-Math.PI / 2} scale={[14, 2, 1]} />
-        <Lightformer form="rect" intensity={0.8} color={color.claro} position={[0, -5, 6]} scale={[16, 4, 1]} />
+        <Lightformer form="rect" intensity={2.6} color={color.paper} position={[10, 6, -4]} rotation-y={-Math.PI / 3} scale={[3, 12, 1]} />
+        <Lightformer form="rect" intensity={1.0} color={color.claro} position={[-6, 8, 8]} scale={[12, 6, 1]} />
+        <Lightformer form="rect" intensity={0.9} color={color.coloradoClaro} position={[0, -6, 4]} rotation-x={-Math.PI / 2} scale={[20, 20, 1]} />
       </Environment>
       <group rotation-z={compact ? 0 : -0.12}>
         <Device edition={edition} explode={explode} onBuild={(b) => (build.current = b)} />
       </group>
-      {!compact && <ContactShadows position={[0, -5.6, 0]} opacity={0.3} scale={30} blur={3.2} far={4} resolution={512} color={color.maduro} />}
+      {/* Dust hanging in the light, as in the street. */}
+      <Sparkles count={quality === "high" ? 70 : 30} scale={[34, 26, 18]} size={2.2} speed={0.18} opacity={0.45} color={color.claro} noise={0.6} />
+      <ContactShadows position={[0, -5.6, 0]} opacity={0.5} scale={30} blur={2.6} far={5} resolution={512} color={color.oscuro} />
       <ScrollCamera progress={progress} explode={explode} state={state} compact={compact} />
       <InspectControls state={state} build={build} />
       <Annotations build={build} overlay={overlay} progress={progress} state={state} compact={compact} />
-      {quality === "high" && (
-        <EffectComposer multisampling={4}>
-          <N8AO aoRadius={0.8} intensity={1.6} distanceFalloff={0.6} quality="medium" />
-          <Vignette offset={0.32} darkness={0.42} />
-        </EffectComposer>
-      )}
     </Shell>
   );
 }

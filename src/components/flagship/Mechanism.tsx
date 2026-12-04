@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { Cite } from "../ui/Cite";
 
-type Case = "none" | "nicotine" | "varenicline" | "both";
-const CASES: Array<{ id: Case; label: string; open: number; bound: "none" | "nic" | "var"; simple: string; detail: string; cite: string[] }> = [
+export type Case = "none" | "nicotine" | "varenicline" | "both";
+export const CASES: Array<{ id: Case; label: string; open: number; bound: "none" | "nic" | "var"; simple: string; detail: string; cite: string[] }> = [
   {
     id: "none",
     label: "Nothing bound",

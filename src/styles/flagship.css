@@ -226,7 +226,7 @@
 .obj__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin: 24px 0 56px; }
 .obj__pair figure { margin: 0; display: grid; gap: 16px; }
 .obj__frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: end center; }
-.obj__frame .still { position: relative; height: 86%; z-index: 1; margin-bottom: 2%; }
+.obj__frame .still { position: absolute; z-index: 1; left: 50%; bottom: 4%; height: 84%; width: auto; transform: translateX(-50%); }
 .obj__pair figcaption { max-width: 48ch; color: var(--soft); }
 .obj__pair figcaption b { color: var(--fg); }
 .obj__spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; border-top: 1px solid var(--line); padding-top: 24px; }
