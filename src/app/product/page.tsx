@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Introducing } from "@/components/flagship/Introducing";
 import { ExplodedDrawing } from "@/components/flagship/Drawing";
 import { ProductObject } from "@/components/flagship/ProductObject";
+import { Inside } from "@/components/flagship/Inside";
 import { device } from "@/content/device";
 import { ToneDirector } from "@/components/ui/ToneDirector";
 import { Tag } from "@/components/ui/Tag";
@@ -19,6 +20,7 @@ export default function ProductPage() {
     <>
       <ToneDirector />
       <Introducing id="product" />
+      <Inside />
       <ProductObject />
       <section className="section" data-tone="dust" aria-labelledby="drawing-h">
         <div className="wrap">
