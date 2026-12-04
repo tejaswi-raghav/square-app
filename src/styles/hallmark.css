@@ -110,7 +110,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .film2__num { margin: 0; font-family: var(--font-serif); font-size: clamp(4.6rem, 1rem + 15vw, 15rem); line-height: 0.85; letter-spacing: -0.045em; font-variant-numeric: lining-nums; text-shadow: 0 2px 40px color-mix(in srgb, var(--oscuro) 45%, transparent); }
 .film2__sub { position: absolute; left: var(--gutter); right: var(--gutter); top: 100%; height: var(--lb); margin: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.15rem); color: var(--claro); }
 .film2__sub .cite { color: var(--colorado-claro); }
-.film2__fade { position: absolute; inset: 0; z-index: 3; background: var(--oscuro); opacity: 0; display: grid; place-items: center; pointer-events: none; }
+.film2__fade { position: absolute; inset: 0; z-index: 3; background: var(--oscuro); display: grid; place-items: center; pointer-events: none; }
 .film2__fade span { font-family: var(--font-deva); font-size: clamp(5rem, 14vw, 12rem); color: var(--claro); line-height: 1; }
 .film2__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: color-mix(in srgb, var(--claro) 14%, transparent); }
 .film2__bar span { display: block; height: 100%; background: var(--colorado-claro); transform-origin: left; transform: scaleX(0); }
@@ -154,3 +154,26 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 .film2__stage, .film2__img, .film2__lens, .film2__beat { backface-visibility: hidden; }
 .film2__img { transform: translateZ(0); }
+
+/* ---------- page heads: a frame from the film, letterboxed ---------- */
+.phero { background: var(--oscuro); color: var(--claro); --fg: var(--claro); --soft: var(--shadow-soft); padding-top: 64px; }
+.phero__frame { position: relative; height: min(72svh, 56vw); min-height: 360px; overflow: hidden; }
+.phero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phero__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--oscuro) 62%, transparent) 0%, transparent 60%), linear-gradient(0deg, color-mix(in srgb, var(--oscuro) 45%, transparent) 0%, transparent 40%); }
+.phero__title { position: absolute; z-index: 1; left: max(var(--gutter), calc((100vw - 1440px) / 2)); right: var(--gutter); bottom: clamp(28px, 6vh, 64px); }
+.phero__title h1 { margin: 0; color: var(--paper); font-weight: 400; font-size: clamp(2.8rem, 1.2rem + 5vw, 6.8rem); line-height: 0.92; letter-spacing: -0.03em; max-width: 14ch; }
+.phero__bar { padding: 28px max(var(--gutter), calc((100vw - 1440px) / 2)) 40px; display: grid; gap: 16px; }
+.phero__lede { margin: 0; max-width: 60ch; color: var(--claro); font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem); }
+.phero__bar .textbtn, .phero__bar a { color: var(--claro); }
+@media (max-width: 760px) { .phero__frame { height: 62svh; } .phero { padding-top: 56px; } }
+
+/* ---------- footer: the credits roll ---------- */
+.ftr { background: var(--oscuro); color: var(--claro); --fg: var(--claro); --soft: var(--shadow-soft); --line: var(--shadow-line); border-top: 0; }
+.ftr a { color: var(--claro); }
+.ftr__big { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.03em; font-size: clamp(3.2rem, 1.6rem + 5vw, 7rem); line-height: 0.9; color: var(--paper); }
+.ftr .label { color: var(--shadow-soft); }
+.sci--text { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-inline: auto; }
+.phero__title h1 { animation: phero-in 1100ms var(--ease) both; }
+.phero__img { animation: phero-img 2400ms var(--ease) both; }
+@keyframes phero-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes phero-img { from { opacity: 0.4; transform: scale(1.06); } }

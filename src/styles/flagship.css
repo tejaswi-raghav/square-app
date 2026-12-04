@@ -100,7 +100,7 @@
 /* ---------- 05 · inside ---------- */
 .inside2 { background: var(--dust); color: var(--ink); --fg: var(--ink); --soft: var(--ink-soft); --line: var(--border); }
 .inside2__track { height: 780vh; position: relative; }
-.inside2__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.inside2__sticky { position: sticky; top: 64px; height: calc(100svh - 64px); overflow: hidden; }
 .stage.inside2__stage { position: absolute; inset: 0; height: auto; }
 .inside2__poster { width: min(1000px, 90vw); color: var(--ink); }
 .ann2__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
@@ -226,7 +226,7 @@
 .obj__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin: 24px 0 56px; }
 .obj__pair figure { margin: 0; display: grid; gap: 16px; }
 .obj__frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: end center; }
-.obj__frame .still { position: relative; height: 86%; z-index: 1; margin-bottom: 2%; }
+.obj__frame .still { position: absolute; z-index: 1; left: 50%; bottom: 4%; height: 84%; width: auto; transform: translateX(-50%); }
 .obj__pair figcaption { max-width: 48ch; color: var(--soft); }
 .obj__pair figcaption b { color: var(--fg); }
 .obj__spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; border-top: 1px solid var(--line); padding-top: 24px; }

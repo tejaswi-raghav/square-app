@@ -1,12 +1,41 @@
-import { RevealLines } from "./ui/Reveal";
+import { Fragment } from "react";
 
-/** Page opening: one headline and one sentence. `n` and `kicker` are kept for callers but no longer drawn. */
-export function PageHero({ lines, lede, children }: { n?: string; kicker?: string; lines: string[]; lede: string; children?: React.ReactNode }) {
+/** Which frame of the opening film heads each page, so every page begins inside the same world. */
+const FRAMES: Record<string, string> = {
+  sci: "7.5",
+  loop: "4",
+  rx: "10.5",
+  why: "0",
+  hi: "end",
+  app: "14.6",
+  faq: "4",
+  ds: "end",
+};
+
+/**
+ * Page opening, in the film's language: a letterboxed frame from the opening shot, the headline on the
+ * picture, and one sentence in the bar beneath it, like a subtitle.
+ */
+export function PageHero({ n = "why", lines, lede, children }: { n?: string; kicker?: string; lines: string[]; lede: string; children?: React.ReactNode }) {
+  const f = FRAMES[n] ?? "0";
   return (
-    <header className="page-hero" data-tone="paper">
-      <div className="wrap">
-        <RevealLines as="h1" lines={lines} />
-        <p className="lede">{lede}</p>
+    <header className="phero" data-tone="oscuro">
+      <div className="phero__frame">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="phero__img" src={`/film/still-${f}.webp`} alt="" fetchPriority="high" />
+        <div className="phero__title">
+          <h1>
+            {lines.map((l, i) => (
+              <Fragment key={l}>
+                {i > 0 && <br />}
+                {l}
+              </Fragment>
+            ))}
+          </h1>
+        </div>
+      </div>
+      <div className="phero__bar">
+        <p className="phero__lede">{lede}</p>
         {children}
       </div>
     </header>

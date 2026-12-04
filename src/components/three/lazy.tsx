@@ -6,4 +6,3 @@ export const HeroScene = dynamic(() => import("./flagship").then((m) => m.HeroSc
 export const ConfigScene = dynamic(() => import("./flagship").then((m) => m.ConfigScene), { ssr: false });
 export const InsideScene = dynamic(() => import("./flagship").then((m) => m.InsideScene), { ssr: false });
 export const RenderScene = dynamic(() => import("./flagship").then((m) => m.RenderScene), { ssr: false });
-export const ReceptorScene = dynamic(() => import("./ReceptorScene").then((m) => m.ReceptorScene), { ssr: false });
