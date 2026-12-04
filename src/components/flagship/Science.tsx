@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Cite } from "../ui/Cite";
-import { Mechanism } from "./Mechanism";
+import { Synapse } from "./Synapse";
 
 const LEDGER: Array<{ k: "established" | "hypothesis" | "unknown"; title: string; t: string; cite?: string[] }> = [
   { k: "established", title: "Known", t: "Varenicline tablets more than double quit rates.", cite: ["cochrane-partial-agonists"] },
@@ -11,12 +11,14 @@ const LEDGER: Array<{ k: "established" | "hypothesis" | "unknown"; title: string
 /** 06 · What the science says: the mechanism first, then a plain ledger of what is and is not known. */
 export function Science() {
   return (
-    <section className="sci2" data-tone="shadow" aria-labelledby="sci2-title">
-      <div className="wrap">
+    <section className="sci2 sci2--film" data-tone="oscuro" aria-labelledby="sci2-title">
+      <div className="wrap sci2__card">
         <h2 id="sci2-title" className="sci2__title">
           What the science says, and what it doesn&rsquo;t
         </h2>
-        <Mechanism />
+      </div>
+      <Synapse />
+      <div className="wrap">
         <div className="ledger">
           {LEDGER.map((col) => (
             <div key={col.k} className="ledger__col" data-k={col.k}>
