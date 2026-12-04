@@ -177,3 +177,47 @@ html.lenis, html.lenis body { height: auto; }
 .phero__img { animation: phero-img 2400ms var(--ease) both; }
 @keyframes phero-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes phero-img { from { opacity: 0.4; transform: scale(1.06); } }
+
+/* ---------- inside वि, in the street: the film's letterbox, the street out of focus behind ---------- */
+.inside2--film { --lb: max(64px, calc((100svh - 100vw / 2.1) / 2)); background: var(--oscuro); color: var(--claro); --fg: var(--claro); --soft: var(--shadow-soft); --line: var(--shadow-line); }
+.inside2--film .inside2__sticky { background: var(--oscuro); }
+.inside2__frame { position: absolute; left: 0; right: 0; top: var(--lb); bottom: var(--lb); overflow: hidden; }
+.inside2__set { position: absolute; inset: 0; overflow: hidden; }
+.inside2__set img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; filter: blur(7px) brightness(0.58) saturate(1.15) sepia(0.12); transform: scale(1.12); will-change: transform; }
+.inside2__set::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 80% at 55% 55%, transparent 40%, color-mix(in srgb, var(--oscuro) 70%, transparent) 100%), linear-gradient(90deg, color-mix(in srgb, var(--oscuro) 55%, transparent) 0%, transparent 45%); }
+.inside2--film .stage.inside2__stage { position: absolute; inset: 0; background: transparent; }
+.inside2--film .inside2__poster { color: var(--claro); opacity: 0.5; }
+.inside2--film .ann2__svg polyline { stroke: var(--claro); stroke-width: 0.8; opacity: 0.9; }
+.inside2--film .ann2__svg circle { fill: var(--claro); }
+.inside2--film .ann2__svg g[data-kind="research"] polyline { stroke: var(--colorado-claro); }
+.inside2--film .ann2__svg g[data-kind="research"] circle { fill: var(--colorado-claro); }
+.inside2--film .ann2__name { color: var(--paper); text-shadow: 0 1px 12px color-mix(in srgb, var(--oscuro) 70%, transparent); }
+.inside2--film .ann2__name b { color: var(--shadow-soft); }
+.inside2--film .ann2__status { color: var(--shadow-soft); }
+.inside2--film .ann2[data-kind="research"] .ann2__status { color: var(--colorado-claro); }
+.inside2--film .inside2__cap { top: clamp(24px, 5vh, 56px); bottom: auto; left: max(var(--gutter), calc((100vw - 1440px) / 2)); max-width: 34rem; animation: phero-in 700ms var(--ease) both; }
+.inside2--film .inside2__h { color: var(--paper); font-weight: 400; font-size: clamp(2.4rem, 1.2rem + 3.4vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; }
+.inside2--film .inside2__sub { color: var(--claro); margin-top: 12px; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.3rem); max-width: 30ch; }
+.inside2__bar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--lb); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--gutter); padding: 0 max(var(--gutter), calc((100vw - 1440px) / 2)); z-index: 5; }
+.inside2--film .inside2__ctl { position: static; }
+.inside2--film .inside2__ctl button, .inside2--film .inside2__sel select { color: var(--claro); border-color: color-mix(in srgb, var(--claro) 50%, transparent); }
+.inside2--film .inside2__ctl button[aria-pressed="true"] { color: var(--colorado-claro); }
+.inside2--film .inside2__hint { color: var(--shadow-soft); }
+.inside2__now { min-width: 0; text-align: right; }
+.inside2--film .inside2__part { display: block; margin: 0 0 0 auto; max-width: 70ch; padding: 0; background: none; border: 0; color: var(--claro); font-size: 0.98rem; line-height: 1.4; animation: card-in 400ms var(--ease); }
+.inside2--film .inside2__part b { color: var(--paper); font-weight: 500; }
+.inside2__pstatus { color: var(--shadow-soft); white-space: nowrap; }
+.inside2--film .inside2__part[data-kind="research"] .inside2__pstatus { color: var(--colorado-claro); }
+.inside2--film .inside2__rail { left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--claro) 14%, transparent); }
+.inside2--film .inside2__rail span { background: var(--colorado-claro); }
+.inside2--film .inside2__list { color: var(--claro); }
+.inside2--film .inside2__list summary { border-color: var(--claro); }
+@media (max-width: 760px) {
+  .inside2--film { --lb: 72px; }
+  .inside2__bar { grid-template-columns: 1fr; gap: 4px; align-content: center; }
+  .inside2__now { text-align: left; }
+  .inside2__now { position: absolute; left: 0; right: 0; bottom: 100%; padding: 40px var(--gutter) 16px; background: linear-gradient(0deg, color-mix(in srgb, var(--oscuro) 88%, transparent), transparent); }
+  .inside2--film .inside2__part { font-size: 0.9rem; }
+  .inside2--film .inside2__cap { top: 20px; right: var(--gutter); bottom: auto; }
+  .inside2--film .inside2__h { font-size: 2.2rem; }
+}

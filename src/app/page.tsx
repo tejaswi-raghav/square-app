@@ -14,8 +14,8 @@ export default function Home() {
     <>
       <ToneDirector />
       <Film />
-      <Introducing />
       <Inside />
+      <Introducing />
       <Science />
       <Closing />
     </>
