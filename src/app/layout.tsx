@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { Debug3D } from "@/components/ui/Debug3D";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SourceDrawer } from "@/components/ui/SourceDrawer";
 import { site } from "@/content/site";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SmoothScroll />
+        <Debug3D />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
